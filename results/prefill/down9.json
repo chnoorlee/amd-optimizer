@@ -1,0 +1,248 @@
+{
+  "source_sha256": "a1c472c07e86dc86a13bbaab3a02b2ecf606d7ce4576f94eed950d6dfbc39ecb",
+  "torch": "2.8.0+cu128",
+  "triton": "3.4.0",
+  "device": "NVIDIA GeForce RTX 4090",
+  "mode": "random_bf16_cuda_events",
+  "seed": 5203309,
+  "graph": false,
+  "results": [
+    {
+      "length": 52,
+      "mismatched_elements": [
+        0,
+        0,
+        0
+      ],
+      "scales": [
+        0.125,
+        1.0,
+        8.0
+      ],
+      "repeats": 20,
+      "pairs": [
+        {
+          "custom_first": false,
+          "native_us": 169.84800100326538,
+          "candidate_us": 168.92160177230835
+        },
+        {
+          "custom_first": false,
+          "native_us": 173.26879501342773,
+          "candidate_us": 167.83039569854736
+        },
+        {
+          "custom_first": true,
+          "native_us": 172.6415991783142,
+          "candidate_us": 165.66720008850098
+        },
+        {
+          "custom_first": true,
+          "native_us": 172.61760234832764,
+          "candidate_us": 167.87840127944946
+        },
+        {
+          "custom_first": false,
+          "native_us": 173.30399751663208,
+          "candidate_us": 167.58400201797485
+        },
+        {
+          "custom_first": false,
+          "native_us": 172.74240255355835,
+          "candidate_us": 167.43680238723755
+        },
+        {
+          "custom_first": true,
+          "native_us": 173.29599857330322,
+          "candidate_us": 165.38399457931519
+        },
+        {
+          "custom_first": true,
+          "native_us": 172.67359495162964,
+          "candidate_us": 167.83039569854736
+        },
+        {
+          "custom_first": false,
+          "native_us": 173.48480224609375,
+          "candidate_us": 167.92000532150269
+        },
+        {
+          "custom_first": false,
+          "native_us": 172.79200553894043,
+          "candidate_us": 168.95999908447266
+        },
+        {
+          "custom_first": true,
+          "native_us": 172.82240390777588,
+          "candidate_us": 165.7520055770874
+        },
+        {
+          "custom_first": true,
+          "native_us": 172.59520292282104,
+          "candidate_us": 167.52159595489502
+        }
+      ],
+      "native_us": 172.7672040462494,
+      "candidate_us": 167.7071988582611,
+      "median_gain_pct": 3.1050504702680612
+    },
+    {
+      "length": 64,
+      "mismatched_elements": [
+        0,
+        0,
+        0
+      ],
+      "scales": [
+        0.125,
+        1.0,
+        8.0
+      ],
+      "repeats": 20,
+      "pairs": [
+        {
+          "custom_first": true,
+          "native_us": 175.21599531173706,
+          "candidate_us": 160.26400327682495
+        },
+        {
+          "custom_first": false,
+          "native_us": 176.1904001235962,
+          "candidate_us": 168.6624050140381
+        },
+        {
+          "custom_first": true,
+          "native_us": 175.3216028213501,
+          "candidate_us": 166.5168046951294
+        },
+        {
+          "custom_first": false,
+          "native_us": 176.09280347824097,
+          "candidate_us": 168.0016040802002
+        },
+        {
+          "custom_first": false,
+          "native_us": 175.3440022468567,
+          "candidate_us": 168.55520009994507
+        },
+        {
+          "custom_first": true,
+          "native_us": 175.3999948501587,
+          "candidate_us": 166.39519929885864
+        },
+        {
+          "custom_first": false,
+          "native_us": 176.0032057762146,
+          "candidate_us": 167.63839721679688
+        },
+        {
+          "custom_first": false,
+          "native_us": 175.07200241088867,
+          "candidate_us": 168.04959774017334
+        },
+        {
+          "custom_first": false,
+          "native_us": 175.26559829711914,
+          "candidate_us": 168.1663990020752
+        },
+        {
+          "custom_first": true,
+          "native_us": 175.42239427566528,
+          "candidate_us": 167.6527976989746
+        },
+        {
+          "custom_first": true,
+          "native_us": 175.28799772262573,
+          "candidate_us": 167.63999462127686
+        },
+        {
+          "custom_first": true,
+          "native_us": 175.23839473724365,
+          "candidate_us": 167.8272008895874
+        }
+      ],
+      "native_us": 175.3328025341034,
+      "candidate_us": 167.739999294281,
+      "median_gain_pct": 4.396093100682252
+    },
+    {
+      "length": 2033,
+      "mismatched_elements": [
+        0,
+        0,
+        0
+      ],
+      "scales": [
+        0.125,
+        1.0,
+        8.0
+      ],
+      "repeats": 20,
+      "pairs": [
+        {
+          "custom_first": true,
+          "native_us": 1757.8096389770508,
+          "candidate_us": 1808.839988708496
+        },
+        {
+          "custom_first": false,
+          "native_us": 1752.7824401855469,
+          "candidate_us": 1803.7055969238281
+        },
+        {
+          "custom_first": true,
+          "native_us": 1731.2847137451172,
+          "candidate_us": 1783.5920333862305
+        },
+        {
+          "custom_first": true,
+          "native_us": 1739.0144348144531,
+          "candidate_us": 1783.7984085083008
+        },
+        {
+          "custom_first": true,
+          "native_us": 1739.556884765625,
+          "candidate_us": 1792.9712295532227
+        },
+        {
+          "custom_first": false,
+          "native_us": 1740.3791427612305,
+          "candidate_us": 1793.3135986328125
+        },
+        {
+          "custom_first": true,
+          "native_us": 1739.918327331543,
+          "candidate_us": 1792.4144744873047
+        },
+        {
+          "custom_first": false,
+          "native_us": 1740.6976699829102,
+          "candidate_us": 1795.0239181518555
+        },
+        {
+          "custom_first": true,
+          "native_us": 1740.1935577392578,
+          "candidate_us": 1792.750358581543
+        },
+        {
+          "custom_first": false,
+          "native_us": 1739.7407531738281,
+          "candidate_us": 1793.2928085327148
+        },
+        {
+          "custom_first": false,
+          "native_us": 1740.3839111328125,
+          "candidate_us": 1795.2512741088867
+        },
+        {
+          "custom_first": false,
+          "native_us": 1747.203254699707,
+          "candidate_us": 1859.7440719604492
+        }
+      ],
+      "native_us": 1740.2863502502441,
+      "candidate_us": 1793.3032035827637,
+      "median_gain_pct": -3.031424101238178
+    }
+  ]
+}

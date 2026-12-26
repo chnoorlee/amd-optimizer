@@ -1,0 +1,5 @@
+{
+  "main": "stock,1,-1,0,stock1 stock,64,0,0,extra stock,24,-1,0,stock24 stock,48,-1,0,stock48 lean_dispatch,24,12,10001,24a lean_dispatch,48,12,10014,48a lean_dispatch,48,12,10027,48b lean_dispatch,24,12,10040,24b lean_dispatch,1,12,10053,first lean_dispatch,8,-2,0,profile full,24,12,10301,inc24 full,48,12,10314,inc48",
+  "replica": "stock,1,-1,0,stock1 stock,48,-1,0,stock48 stock,24,-1,0,stock24 stock,64,0,0,extra lean_dispatch,48,12,10101,48a lean_dispatch,24,12,10114,24a lean_dispatch,24,12,10127,24b lean_dispatch,48,12,10140,48b lean_dispatch,1,12,10153,first lean_dispatch,8,-2,0,profile full,48,12,10401,inc48 full,24,12,10414,inc24",
+  "ablation": "compact,24,12,10201,mlp24 compact,48,12,10214,mlp48 full,24,12,10227,inc24 full,48,12,10240,inc48 full,8,-2,0,profile"
+}

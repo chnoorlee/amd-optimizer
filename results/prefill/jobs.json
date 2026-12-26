@@ -1,0 +1,5 @@
+{
+  "main": "full,stock,1,-1,0,stock1 full,stock,64,0,0,extra full,stock,24,-1,0,stock24 full,stock,48,-1,0,stock48 full,lean_dispatch,24,12,9001,24a full,lean_dispatch,48,12,9014,48a full,lean_dispatch,48,12,9027,48b full,lean_dispatch,24,12,9040,24b full,lean_dispatch,1,12,9053,first full,lean_dispatch,8,-2,0,profile",
+  "replica": "full,stock,1,-1,0,stock1 full,stock,48,-1,0,stock48 full,stock,24,-1,0,stock24 full,stock,64,0,0,extra full,lean_dispatch,48,12,9101,48a full,lean_dispatch,24,12,9114,24a full,lean_dispatch,24,12,9127,24b full,lean_dispatch,48,12,9140,48b full,lean_dispatch,1,12,9153,first full,lean_dispatch,8,-2,0,profile",
+  "ablation": "gate9,read,24,12,9301,gate down9,gate9,24,12,9314,down full,down9,24,12,9327,head all9,full,24,12,9340,forced full,read,24,12,9353,inc24 full,read,48,12,9366,inc48 full,read,8,-2,0,profile"
+}

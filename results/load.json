@@ -1,0 +1,272 @@
+{
+  "pilot9": [
+    {
+      "card": "5",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 17.88,
+      "consecutive": 1
+    },
+    {
+      "card": "5",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 17.71,
+      "consecutive": 2
+    },
+    {
+      "card": "5",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 17.77,
+      "consecutive": 3
+    },
+    {
+      "card": "5",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 18.11,
+      "consecutive": 4
+    }
+  ],
+  "replica9": [
+    {
+      "card": "3",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 26.22,
+      "consecutive": 1
+    },
+    {
+      "card": "3",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 26.3,
+      "consecutive": 2
+    },
+    {
+      "card": "3",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 26.76,
+      "consecutive": 3
+    },
+    {
+      "card": "3",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 26.84,
+      "consecutive": 4
+    }
+  ],
+  "ablation9": [
+    {
+      "card": "7",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 31.05,
+      "consecutive": 1
+    },
+    {
+      "card": "7",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 31.32,
+      "consecutive": 2
+    },
+    {
+      "card": "7",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 31.74,
+      "consecutive": 3
+    },
+    {
+      "card": "7",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 31.29,
+      "consecutive": 4
+    }
+  ],
+  "replica10": [
+    {
+      "card": "3",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 94.94,
+      "consecutive": 1
+    },
+    {
+      "card": "3",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 88.39,
+      "consecutive": 2
+    },
+    {
+      "card": "3",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 45.39,
+      "consecutive": 3
+    },
+    {
+      "card": "3",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 34.56,
+      "consecutive": 4
+    }
+  ],
+  "ablation10": [
+    {
+      "card": "7",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 73.48,
+      "consecutive": 1
+    },
+    {
+      "card": "7",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 60.5,
+      "consecutive": 2
+    },
+    {
+      "card": "7",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 54.17,
+      "consecutive": 3
+    },
+    {
+      "card": "7",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 52.92,
+      "consecutive": 4
+    }
+  ],
+  "fresh2main": [
+    {
+      "card": "5",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 18.68,
+      "consecutive": 1
+    },
+    {
+      "card": "5",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 18.92,
+      "consecutive": 2
+    },
+    {
+      "card": "5",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 18.91,
+      "consecutive": 3
+    },
+    {
+      "card": "5",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 18.82,
+      "consecutive": 4
+    }
+  ],
+  "fresh2replica": [
+    {
+      "card": "3",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 26.95,
+      "consecutive": 1
+    },
+    {
+      "card": "3",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 27.05,
+      "consecutive": 2
+    },
+    {
+      "card": "3",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 26.97,
+      "consecutive": 3
+    },
+    {
+      "card": "3",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 26.91,
+      "consecutive": 4
+    }
+  ],
+  "clean10main": [
+    {
+      "card": "5",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 78.31,
+      "consecutive": 1
+    },
+    {
+      "card": "5",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 38.13,
+      "consecutive": 2
+    },
+    {
+      "card": "5",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 28.27,
+      "consecutive": 3
+    },
+    {
+      "card": "5",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 23.75,
+      "consecutive": 4
+    }
+  ],
+  "clean10replica": [
+    {
+      "card": "3",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 109.58,
+      "consecutive": 1
+    },
+    {
+      "card": "3",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 80.89,
+      "consecutive": 2
+    },
+    {
+      "card": "3",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 48.7,
+      "consecutive": 3
+    },
+    {
+      "card": "3",
+      "free_MiB": 48501,
+      "gpu_util_pct": 0,
+      "power_W": 36.85,
+      "consecutive": 4
+    }
+  ]
+}

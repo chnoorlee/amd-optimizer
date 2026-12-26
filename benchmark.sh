@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Run one recorded suite in a fresh directory. Set QWEN7 to the local checkpoint.
+set -euo pipefail
+cd "$(dirname "$0")"
+stage=${1:-packed}
+suite=${2:-main}
+backend=${3:-cuda}
+if [[ $# -gt 3 || ! $stage =~ ^(packed|prefill|clean|fresh)$ || ! $suite =~ ^(main|replica|ablation)$ || ! $backend =~ ^(cuda|rocm)$ ]]; then
+  echo 'Usage: bash benchmark.sh [packed|prefill|clean|fresh] [main|replica|ablation] [cuda|rocm]' >&2
+  exit 2
+fi
+if [[ ! -f ${QWEN7:-}/config.json ]]; then
+  echo 'Set QWEN7 to the absolute path of the local Qwen2.5-7B-Instruct folder.' >&2
+  exit 2
+fi
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TORCHINDUCTOR_COMPILE_THREADS=1
+export PYTHONUNBUFFERED=1
+module=amd_optimizer.packed_bench
+if [[ $stage == prefill ]]; then
+  module=amd_optimizer.qwen_bench9
+fi
+spec=$(python - "$stage" "$suite" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+stage, suite = sys.argv[1:]
+folder = "prefill" if stage == "prefill" else "packed"
+jobs = json.loads((Path("results") / folder / "jobs.json").read_text())[suite]
+if stage in ("clean", "fresh"):
+    if suite == "ablation":
+        raise SystemExit("clean and fresh require main or replica")
+    control = "lean_dispatch," if stage == "clean" else "full,"
+    jobs = " ".join(j for j in jobs.split() if j.startswith(control) and not j.endswith(",profile"))
+print(jobs)
+PY
+)
+read -r -a jobs <<< "$spec"
+mkdir -p runs
+out=$(mktemp -d "runs/${stage}_${suite}_XXXXXXXX")
+echo "Saving reports to $out"
+python -m "$module" --model "$QWEN7" --backend "$backend" --out "$out" \
+  --prefix "$suite" --jobs "${jobs[@]}" 2>&1 | tee "$out/run.log"

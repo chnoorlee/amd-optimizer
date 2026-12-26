@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amd-optimizer"
+version = "0.10.0"
+description = "Shape-specific Triton inference tuning and matched ROCm and CUDA benchmarks"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+# The PyTorch and Triton builds must match the host ROCm or CUDA stack.
+[project.optional-dependencies]
+qwen = ["transformers>=4.56,<6", "safetensors>=0.4"]
+eager = ["transformers==5.27.1", "kernels==0.19.3", "safetensors>=0.4"]
+
+[project.scripts]
+amd-packed = "amd_optimizer.packed_bench:main"
+amd-prefill = "amd_optimizer.qwen_bench9:main"
+amd-eager = "amd_optimizer.eager:main"
+amd-chat = "amd_optimizer.chat:main"
+amd-check = "amd_optimizer.doctor:main"
+amd-demo = "amd_optimizer.demo:main"
+amd-suite = "amd_optimizer.suite:main"
+amd-dashboard = "amd_optimizer.dashboard:main"
+amd-qwen = "amd_optimizer.qwen:main"
+amd-qwen-report = "amd_optimizer.generation_report:main"
+amd-replay = "amd_optimizer.replay:main"
+amd-replay-report = "amd_optimizer.replay_report:main"
+
+[tool.setuptools]
+packages = ["amd_optimizer"]
+
+[tool.black]
+line-length = 100
