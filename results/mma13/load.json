@@ -1,0 +1,155 @@
+{
+  "fields": [
+    "utilization_pct",
+    "free_MiB",
+    "power_W"
+  ],
+  "interval_seconds": 1,
+  "limits": {
+    "max_utilization_pct": 5,
+    "min_free_MiB": 45500,
+    "max_power_W": 115
+  },
+  "launches": [
+    {
+      "job": "main",
+      "card": 3,
+      "launched": true,
+      "samples": [
+        [
+          0,
+          48501,
+          26.11
+        ],
+        [
+          0,
+          48501,
+          26.24
+        ],
+        [
+          0,
+          48501,
+          26.29
+        ],
+        [
+          0,
+          48501,
+          26.28
+        ]
+      ],
+      "visible": "e21bf3a0b1965e9e7e35f9c50672b6dd193d1d95b68349cc1bc35d4e5ba19e91"
+    },
+    {
+      "job": "replica",
+      "card": 5,
+      "launched": true,
+      "samples": [
+        [
+          0,
+          48501,
+          17.66
+        ],
+        [
+          0,
+          48501,
+          17.7
+        ],
+        [
+          0,
+          48501,
+          17.61
+        ],
+        [
+          0,
+          48501,
+          17.72
+        ]
+      ],
+      "visible": "dd54576acfe87c50b0e0029456bbe7dc9eccab7d5a999acca3dbbdd3298a7a92"
+    },
+    {
+      "job": "direct",
+      "card": 7,
+      "launched": true,
+      "samples": [
+        [
+          0,
+          48501,
+          32.03
+        ],
+        [
+          0,
+          48501,
+          32.07
+        ],
+        [
+          0,
+          48501,
+          32.04
+        ],
+        [
+          0,
+          48501,
+          32.11
+        ]
+      ],
+      "visible": "e4b2ae290454b783548402c1ebcdd089621fa351e0a181e143ba005caf876b99"
+    },
+    {
+      "job": "micro",
+      "card": 7,
+      "launched": true,
+      "samples": [
+        [
+          0,
+          48501,
+          40.79
+        ],
+        [
+          0,
+          48501,
+          40.77
+        ],
+        [
+          0,
+          48501,
+          40.34
+        ],
+        [
+          0,
+          48501,
+          39.71
+        ]
+      ],
+      "visible": "e4b2ae290454b783548402c1ebcdd089621fa351e0a181e143ba005caf876b99"
+    },
+    {
+      "job": "reuse",
+      "card": 7,
+      "launched": true,
+      "samples": [
+        [
+          0,
+          48501,
+          33.91
+        ],
+        [
+          0,
+          48501,
+          33.9
+        ],
+        [
+          0,
+          48501,
+          33.74
+        ],
+        [
+          0,
+          48501,
+          33.72
+        ]
+      ],
+      "visible": "e4b2ae290454b783548402c1ebcdd089621fa351e0a181e143ba005caf876b99"
+    }
+  ]
+}

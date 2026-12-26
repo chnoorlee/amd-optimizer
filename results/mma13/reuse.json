@@ -1,0 +1,633 @@
+{
+  "cases": [
+    {
+      "op": "gate",
+      "configs": [
+        {
+          "tokens": 256,
+          "width": 16,
+          "warps": 4,
+          "m_tiles": 8,
+          "reverse": false,
+          "bit_mismatches": 0,
+          "shared": 18432,
+          "n_regs": 255,
+          "n_spills": 12,
+          "status": "ok",
+          "median_us": 4696.320056915283
+        },
+        {
+          "tokens": 512,
+          "width": 16,
+          "warps": 8,
+          "m_tiles": 4,
+          "reverse": false,
+          "bit_mismatches": 0,
+          "shared": 34816,
+          "n_regs": 255,
+          "n_spills": 0,
+          "status": "ok",
+          "median_us": 5569.854021072388
+        },
+        {
+          "tokens": 512,
+          "width": 8,
+          "warps": 4,
+          "m_tiles": 4,
+          "reverse": false,
+          "bit_mismatches": 0,
+          "shared": 33792,
+          "n_regs": 255,
+          "n_spills": 34,
+          "status": "ok",
+          "median_us": 8193.025588989258
+        },
+        {
+          "tokens": 1024,
+          "width": 8,
+          "warps": 8,
+          "m_tiles": 2,
+          "reverse": false,
+          "bit_mismatches": 0,
+          "shared": 66560,
+          "n_regs": 255,
+          "n_spills": 32,
+          "status": "ok",
+          "median_us": 8463.74225616455
+        },
+        {
+          "tokens": 2048,
+          "width": 8,
+          "warps": 16,
+          "m_tiles": 1,
+          "reverse": false,
+          "status": "resource_limit",
+          "required": 132096,
+          "limit": 101376,
+          "resource": "shared memory"
+        },
+        {
+          "tokens": 2048,
+          "width": 8,
+          "warps": 16,
+          "m_tiles": 1,
+          "reverse": true,
+          "bit_mismatches": 0,
+          "shared": 16384,
+          "n_regs": 40,
+          "n_spills": 712,
+          "status": "ok",
+          "median_us": 265193.78662109375
+        },
+        {
+          "tokens": 2048,
+          "width": 8,
+          "warps": 32,
+          "m_tiles": 1,
+          "reverse": true,
+          "bit_mismatches": 0,
+          "shared": 32768,
+          "n_regs": 64,
+          "n_spills": 256,
+          "status": "ok",
+          "median_us": 125644.22607421875
+        }
+      ],
+      "samples": [
+        [
+          {
+            "index": 2,
+            "us": 8112.771987915039
+          },
+          {
+            "index": 1,
+            "us": 5595.1361656188965
+          },
+          {
+            "index": 0,
+            "us": 4673.151969909668
+          },
+          {
+            "index": 3,
+            "us": 8521.087646484375
+          },
+          {
+            "index": 6,
+            "us": 125526.90887451172
+          },
+          {
+            "index": 5,
+            "us": 265163.51318359375
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "us": 4689.280033111572
+          },
+          {
+            "index": 5,
+            "us": 265894.6533203125
+          },
+          {
+            "index": 1,
+            "us": 5472.896099090576
+          },
+          {
+            "index": 6,
+            "us": 125711.48681640625
+          },
+          {
+            "index": 2,
+            "us": 8115.836143493652
+          },
+          {
+            "index": 3,
+            "us": 8477.824211120605
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "us": 8429.823875427246
+          },
+          {
+            "index": 5,
+            "us": 265176.81884765625
+          },
+          {
+            "index": 6,
+            "us": 125741.69921875
+          },
+          {
+            "index": 1,
+            "us": 5474.30419921875
+          },
+          {
+            "index": 0,
+            "us": 4680.575847625732
+          },
+          {
+            "index": 2,
+            "us": 8425.087928771973
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "us": 8504.063606262207
+          },
+          {
+            "index": 2,
+            "us": 8220.159530639648
+          },
+          {
+            "index": 1,
+            "us": 5592.576026916504
+          },
+          {
+            "index": 6,
+            "us": 125594.49768066406
+          },
+          {
+            "index": 0,
+            "us": 4673.791885375977
+          },
+          {
+            "index": 5,
+            "us": 265497.4670410156
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "us": 8141.568183898926
+          },
+          {
+            "index": 1,
+            "us": 5584.767818450928
+          },
+          {
+            "index": 3,
+            "us": 8388.992309570312
+          },
+          {
+            "index": 0,
+            "us": 4733.05606842041
+          },
+          {
+            "index": 6,
+            "us": 125717.24700927734
+          },
+          {
+            "index": 5,
+            "us": 265450.2258300781
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "us": 8178.943634033203
+          },
+          {
+            "index": 1,
+            "us": 5627.391815185547
+          },
+          {
+            "index": 0,
+            "us": 4703.360080718994
+          },
+          {
+            "index": 6,
+            "us": 125693.95446777344
+          },
+          {
+            "index": 5,
+            "us": 265027.83203125
+          },
+          {
+            "index": 3,
+            "us": 8362.624168395996
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "us": 8449.660301208496
+          },
+          {
+            "index": 1,
+            "us": 5554.940223693848
+          },
+          {
+            "index": 5,
+            "us": 265210.75439453125
+          },
+          {
+            "index": 6,
+            "us": 125394.30236816406
+          },
+          {
+            "index": 0,
+            "us": 4753.664016723633
+          },
+          {
+            "index": 2,
+            "us": 8572.03197479248
+          }
+        ],
+        [
+          {
+            "index": 5,
+            "us": 264876.03759765625
+          },
+          {
+            "index": 1,
+            "us": 5469.3121910095215
+          },
+          {
+            "index": 2,
+            "us": 8207.107543945312
+          },
+          {
+            "index": 0,
+            "us": 4765.823841094971
+          },
+          {
+            "index": 3,
+            "us": 8597.12028503418
+          },
+          {
+            "index": 6,
+            "us": 125571.07543945312
+          }
+        ]
+      ]
+    },
+    {
+      "op": "down",
+      "configs": [
+        {
+          "tokens": 256,
+          "width": 32,
+          "warps": 4,
+          "m_tiles": 8,
+          "reverse": false,
+          "bit_mismatches": 0,
+          "shared": 18432,
+          "n_regs": 255,
+          "n_spills": 60,
+          "status": "ok",
+          "median_us": 2831.8079710006714
+        },
+        {
+          "tokens": 512,
+          "width": 32,
+          "warps": 8,
+          "m_tiles": 4,
+          "reverse": false,
+          "bit_mismatches": 0,
+          "shared": 34816,
+          "n_regs": 255,
+          "n_spills": 52,
+          "status": "ok",
+          "median_us": 3449.663996696472
+        },
+        {
+          "tokens": 512,
+          "width": 16,
+          "warps": 4,
+          "m_tiles": 4,
+          "reverse": false,
+          "bit_mismatches": 0,
+          "shared": 33792,
+          "n_regs": 255,
+          "n_spills": 98,
+          "status": "ok",
+          "median_us": 4405.695915222168
+        },
+        {
+          "tokens": 1024,
+          "width": 16,
+          "warps": 8,
+          "m_tiles": 2,
+          "reverse": false,
+          "bit_mismatches": 0,
+          "shared": 66560,
+          "n_regs": 255,
+          "n_spills": 128,
+          "status": "ok",
+          "median_us": 6081.147909164429
+        },
+        {
+          "tokens": 2048,
+          "width": 16,
+          "warps": 16,
+          "m_tiles": 1,
+          "reverse": false,
+          "status": "resource_limit",
+          "required": 132096,
+          "limit": 101376,
+          "resource": "shared memory"
+        },
+        {
+          "tokens": 2048,
+          "width": 16,
+          "warps": 16,
+          "m_tiles": 1,
+          "reverse": true,
+          "bit_mismatches": 0,
+          "shared": 12288,
+          "n_regs": 40,
+          "n_spills": 822,
+          "status": "ok",
+          "median_us": 127041.91970825195
+        },
+        {
+          "tokens": 2048,
+          "width": 16,
+          "warps": 32,
+          "m_tiles": 1,
+          "reverse": true,
+          "bit_mismatches": 0,
+          "shared": 24576,
+          "n_regs": 64,
+          "n_spills": 268,
+          "status": "ok",
+          "median_us": 58471.4241027832
+        }
+      ],
+      "samples": [
+        [
+          {
+            "index": 2,
+            "us": 4404.47998046875
+          },
+          {
+            "index": 1,
+            "us": 3519.360065460205
+          },
+          {
+            "index": 0,
+            "us": 2834.6879482269287
+          },
+          {
+            "index": 3,
+            "us": 6092.160224914551
+          },
+          {
+            "index": 6,
+            "us": 58220.16143798828
+          },
+          {
+            "index": 5,
+            "us": 126827.26287841797
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "us": 2829.0560245513916
+          },
+          {
+            "index": 5,
+            "us": 126904.70123291016
+          },
+          {
+            "index": 1,
+            "us": 3452.2879123687744
+          },
+          {
+            "index": 6,
+            "us": 58775.68054199219
+          },
+          {
+            "index": 2,
+            "us": 4406.911849975586
+          },
+          {
+            "index": 3,
+            "us": 6140.672206878662
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "us": 6075.263977050781
+          },
+          {
+            "index": 5,
+            "us": 127518.46313476562
+          },
+          {
+            "index": 6,
+            "us": 58434.688568115234
+          },
+          {
+            "index": 1,
+            "us": 3447.04008102417
+          },
+          {
+            "index": 0,
+            "us": 2818.5598850250244
+          },
+          {
+            "index": 2,
+            "us": 4399.360179901123
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "us": 6087.031841278076
+          },
+          {
+            "index": 2,
+            "us": 4432.896137237549
+          },
+          {
+            "index": 1,
+            "us": 3541.248083114624
+          },
+          {
+            "index": 6,
+            "us": 58184.31854248047
+          },
+          {
+            "index": 0,
+            "us": 2832.5119018554688
+          },
+          {
+            "index": 5,
+            "us": 126809.85260009766
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "us": 4409.34419631958
+          },
+          {
+            "index": 1,
+            "us": 3431.936025619507
+          },
+          {
+            "index": 3,
+            "us": 6024.064064025879
+          },
+          {
+            "index": 0,
+            "us": 2831.104040145874
+          },
+          {
+            "index": 6,
+            "us": 58816.001892089844
+          },
+          {
+            "index": 5,
+            "us": 126685.31036376953
+          }
+        ],
+        [
+          {
+            "index": 2,
+            "us": 4402.688026428223
+          },
+          {
+            "index": 1,
+            "us": 3519.615888595581
+          },
+          {
+            "index": 0,
+            "us": 2840.7039642333984
+          },
+          {
+            "index": 6,
+            "us": 58508.15963745117
+          },
+          {
+            "index": 5,
+            "us": 127179.13818359375
+          },
+          {
+            "index": 3,
+            "us": 6032.256126403809
+          }
+        ],
+        [
+          {
+            "index": 3,
+            "us": 6016.767978668213
+          },
+          {
+            "index": 1,
+            "us": 3429.248094558716
+          },
+          {
+            "index": 5,
+            "us": 127286.91101074219
+          },
+          {
+            "index": 6,
+            "us": 58735.48889160156
+          },
+          {
+            "index": 0,
+            "us": 2824.1920471191406
+          },
+          {
+            "index": 2,
+            "us": 4523.392200469971
+          }
+        ],
+        [
+          {
+            "index": 5,
+            "us": 127309.31091308594
+          },
+          {
+            "index": 1,
+            "us": 3442.68798828125
+          },
+          {
+            "index": 2,
+            "us": 4402.688026428223
+          },
+          {
+            "index": 0,
+            "us": 2839.679956436157
+          },
+          {
+            "index": 3,
+            "us": 6222.464084625244
+          },
+          {
+            "index": 6,
+            "us": 58390.52963256836
+          }
+        ]
+      ]
+    }
+  ],
+  "mode": "layer0_tile_sweep",
+  "graph": false,
+  "length": 2033,
+  "repeats": 8,
+  "seed": 130256,
+  "weights_sha256": {
+    "model.layers.0.mlp.gate_proj.weight": "2e6f02e81c74b4ec65c8670d4f07b067ac4bcac3d7f428f93b2edd38fa204bbb",
+    "model.layers.0.mlp.up_proj.weight": "7c9510efd00dd33bf2af7293ecb5519b8d6ed6d5c610252548089415b0653b92",
+    "model.layers.0.mlp.down_proj.weight": "de030cb8427c13c351f228e4cdc95415912ee9dc33840be73945b6ee92e72009"
+  },
+  "card": "7",
+  "torch": "2.8.0+cu128",
+  "triton": "3.4.0",
+  "device": "NVIDIA GeForce RTX 4090",
+  "sources": {
+    "reuse.py": "b16a5f2a9c7703cb789a6ce669250dcec68699f96b55f3beab15075415e86d45",
+    "micro.py": "b26a9caf521b5d03da906dac9b3e108fad1c583f33fd6db6c359603ccb46f673",
+    "gemm13.py": "e33c1db01a5c8a2518e94bcee06e0c635792239e0f150525b0e3d95e7a96a5da",
+    "layout13.py": "8d235e88297b4bf0518cbaf34ce3f0609d1b04542fb433bbf8bc08567c32347c",
+    "once.py": "6d69871f4c23c65cfad7243bca4145c7e9903ba8e7534c580d81b83406bc7dee"
+  }
+}

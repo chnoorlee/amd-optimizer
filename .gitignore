@@ -16,6 +16,7 @@ results/*
 !results/packed/
 !results/lean11/
 !results/direct12/
+!results/mma13/
 !results/retrace.py
 !results/table.py
 !results/test_evidence.py
