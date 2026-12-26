@@ -1,0 +1,2497 @@
+{
+  "mode": "offline_hip_compile",
+  "component": "register14",
+  "kernel_executed": false,
+  "hardware_timings": false,
+  "sources_sha256": {
+    "amd_optimizer.attention13": "0bfd49ea8abadb684a59b66474e81ed9ebd61c463eace8bf1238a6a388c20f31",
+    "amd_optimizer.attention14": "20d27c4fc6610d29b15e09d6fe88e0455b1541d2b388766000b21d69a2f094ed",
+    "amd_optimizer.gemm14": "9b9da4fd35a2e6fdc2dfd9f184e6aaab532c3f7ae777ad1b76a6b58369c9b6ff",
+    "amd_optimizer.decode14": "53bf5dcdf8599addb19583ed72b99a3a9b2460f9951842791fe77db44910f957",
+    "amd_optimizer.packed_mlp": "89ef5906b4414504a7e37b25491ecbe159a8e8bdf644ea7c85fe8e2e01269bf8",
+    "amd_optimizer.qwen_down9": "a1c472c07e86dc86a13bbaab3a02b2ecf606d7ce4576f94eed950d6dfbc39ecb",
+    "amd_optimizer.single11": "0f9af1082056bceb7182172a4675d1fecc2d67de9bf324a47edcae6fa1bd394b"
+  },
+  "triton_version": "3.4.0",
+  "dtype": "bf16",
+  "passed": 88,
+  "total": 88,
+  "trials": [
+    {
+      "arch": "gfx942",
+      "wave_size": 64,
+      "op": "mma_gate_52",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "S": "*u16",
+        "U": "*bf16",
+        "UP": "*u32",
+        "US": "*u16",
+        "Bad": "*i32",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 52,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 17240,
+      "shared_bytes": 4096,
+      "hsaco_sha256": "d2deee5c7c7d16a9aadaaa2677041b0cc1ab1ca7657456f15faea584e62ca000"
+    },
+    {
+      "arch": "gfx942",
+      "wave_size": 64,
+      "op": "mma_down_52",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "S": "*u16",
+        "Bad": "*i32",
+        "R": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 52,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1
+      },
+      "success": true,
+      "hsaco_bytes": 21040,
+      "shared_bytes": 4096,
+      "hsaco_sha256": "e8f71631d68efe4a4231fa08b7821137bc6183f9d49a244221cc700c5f4c1e6a"
+    },
+    {
+      "arch": "gfx942",
+      "wave_size": 64,
+      "op": "down_merge_52",
+      "signature": {
+        "P": "*bf16",
+        "R": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 52,
+        "B": 256
+      },
+      "options": {
+        "num_warps": 2
+      },
+      "success": true,
+      "hsaco_bytes": 6584,
+      "shared_bytes": 0,
+      "hsaco_sha256": "57bb94eb6eee87ce630dcb199fd2d1e59ade0ccb993d7a2ad4c577cb9928349d"
+    },
+    {
+      "arch": "gfx942",
+      "wave_size": 64,
+      "op": "mma_gate_64",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "S": "*u16",
+        "U": "*bf16",
+        "UP": "*u32",
+        "US": "*u16",
+        "Bad": "*i32",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 64,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 17216,
+      "shared_bytes": 4096,
+      "hsaco_sha256": "93d046035d7e588511f3ea31859d5e32b6c945bf87d186da6fe516286ffa6438"
+    },
+    {
+      "arch": "gfx942",
+      "wave_size": 64,
+      "op": "mma_down_64",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "S": "*u16",
+        "Bad": "*i32",
+        "R": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 64,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1
+      },
+      "success": true,
+      "hsaco_bytes": 20920,
+      "shared_bytes": 4096,
+      "hsaco_sha256": "00cdbfb251f06c5897869a7fbc81d506dd4a7f24b17a9687820135004c69e744"
+    },
+    {
+      "arch": "gfx942",
+      "wave_size": 64,
+      "op": "down_merge_64",
+      "signature": {
+        "P": "*bf16",
+        "R": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 64,
+        "B": 256
+      },
+      "options": {
+        "num_warps": 2
+      },
+      "success": true,
+      "hsaco_bytes": 6584,
+      "shared_bytes": 0,
+      "hsaco_sha256": "6ad2d6fe1e06e6fd2b8063d4c6ef96c10551373ada4f04c75d92db9c214869e8"
+    },
+    {
+      "arch": "gfx942",
+      "wave_size": 64,
+      "op": "mma_gate_2033",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "S": "*u16",
+        "U": "*bf16",
+        "UP": "*u32",
+        "US": "*u16",
+        "Bad": "*i32",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 2033,
+        "A": 256,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 28552,
+      "shared_bytes": 16384,
+      "hsaco_sha256": "88d226efc3442beaf0e212ffd59e3d757a08ed748ee5cc27f7d17fb5fdb1506a"
+    },
+    {
+      "arch": "gfx942",
+      "wave_size": 64,
+      "op": "mma_down_2033",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "S": "*u16",
+        "Bad": "*i32",
+        "R": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 2033,
+        "A": 128,
+        "B": 64
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "success": true,
+      "hsaco_bytes": 35600,
+      "shared_bytes": 8704,
+      "hsaco_sha256": "6b8c705ce62628081b2a9a17a2389720a5dd084192cf190b3d4642306d66fcca"
+    },
+    {
+      "arch": "gfx942",
+      "wave_size": 64,
+      "op": "pair_gate",
+      "signature": {
+        "X": "*bf16",
+        "G": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Up": "*bf16",
+        "UP": "*u32",
+        "USigns": "*u16",
+        "Bad": "*i32",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "BM": 1,
+        "U": 2
+      },
+      "options": {
+        "num_warps": 1,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 11528,
+      "shared_bytes": 256,
+      "hsaco_sha256": "285a71470626906cf7759bf59db7b3235137467f0252cb28d3b951b7e273ffa8"
+    },
+    {
+      "arch": "gfx942",
+      "wave_size": 64,
+      "op": "pair_down",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "R": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "K": 18944,
+        "S": 32,
+        "BM": 2,
+        "U": 2
+      },
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 9600,
+      "shared_bytes": 512,
+      "hsaco_sha256": "d16a3046211f4091f8bff4024fc46cd370f6c48b21a78ceb696e91aa5e697d71"
+    },
+    {
+      "arch": "gfx942",
+      "wave_size": 64,
+      "op": "attention_mm_qkv_52",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "BQ": "*bf16",
+        "BK": "*bf16",
+        "BV": "*bf16",
+        "YQ": "*bf16",
+        "YK": "*bf16",
+        "YV": "*bf16"
+      },
+      "constants": {
+        "M": 52,
+        "N": 4608,
+        "A": 32,
+        "B": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 19856,
+      "shared_bytes": 2176,
+      "hsaco_sha256": "a61199cdcaf55d5fdbabaf7603d65d48b1b0370a7f0dec2001d815896afe84ca"
+    },
+    {
+      "arch": "gfx942",
+      "wave_size": 64,
+      "op": "attention_mm_qkv_64",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "BQ": "*bf16",
+        "BK": "*bf16",
+        "BV": "*bf16",
+        "YQ": "*bf16",
+        "YK": "*bf16",
+        "YV": "*bf16"
+      },
+      "constants": {
+        "M": 64,
+        "N": 4608,
+        "A": 32,
+        "B": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 19824,
+      "shared_bytes": 2176,
+      "hsaco_sha256": "3bbae328827e6f6d3d53b71d953b3565237cc183ad23f6f53d99a8c0f83af4b8"
+    },
+    {
+      "arch": "gfx942",
+      "wave_size": 64,
+      "op": "attention_mm_qkv_2033",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "BQ": "*bf16",
+        "BK": "*bf16",
+        "BV": "*bf16",
+        "YQ": "*bf16",
+        "YK": "*bf16",
+        "YV": "*bf16"
+      },
+      "constants": {
+        "M": 2033,
+        "N": 4608,
+        "A": 128,
+        "B": 64
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 22208,
+      "shared_bytes": 4352,
+      "hsaco_sha256": "14d15c3f3b34ff73d30893f741c52a2ddc378e6e082128a797cce02607ee96d2"
+    },
+    {
+      "arch": "gfx942",
+      "wave_size": 64,
+      "op": "attention_pack_qkv",
+      "signature": {
+        "W": "*bf16",
+        "Packed": "*u32",
+        "Signs": "*u8",
+        "Invalid": "*i32"
+      },
+      "constants": {
+        "N": 4608,
+        "K": 3584,
+        "S": 16
+      },
+      "options": {},
+      "success": true,
+      "hsaco_bytes": 8976,
+      "shared_bytes": 0,
+      "hsaco_sha256": "6248381c0a5c7293abdc385e3e686a5b1fb189d6900404f1b945d371c70d7c01"
+    },
+    {
+      "arch": "gfx942",
+      "wave_size": 64,
+      "op": "attention_restore_qkv",
+      "signature": {
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u8",
+        "Bad": "*i32",
+        "Out": "*u16"
+      },
+      "constants": {
+        "N": 4608,
+        "K": 3584,
+        "S": 16,
+        "T": 256
+      },
+      "options": {
+        "num_warps": 4
+      },
+      "success": true,
+      "hsaco_bytes": 7320,
+      "shared_bytes": 0,
+      "hsaco_sha256": "c94838f032ec0fdc29a32267730d071a3bf50b28d506baa3bc101f643e716df3"
+    },
+    {
+      "arch": "gfx942",
+      "wave_size": 64,
+      "op": "attention_mv_qkv",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u8",
+        "Bad": "*i32",
+        "B1": "*bf16",
+        "B2": "*bf16",
+        "B3": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "N": 4608,
+        "T": 2
+      },
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 10384,
+      "shared_bytes": 256,
+      "hsaco_sha256": "8dcefbf157fb135d7dc1b8c4e01a03e89a7ee54107ebbce1abace375ffc8f418"
+    },
+    {
+      "arch": "gfx942",
+      "wave_size": 64,
+      "op": "attention_mm_o_52",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "BQ": "*bf16",
+        "BK": "*bf16",
+        "BV": "*bf16",
+        "YQ": "*bf16",
+        "YK": "*bf16",
+        "YV": "*bf16"
+      },
+      "constants": {
+        "M": 52,
+        "N": 3584,
+        "A": 32,
+        "B": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 16504,
+      "shared_bytes": 2176,
+      "hsaco_sha256": "2b7e55a0562279544c796bde41abdad7c17455d54cd8641f7c07a24feedbcd81"
+    },
+    {
+      "arch": "gfx942",
+      "wave_size": 64,
+      "op": "attention_mm_o_64",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "BQ": "*bf16",
+        "BK": "*bf16",
+        "BV": "*bf16",
+        "YQ": "*bf16",
+        "YK": "*bf16",
+        "YV": "*bf16"
+      },
+      "constants": {
+        "M": 64,
+        "N": 3584,
+        "A": 32,
+        "B": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 16496,
+      "shared_bytes": 2176,
+      "hsaco_sha256": "20e6bcf0dbd5c6a9eb305aae129f96db15f8b915499475531acd5995c1dff839"
+    },
+    {
+      "arch": "gfx942",
+      "wave_size": 64,
+      "op": "attention_mm_o_2033",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "BQ": "*bf16",
+        "BK": "*bf16",
+        "BV": "*bf16",
+        "YQ": "*bf16",
+        "YK": "*bf16",
+        "YV": "*bf16"
+      },
+      "constants": {
+        "M": 2033,
+        "N": 3584,
+        "A": 128,
+        "B": 64
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 19424,
+      "shared_bytes": 4352,
+      "hsaco_sha256": "ea21e3d11ca8e68f5c78ce9292ca4e72e52b2d0c21c94f9c621ac38939de8f50"
+    },
+    {
+      "arch": "gfx942",
+      "wave_size": 64,
+      "op": "attention_pack_o",
+      "signature": {
+        "W": "*bf16",
+        "Packed": "*u32",
+        "Signs": "*u8",
+        "Invalid": "*i32"
+      },
+      "constants": {
+        "N": 3584,
+        "K": 3584,
+        "S": 16
+      },
+      "options": {},
+      "success": true,
+      "hsaco_bytes": 9032,
+      "shared_bytes": 0,
+      "hsaco_sha256": "d0cfa02e16c622114efde87c6d2f9e9b974320e0d50be897675c25e016df7fe1"
+    },
+    {
+      "arch": "gfx942",
+      "wave_size": 64,
+      "op": "attention_restore_o",
+      "signature": {
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u8",
+        "Bad": "*i32",
+        "Out": "*u16"
+      },
+      "constants": {
+        "N": 3584,
+        "K": 3584,
+        "S": 16,
+        "T": 256
+      },
+      "options": {
+        "num_warps": 4
+      },
+      "success": true,
+      "hsaco_bytes": 7328,
+      "shared_bytes": 0,
+      "hsaco_sha256": "1596b671577698a77a7061a83e07946d1ef6626944347f6499a142505ebd7600"
+    },
+    {
+      "arch": "gfx942",
+      "wave_size": 64,
+      "op": "attention_mv_o",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u8",
+        "Bad": "*i32",
+        "B1": "*bf16",
+        "B2": "*bf16",
+        "B3": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "N": 3584,
+        "T": 2
+      },
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 8592,
+      "shared_bytes": 256,
+      "hsaco_sha256": "d09858f1570c1bf0cab1dbdeace1bd450dceb697af6bf84bd1aac96fd24f48e0"
+    },
+    {
+      "arch": "gfx950",
+      "wave_size": 64,
+      "op": "mma_gate_52",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "S": "*u16",
+        "U": "*bf16",
+        "UP": "*u32",
+        "US": "*u16",
+        "Bad": "*i32",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 52,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 15608,
+      "shared_bytes": 4096,
+      "hsaco_sha256": "8001253817d6f7cb666a9fe90290e8665fb34e7c98ed5819a3581d778313a1a3"
+    },
+    {
+      "arch": "gfx950",
+      "wave_size": 64,
+      "op": "mma_down_52",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "S": "*u16",
+        "Bad": "*i32",
+        "R": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 52,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1
+      },
+      "success": true,
+      "hsaco_bytes": 20216,
+      "shared_bytes": 4096,
+      "hsaco_sha256": "be69636bff14f477f96b2e9d59c39ac9bf39a6d065fa898027f2f5e85c3e23ad"
+    },
+    {
+      "arch": "gfx950",
+      "wave_size": 64,
+      "op": "down_merge_52",
+      "signature": {
+        "P": "*bf16",
+        "R": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 52,
+        "B": 256
+      },
+      "options": {
+        "num_warps": 2
+      },
+      "success": true,
+      "hsaco_bytes": 6488,
+      "shared_bytes": 0,
+      "hsaco_sha256": "cd47b946476be9569cbc62c625f926e165855f3ec7ced10a8903a8d5599e068a"
+    },
+    {
+      "arch": "gfx950",
+      "wave_size": 64,
+      "op": "mma_gate_64",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "S": "*u16",
+        "U": "*bf16",
+        "UP": "*u32",
+        "US": "*u16",
+        "Bad": "*i32",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 64,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 15560,
+      "shared_bytes": 4096,
+      "hsaco_sha256": "7b55ea93329d865a2674678aa720286bca708e71cc473a6f11dcff6b13a8735b"
+    },
+    {
+      "arch": "gfx950",
+      "wave_size": 64,
+      "op": "mma_down_64",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "S": "*u16",
+        "Bad": "*i32",
+        "R": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 64,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1
+      },
+      "success": true,
+      "hsaco_bytes": 20184,
+      "shared_bytes": 4096,
+      "hsaco_sha256": "f86af5f10c19b8d06a7bde0b3568b77ee462d74055a038a4282232a5922f9772"
+    },
+    {
+      "arch": "gfx950",
+      "wave_size": 64,
+      "op": "down_merge_64",
+      "signature": {
+        "P": "*bf16",
+        "R": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 64,
+        "B": 256
+      },
+      "options": {
+        "num_warps": 2
+      },
+      "success": true,
+      "hsaco_bytes": 6488,
+      "shared_bytes": 0,
+      "hsaco_sha256": "9bb3ae40ce0c27060987b84588ab4134d66eab69365a3914f477dde03eed4442"
+    },
+    {
+      "arch": "gfx950",
+      "wave_size": 64,
+      "op": "mma_gate_2033",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "S": "*u16",
+        "U": "*bf16",
+        "UP": "*u32",
+        "US": "*u16",
+        "Bad": "*i32",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 2033,
+        "A": 256,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 26320,
+      "shared_bytes": 16384,
+      "hsaco_sha256": "e154e94f51ed23efb7ee2864563b10da3dd097da6c9955341b8d69b3c0b29f5d"
+    },
+    {
+      "arch": "gfx950",
+      "wave_size": 64,
+      "op": "mma_down_2033",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "S": "*u16",
+        "Bad": "*i32",
+        "R": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 2033,
+        "A": 128,
+        "B": 64
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "success": true,
+      "hsaco_bytes": 29816,
+      "shared_bytes": 8704,
+      "hsaco_sha256": "f6d26cfb1b3a5cef2cbec6486c1ca6b28a6bb0fa70cb67a7ec279db9bf4b7bf7"
+    },
+    {
+      "arch": "gfx950",
+      "wave_size": 64,
+      "op": "pair_gate",
+      "signature": {
+        "X": "*bf16",
+        "G": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Up": "*bf16",
+        "UP": "*u32",
+        "USigns": "*u16",
+        "Bad": "*i32",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "BM": 1,
+        "U": 2
+      },
+      "options": {
+        "num_warps": 1,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 11280,
+      "shared_bytes": 256,
+      "hsaco_sha256": "817e5fc92ddc25417eecdbe04286e05fded6d5166c6284b5bea410a00b7b2120"
+    },
+    {
+      "arch": "gfx950",
+      "wave_size": 64,
+      "op": "pair_down",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "R": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "K": 18944,
+        "S": 32,
+        "BM": 2,
+        "U": 2
+      },
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 9496,
+      "shared_bytes": 512,
+      "hsaco_sha256": "44718df6eee61a067cb34e8684d95ae4e46380e6111e92341eb5ca09589cfc82"
+    },
+    {
+      "arch": "gfx950",
+      "wave_size": 64,
+      "op": "attention_mm_qkv_52",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "BQ": "*bf16",
+        "BK": "*bf16",
+        "BV": "*bf16",
+        "YQ": "*bf16",
+        "YK": "*bf16",
+        "YV": "*bf16"
+      },
+      "constants": {
+        "M": 52,
+        "N": 4608,
+        "A": 32,
+        "B": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 17776,
+      "shared_bytes": 2176,
+      "hsaco_sha256": "7b2afe26e668bcd2b7295dbb1f42b245d5b9859c6005cd09e7886853f78fce30"
+    },
+    {
+      "arch": "gfx950",
+      "wave_size": 64,
+      "op": "attention_mm_qkv_64",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "BQ": "*bf16",
+        "BK": "*bf16",
+        "BV": "*bf16",
+        "YQ": "*bf16",
+        "YK": "*bf16",
+        "YV": "*bf16"
+      },
+      "constants": {
+        "M": 64,
+        "N": 4608,
+        "A": 32,
+        "B": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 17840,
+      "shared_bytes": 2176,
+      "hsaco_sha256": "2475f62366f7995e9f917efe0fb40d794efed285b5ba3a4475d739bbf8a4e309"
+    },
+    {
+      "arch": "gfx950",
+      "wave_size": 64,
+      "op": "attention_mm_qkv_2033",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "BQ": "*bf16",
+        "BK": "*bf16",
+        "BV": "*bf16",
+        "YQ": "*bf16",
+        "YK": "*bf16",
+        "YV": "*bf16"
+      },
+      "constants": {
+        "M": 2033,
+        "N": 4608,
+        "A": 128,
+        "B": 64
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 19736,
+      "shared_bytes": 4352,
+      "hsaco_sha256": "11fb8cfdfb1246ec254eaa0da29db621c2a5774a207e44cb3e6df024d67f9486"
+    },
+    {
+      "arch": "gfx950",
+      "wave_size": 64,
+      "op": "attention_pack_qkv",
+      "signature": {
+        "W": "*bf16",
+        "Packed": "*u32",
+        "Signs": "*u8",
+        "Invalid": "*i32"
+      },
+      "constants": {
+        "N": 4608,
+        "K": 3584,
+        "S": 16
+      },
+      "options": {},
+      "success": true,
+      "hsaco_bytes": 8952,
+      "shared_bytes": 0,
+      "hsaco_sha256": "77f50918b859b35ad1a01f974f379063df9fba167440fcdd026ad6061e3384bf"
+    },
+    {
+      "arch": "gfx950",
+      "wave_size": 64,
+      "op": "attention_restore_qkv",
+      "signature": {
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u8",
+        "Bad": "*i32",
+        "Out": "*u16"
+      },
+      "constants": {
+        "N": 4608,
+        "K": 3584,
+        "S": 16,
+        "T": 256
+      },
+      "options": {
+        "num_warps": 4
+      },
+      "success": true,
+      "hsaco_bytes": 7320,
+      "shared_bytes": 0,
+      "hsaco_sha256": "6ec8ddef7edb5c940036e74fa1440a2f497e03d62540e23d800a295555f309a7"
+    },
+    {
+      "arch": "gfx950",
+      "wave_size": 64,
+      "op": "attention_mv_qkv",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u8",
+        "Bad": "*i32",
+        "B1": "*bf16",
+        "B2": "*bf16",
+        "B3": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "N": 4608,
+        "T": 2
+      },
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 10312,
+      "shared_bytes": 256,
+      "hsaco_sha256": "2e3b1c2e064dcad63433c9d6cc4899738cbc8592dbe940554ea0aeda8e2aeef5"
+    },
+    {
+      "arch": "gfx950",
+      "wave_size": 64,
+      "op": "attention_mm_o_52",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "BQ": "*bf16",
+        "BK": "*bf16",
+        "BV": "*bf16",
+        "YQ": "*bf16",
+        "YK": "*bf16",
+        "YV": "*bf16"
+      },
+      "constants": {
+        "M": 52,
+        "N": 3584,
+        "A": 32,
+        "B": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 15184,
+      "shared_bytes": 2176,
+      "hsaco_sha256": "34696a6845788bed6bb2a45efc776feba415bd6354b9ca295d1c4ecc3c7d332f"
+    },
+    {
+      "arch": "gfx950",
+      "wave_size": 64,
+      "op": "attention_mm_o_64",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "BQ": "*bf16",
+        "BK": "*bf16",
+        "BV": "*bf16",
+        "YQ": "*bf16",
+        "YK": "*bf16",
+        "YV": "*bf16"
+      },
+      "constants": {
+        "M": 64,
+        "N": 3584,
+        "A": 32,
+        "B": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 15168,
+      "shared_bytes": 2176,
+      "hsaco_sha256": "97851bb01f7e6b7a91c5b80a29e41496047c2f9ea412b6514465155413273782"
+    },
+    {
+      "arch": "gfx950",
+      "wave_size": 64,
+      "op": "attention_mm_o_2033",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "BQ": "*bf16",
+        "BK": "*bf16",
+        "BV": "*bf16",
+        "YQ": "*bf16",
+        "YK": "*bf16",
+        "YV": "*bf16"
+      },
+      "constants": {
+        "M": 2033,
+        "N": 3584,
+        "A": 128,
+        "B": 64
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 17024,
+      "shared_bytes": 4352,
+      "hsaco_sha256": "6363524c2d9f9c7318aa4a9261d8c53b7932299c93fe40a1efe8b6dde8b4d553"
+    },
+    {
+      "arch": "gfx950",
+      "wave_size": 64,
+      "op": "attention_pack_o",
+      "signature": {
+        "W": "*bf16",
+        "Packed": "*u32",
+        "Signs": "*u8",
+        "Invalid": "*i32"
+      },
+      "constants": {
+        "N": 3584,
+        "K": 3584,
+        "S": 16
+      },
+      "options": {},
+      "success": true,
+      "hsaco_bytes": 9000,
+      "shared_bytes": 0,
+      "hsaco_sha256": "b1106243ff1e309fc2092797c99fc413a6b67c21ee7874b31c041cd9d69271c2"
+    },
+    {
+      "arch": "gfx950",
+      "wave_size": 64,
+      "op": "attention_restore_o",
+      "signature": {
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u8",
+        "Bad": "*i32",
+        "Out": "*u16"
+      },
+      "constants": {
+        "N": 3584,
+        "K": 3584,
+        "S": 16,
+        "T": 256
+      },
+      "options": {
+        "num_warps": 4
+      },
+      "success": true,
+      "hsaco_bytes": 7328,
+      "shared_bytes": 0,
+      "hsaco_sha256": "50dc6b90a59dc2385e8f442ea7a3695cfb8ef9b12c3fec1e7038b9a3c36363d9"
+    },
+    {
+      "arch": "gfx950",
+      "wave_size": 64,
+      "op": "attention_mv_o",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u8",
+        "Bad": "*i32",
+        "B1": "*bf16",
+        "B2": "*bf16",
+        "B3": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "N": 3584,
+        "T": 2
+      },
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 8496,
+      "shared_bytes": 256,
+      "hsaco_sha256": "cd0f3bc27baf5dce68e3e8606c4be8aa2c5070a2e1d8eada5998b2bce943e0b2"
+    },
+    {
+      "arch": "gfx1100",
+      "wave_size": 32,
+      "op": "mma_gate_52",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "S": "*u16",
+        "U": "*bf16",
+        "UP": "*u32",
+        "US": "*u16",
+        "Bad": "*i32",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 52,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 23584,
+      "shared_bytes": 4096,
+      "hsaco_sha256": "fba061aa3cd9de4d821e494f3b2ea7c5be1c47825a8d66c58dea6b2e662b412c"
+    },
+    {
+      "arch": "gfx1100",
+      "wave_size": 32,
+      "op": "mma_down_52",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "S": "*u16",
+        "Bad": "*i32",
+        "R": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 52,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1
+      },
+      "success": true,
+      "hsaco_bytes": 47784,
+      "shared_bytes": 4096,
+      "hsaco_sha256": "d443c7f7bbc4219e91bd2be95746d1c42290e0e7ad43d9055c86b549b4223e39"
+    },
+    {
+      "arch": "gfx1100",
+      "wave_size": 32,
+      "op": "down_merge_52",
+      "signature": {
+        "P": "*bf16",
+        "R": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 52,
+        "B": 256
+      },
+      "options": {
+        "num_warps": 2
+      },
+      "success": true,
+      "hsaco_bytes": 6336,
+      "shared_bytes": 0,
+      "hsaco_sha256": "f88c953401dd07fd45047af0b0dafa09a060135bc527339fa934d069e7b80518"
+    },
+    {
+      "arch": "gfx1100",
+      "wave_size": 32,
+      "op": "mma_gate_64",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "S": "*u16",
+        "U": "*bf16",
+        "UP": "*u32",
+        "US": "*u16",
+        "Bad": "*i32",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 64,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 24240,
+      "shared_bytes": 4096,
+      "hsaco_sha256": "baf4f5a57963275a3a6b2cc09de94fbfb4c52e513967e6f71584e7a4facdb77d"
+    },
+    {
+      "arch": "gfx1100",
+      "wave_size": 32,
+      "op": "mma_down_64",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "S": "*u16",
+        "Bad": "*i32",
+        "R": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 64,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1
+      },
+      "success": true,
+      "hsaco_bytes": 49208,
+      "shared_bytes": 4096,
+      "hsaco_sha256": "b9bae6ce212291cef47740ab0f3ba8d881e8f63d25e104236ec56aa2b2620ac0"
+    },
+    {
+      "arch": "gfx1100",
+      "wave_size": 32,
+      "op": "down_merge_64",
+      "signature": {
+        "P": "*bf16",
+        "R": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 64,
+        "B": 256
+      },
+      "options": {
+        "num_warps": 2
+      },
+      "success": true,
+      "hsaco_bytes": 6336,
+      "shared_bytes": 0,
+      "hsaco_sha256": "edb46630f21f47ca40e095f5dba2decd977edb8a11f800ab358504fdbe23d044"
+    },
+    {
+      "arch": "gfx1100",
+      "wave_size": 32,
+      "op": "mma_gate_2033",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "S": "*u16",
+        "U": "*bf16",
+        "UP": "*u32",
+        "US": "*u16",
+        "Bad": "*i32",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 2033,
+        "A": 256,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 64328,
+      "shared_bytes": 16384,
+      "hsaco_sha256": "db3bb1b5ba175f135a64ebfe72f88733600606b69197623a4b4b559a72743fd3"
+    },
+    {
+      "arch": "gfx1100",
+      "wave_size": 32,
+      "op": "mma_down_2033",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "S": "*u16",
+        "Bad": "*i32",
+        "R": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 2033,
+        "A": 128,
+        "B": 64
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "success": true,
+      "hsaco_bytes": 85320,
+      "shared_bytes": 8192,
+      "hsaco_sha256": "e4d2dc07e70f6f544e8f90cf9bb0a4f43fccc0a3a4f3c2ca4c135e86bd2e1197"
+    },
+    {
+      "arch": "gfx1100",
+      "wave_size": 32,
+      "op": "pair_gate",
+      "signature": {
+        "X": "*bf16",
+        "G": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Up": "*bf16",
+        "UP": "*u32",
+        "USigns": "*u16",
+        "Bad": "*i32",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "BM": 1,
+        "U": 2
+      },
+      "options": {
+        "num_warps": 1,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 11816,
+      "shared_bytes": 256,
+      "hsaco_sha256": "824bda23b453b5b2f168ba319deb8b7d09c537ba85f1e157460a7696b2d4c7ef"
+    },
+    {
+      "arch": "gfx1100",
+      "wave_size": 32,
+      "op": "pair_down",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "R": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "K": 18944,
+        "S": 32,
+        "BM": 2,
+        "U": 2
+      },
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 9360,
+      "shared_bytes": 512,
+      "hsaco_sha256": "650465d9776fa2b4e470591e98018b37431c3c7536ccda0decb63c1eb6cbde4c"
+    },
+    {
+      "arch": "gfx1100",
+      "wave_size": 32,
+      "op": "attention_mm_qkv_52",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "BQ": "*bf16",
+        "BK": "*bf16",
+        "BV": "*bf16",
+        "YQ": "*bf16",
+        "YK": "*bf16",
+        "YV": "*bf16"
+      },
+      "constants": {
+        "M": 52,
+        "N": 4608,
+        "A": 32,
+        "B": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 27040,
+      "shared_bytes": 2176,
+      "hsaco_sha256": "599d2ec9644a99b36d119be70b1d67b351b8adcc30fc38caf976fd943ddb3c48"
+    },
+    {
+      "arch": "gfx1100",
+      "wave_size": 32,
+      "op": "attention_mm_qkv_64",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "BQ": "*bf16",
+        "BK": "*bf16",
+        "BV": "*bf16",
+        "YQ": "*bf16",
+        "YK": "*bf16",
+        "YV": "*bf16"
+      },
+      "constants": {
+        "M": 64,
+        "N": 4608,
+        "A": 32,
+        "B": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 26952,
+      "shared_bytes": 2176,
+      "hsaco_sha256": "76049075ef74c65f01aa6f496997407a8b73d1967d04df28652828edd8ed12d9"
+    },
+    {
+      "arch": "gfx1100",
+      "wave_size": 32,
+      "op": "attention_mm_qkv_2033",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "BQ": "*bf16",
+        "BK": "*bf16",
+        "BV": "*bf16",
+        "YQ": "*bf16",
+        "YK": "*bf16",
+        "YV": "*bf16"
+      },
+      "constants": {
+        "M": 2033,
+        "N": 4608,
+        "A": 128,
+        "B": 64
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 51184,
+      "shared_bytes": 4352,
+      "hsaco_sha256": "1f58531a0374045d6117fbaf586da1e12e01b2dbec103a14e835752ec6b2b717"
+    },
+    {
+      "arch": "gfx1100",
+      "wave_size": 32,
+      "op": "attention_pack_qkv",
+      "signature": {
+        "W": "*bf16",
+        "Packed": "*u32",
+        "Signs": "*u8",
+        "Invalid": "*i32"
+      },
+      "constants": {
+        "N": 4608,
+        "K": 3584,
+        "S": 16
+      },
+      "options": {},
+      "success": true,
+      "hsaco_bytes": 9120,
+      "shared_bytes": 0,
+      "hsaco_sha256": "0dc2a87a711aacb9b5e8ac43ebdd13dc9486e0c31c8dbb5ee7f57a39fdc11ef0"
+    },
+    {
+      "arch": "gfx1100",
+      "wave_size": 32,
+      "op": "attention_restore_qkv",
+      "signature": {
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u8",
+        "Bad": "*i32",
+        "Out": "*u16"
+      },
+      "constants": {
+        "N": 4608,
+        "K": 3584,
+        "S": 16,
+        "T": 256
+      },
+      "options": {
+        "num_warps": 4
+      },
+      "success": true,
+      "hsaco_bytes": 8472,
+      "shared_bytes": 0,
+      "hsaco_sha256": "2b6bc8ab753ef535693d6dd85a1e151bd5405cff98cf46560d0f34c0223ba900"
+    },
+    {
+      "arch": "gfx1100",
+      "wave_size": 32,
+      "op": "attention_mv_qkv",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u8",
+        "Bad": "*i32",
+        "B1": "*bf16",
+        "B2": "*bf16",
+        "B3": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "N": 4608,
+        "T": 2
+      },
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 10232,
+      "shared_bytes": 256,
+      "hsaco_sha256": "80aa9836ef1f9dcd00f4bd41e2d751a5e645f49e5b52dd1bfb8b73660a9a86c5"
+    },
+    {
+      "arch": "gfx1100",
+      "wave_size": 32,
+      "op": "attention_mm_o_52",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "BQ": "*bf16",
+        "BK": "*bf16",
+        "BV": "*bf16",
+        "YQ": "*bf16",
+        "YK": "*bf16",
+        "YV": "*bf16"
+      },
+      "constants": {
+        "M": 52,
+        "N": 3584,
+        "A": 32,
+        "B": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 25664,
+      "shared_bytes": 2176,
+      "hsaco_sha256": "b1ccc54bf9a4aabe1b9fdf7ff378c37156ee5b006bc3a8d2652deded63dc44dc"
+    },
+    {
+      "arch": "gfx1100",
+      "wave_size": 32,
+      "op": "attention_mm_o_64",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "BQ": "*bf16",
+        "BK": "*bf16",
+        "BV": "*bf16",
+        "YQ": "*bf16",
+        "YK": "*bf16",
+        "YV": "*bf16"
+      },
+      "constants": {
+        "M": 64,
+        "N": 3584,
+        "A": 32,
+        "B": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 24840,
+      "shared_bytes": 2176,
+      "hsaco_sha256": "f8849db3ed2607f09e841f3bca64b61c97c1340f272d09c8ac2d2a66cdc90f4a"
+    },
+    {
+      "arch": "gfx1100",
+      "wave_size": 32,
+      "op": "attention_mm_o_2033",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "BQ": "*bf16",
+        "BK": "*bf16",
+        "BV": "*bf16",
+        "YQ": "*bf16",
+        "YK": "*bf16",
+        "YV": "*bf16"
+      },
+      "constants": {
+        "M": 2033,
+        "N": 3584,
+        "A": 128,
+        "B": 64
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 45440,
+      "shared_bytes": 4352,
+      "hsaco_sha256": "1ae930e0e91626fcd1795a6936965f1acad29b83e78d4953d98fbf36c2f09152"
+    },
+    {
+      "arch": "gfx1100",
+      "wave_size": 32,
+      "op": "attention_pack_o",
+      "signature": {
+        "W": "*bf16",
+        "Packed": "*u32",
+        "Signs": "*u8",
+        "Invalid": "*i32"
+      },
+      "constants": {
+        "N": 3584,
+        "K": 3584,
+        "S": 16
+      },
+      "options": {},
+      "success": true,
+      "hsaco_bytes": 9240,
+      "shared_bytes": 0,
+      "hsaco_sha256": "10db27f2088c3a75bd43176d139016afc99b6fd25e69619bac1697419301d903"
+    },
+    {
+      "arch": "gfx1100",
+      "wave_size": 32,
+      "op": "attention_restore_o",
+      "signature": {
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u8",
+        "Bad": "*i32",
+        "Out": "*u16"
+      },
+      "constants": {
+        "N": 3584,
+        "K": 3584,
+        "S": 16,
+        "T": 256
+      },
+      "options": {
+        "num_warps": 4
+      },
+      "success": true,
+      "hsaco_bytes": 8600,
+      "shared_bytes": 0,
+      "hsaco_sha256": "e2b7cd697ffe9dfca81bee1e108fbb23d8163b421f7c5bb51922c7411b7d1137"
+    },
+    {
+      "arch": "gfx1100",
+      "wave_size": 32,
+      "op": "attention_mv_o",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u8",
+        "Bad": "*i32",
+        "B1": "*bf16",
+        "B2": "*bf16",
+        "B3": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "N": 3584,
+        "T": 2
+      },
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 7992,
+      "shared_bytes": 256,
+      "hsaco_sha256": "18e31175849443fba970c684284f98d91b181c8e156d724fb586a17beb298c16"
+    },
+    {
+      "arch": "gfx1201",
+      "wave_size": 32,
+      "op": "mma_gate_52",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "S": "*u16",
+        "U": "*bf16",
+        "UP": "*u32",
+        "US": "*u16",
+        "Bad": "*i32",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 52,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 23424,
+      "shared_bytes": 4096,
+      "hsaco_sha256": "a9fdcfebe20044454d3e2430b11102df1ee3d56b2594d035c6a79f74f70afa0c"
+    },
+    {
+      "arch": "gfx1201",
+      "wave_size": 32,
+      "op": "mma_down_52",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "S": "*u16",
+        "Bad": "*i32",
+        "R": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 52,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1
+      },
+      "success": true,
+      "hsaco_bytes": 43840,
+      "shared_bytes": 4096,
+      "hsaco_sha256": "278b21613a7bf2ff5ba72ab7902f3512eac24f4c8fa6e2688636389ac4c2b7cb"
+    },
+    {
+      "arch": "gfx1201",
+      "wave_size": 32,
+      "op": "down_merge_52",
+      "signature": {
+        "P": "*bf16",
+        "R": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 52,
+        "B": 256
+      },
+      "options": {
+        "num_warps": 2
+      },
+      "success": true,
+      "hsaco_bytes": 6640,
+      "shared_bytes": 0,
+      "hsaco_sha256": "698cddd638daf5cb33cf7e71b71eca50fc688eeeee4d6c37fd7306ba664cdf67"
+    },
+    {
+      "arch": "gfx1201",
+      "wave_size": 32,
+      "op": "mma_gate_64",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "S": "*u16",
+        "U": "*bf16",
+        "UP": "*u32",
+        "US": "*u16",
+        "Bad": "*i32",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 64,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 24016,
+      "shared_bytes": 4096,
+      "hsaco_sha256": "9a64a3bd3c30a6c933882076913719dcfe3fd40b46cfbdc65654df0fc46eb009"
+    },
+    {
+      "arch": "gfx1201",
+      "wave_size": 32,
+      "op": "mma_down_64",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "S": "*u16",
+        "Bad": "*i32",
+        "R": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 64,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1
+      },
+      "success": true,
+      "hsaco_bytes": 45312,
+      "shared_bytes": 4096,
+      "hsaco_sha256": "846881441bf5992f0bc95923fc88517695b42e044145ae75cf2ef409637dee54"
+    },
+    {
+      "arch": "gfx1201",
+      "wave_size": 32,
+      "op": "down_merge_64",
+      "signature": {
+        "P": "*bf16",
+        "R": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 64,
+        "B": 256
+      },
+      "options": {
+        "num_warps": 2
+      },
+      "success": true,
+      "hsaco_bytes": 6640,
+      "shared_bytes": 0,
+      "hsaco_sha256": "4880fc49cecd0b37640ad71c3fb339b323a2b3b4b7697dce3f68c1abea908a7a"
+    },
+    {
+      "arch": "gfx1201",
+      "wave_size": 32,
+      "op": "mma_gate_2033",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "S": "*u16",
+        "U": "*bf16",
+        "UP": "*u32",
+        "US": "*u16",
+        "Bad": "*i32",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 2033,
+        "A": 256,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 66328,
+      "shared_bytes": 16384,
+      "hsaco_sha256": "5705b897add1fdddd0eb19a2d6e8cbe6126f45bb82e9f7da15d19022aa6171fd"
+    },
+    {
+      "arch": "gfx1201",
+      "wave_size": 32,
+      "op": "mma_down_2033",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "S": "*u16",
+        "Bad": "*i32",
+        "R": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "M": 2033,
+        "A": 128,
+        "B": 64
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "success": true,
+      "hsaco_bytes": 94280,
+      "shared_bytes": 8192,
+      "hsaco_sha256": "c35364e76ee31ce6be52c4b7cc2678dec5b037bd1c4cac381b79850632643de6"
+    },
+    {
+      "arch": "gfx1201",
+      "wave_size": 32,
+      "op": "pair_gate",
+      "signature": {
+        "X": "*bf16",
+        "G": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Up": "*bf16",
+        "UP": "*u32",
+        "USigns": "*u16",
+        "Bad": "*i32",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "BM": 1,
+        "U": 2
+      },
+      "options": {
+        "num_warps": 1,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 12184,
+      "shared_bytes": 256,
+      "hsaco_sha256": "6920e0aa625aac33e661f41367ead63448a7480b9769689be818201a76742702"
+    },
+    {
+      "arch": "gfx1201",
+      "wave_size": 32,
+      "op": "pair_down",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "R": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "K": 18944,
+        "S": 32,
+        "BM": 2,
+        "U": 2
+      },
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 9496,
+      "shared_bytes": 512,
+      "hsaco_sha256": "47eb7aa161f8838322e4e8cc74c51d97b9de40a220fb09675cc9caca7d940278"
+    },
+    {
+      "arch": "gfx1201",
+      "wave_size": 32,
+      "op": "attention_mm_qkv_52",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "BQ": "*bf16",
+        "BK": "*bf16",
+        "BV": "*bf16",
+        "YQ": "*bf16",
+        "YK": "*bf16",
+        "YV": "*bf16"
+      },
+      "constants": {
+        "M": 52,
+        "N": 4608,
+        "A": 32,
+        "B": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 27856,
+      "shared_bytes": 2176,
+      "hsaco_sha256": "6b33a38d294a2758f92b7517bb97965fcaa2d94454e716b69686c23f25f61594"
+    },
+    {
+      "arch": "gfx1201",
+      "wave_size": 32,
+      "op": "attention_mm_qkv_64",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "BQ": "*bf16",
+        "BK": "*bf16",
+        "BV": "*bf16",
+        "YQ": "*bf16",
+        "YK": "*bf16",
+        "YV": "*bf16"
+      },
+      "constants": {
+        "M": 64,
+        "N": 4608,
+        "A": 32,
+        "B": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 27632,
+      "shared_bytes": 2176,
+      "hsaco_sha256": "bb89b89bd4b72b8e6d9d594b4713ecd7f159b8806ada173e0a7cee4dd59125e7"
+    },
+    {
+      "arch": "gfx1201",
+      "wave_size": 32,
+      "op": "attention_mm_qkv_2033",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "BQ": "*bf16",
+        "BK": "*bf16",
+        "BV": "*bf16",
+        "YQ": "*bf16",
+        "YK": "*bf16",
+        "YV": "*bf16"
+      },
+      "constants": {
+        "M": 2033,
+        "N": 4608,
+        "A": 128,
+        "B": 64
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 52552,
+      "shared_bytes": 4352,
+      "hsaco_sha256": "d4f0e693efe66d40494108cb6d5c4e6a24d2fe01684aca74f87bf8661b47beb4"
+    },
+    {
+      "arch": "gfx1201",
+      "wave_size": 32,
+      "op": "attention_pack_qkv",
+      "signature": {
+        "W": "*bf16",
+        "Packed": "*u32",
+        "Signs": "*u8",
+        "Invalid": "*i32"
+      },
+      "constants": {
+        "N": 4608,
+        "K": 3584,
+        "S": 16
+      },
+      "options": {},
+      "success": true,
+      "hsaco_bytes": 9224,
+      "shared_bytes": 0,
+      "hsaco_sha256": "1e1fc2bfe201ee5c6d328ff1a6a655e587f5b37b358846ed1f0c2bede70567ec"
+    },
+    {
+      "arch": "gfx1201",
+      "wave_size": 32,
+      "op": "attention_restore_qkv",
+      "signature": {
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u8",
+        "Bad": "*i32",
+        "Out": "*u16"
+      },
+      "constants": {
+        "N": 4608,
+        "K": 3584,
+        "S": 16,
+        "T": 256
+      },
+      "options": {
+        "num_warps": 4
+      },
+      "success": true,
+      "hsaco_bytes": 8920,
+      "shared_bytes": 0,
+      "hsaco_sha256": "ce378eb74d319cc10323dc4aff1926943a9c4243900c938062a02c612b51a34e"
+    },
+    {
+      "arch": "gfx1201",
+      "wave_size": 32,
+      "op": "attention_mv_qkv",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u8",
+        "Bad": "*i32",
+        "B1": "*bf16",
+        "B2": "*bf16",
+        "B3": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "N": 4608,
+        "T": 2
+      },
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 10488,
+      "shared_bytes": 256,
+      "hsaco_sha256": "7bebc9d39ab5e93f324943bf0b961679ea6736607def6d7f8aabe5f894c4f864"
+    },
+    {
+      "arch": "gfx1201",
+      "wave_size": 32,
+      "op": "attention_mm_o_52",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "BQ": "*bf16",
+        "BK": "*bf16",
+        "BV": "*bf16",
+        "YQ": "*bf16",
+        "YK": "*bf16",
+        "YV": "*bf16"
+      },
+      "constants": {
+        "M": 52,
+        "N": 3584,
+        "A": 32,
+        "B": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 25976,
+      "shared_bytes": 2176,
+      "hsaco_sha256": "3315b454ea568c2a2b4a63797cf78374f82a38d1f86f82fa263c77ab38e7c835"
+    },
+    {
+      "arch": "gfx1201",
+      "wave_size": 32,
+      "op": "attention_mm_o_64",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "BQ": "*bf16",
+        "BK": "*bf16",
+        "BV": "*bf16",
+        "YQ": "*bf16",
+        "YK": "*bf16",
+        "YV": "*bf16"
+      },
+      "constants": {
+        "M": 64,
+        "N": 3584,
+        "A": 32,
+        "B": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 24888,
+      "shared_bytes": 2176,
+      "hsaco_sha256": "ea6f8cc4b2f84ae016c24be2bf6a64bffb5207d094f064011839a80a1607a660"
+    },
+    {
+      "arch": "gfx1201",
+      "wave_size": 32,
+      "op": "attention_mm_o_2033",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u16",
+        "Bad": "*i32",
+        "BQ": "*bf16",
+        "BK": "*bf16",
+        "BV": "*bf16",
+        "YQ": "*bf16",
+        "YK": "*bf16",
+        "YV": "*bf16"
+      },
+      "constants": {
+        "M": 2033,
+        "N": 3584,
+        "A": 128,
+        "B": 64
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 45952,
+      "shared_bytes": 4352,
+      "hsaco_sha256": "a2e157af5257f9afe01bc49ea3cf2de3578b95369e4d201872591c757ddc988e"
+    },
+    {
+      "arch": "gfx1201",
+      "wave_size": 32,
+      "op": "attention_pack_o",
+      "signature": {
+        "W": "*bf16",
+        "Packed": "*u32",
+        "Signs": "*u8",
+        "Invalid": "*i32"
+      },
+      "constants": {
+        "N": 3584,
+        "K": 3584,
+        "S": 16
+      },
+      "options": {},
+      "success": true,
+      "hsaco_bytes": 9240,
+      "shared_bytes": 0,
+      "hsaco_sha256": "25e251c6b14aec4edb34bfedaade14456aaa164b7380363f01e1d78d77f24fcf"
+    },
+    {
+      "arch": "gfx1201",
+      "wave_size": 32,
+      "op": "attention_restore_o",
+      "signature": {
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u8",
+        "Bad": "*i32",
+        "Out": "*u16"
+      },
+      "constants": {
+        "N": 3584,
+        "K": 3584,
+        "S": 16,
+        "T": 256
+      },
+      "options": {
+        "num_warps": 4
+      },
+      "success": true,
+      "hsaco_bytes": 8928,
+      "shared_bytes": 0,
+      "hsaco_sha256": "a6620c6eb31b8c200c64944494ec20fc73f95aa1d1bda143789d4d9d1069e3a0"
+    },
+    {
+      "arch": "gfx1201",
+      "wave_size": 32,
+      "op": "attention_mv_o",
+      "signature": {
+        "X": "*bf16",
+        "W": "*bf16",
+        "P": "*u32",
+        "Signs": "*u8",
+        "Bad": "*i32",
+        "B1": "*bf16",
+        "B2": "*bf16",
+        "B3": "*bf16",
+        "Y": "*bf16"
+      },
+      "constants": {
+        "N": 3584,
+        "T": 2
+      },
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "success": true,
+      "hsaco_bytes": 8112,
+      "shared_bytes": 256,
+      "hsaco_sha256": "0ff5f3b70a709ee6507d5376fb6a903dcc76272347b5aa3fd45290a8bc6c98da"
+    }
+  ]
+}

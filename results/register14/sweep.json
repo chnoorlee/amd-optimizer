@@ -1,0 +1,819 @@
+{
+  "mode": "attention_tile_sweep",
+  "length": 2033,
+  "graph": false,
+  "seed": 1402033,
+  "warmup": 12,
+  "repeats": 8,
+  "card": "0",
+  "visible": "2846853bb388522c22f554bd5388d8c487336cc90143bba425cb865622865343",
+  "tiles": {
+    "production": [
+      128,
+      64,
+      4
+    ],
+    "more_warps": [
+      128,
+      64,
+      8
+    ],
+    "half_m": [
+      64,
+      64,
+      4
+    ],
+    "half_n": [
+      128,
+      32,
+      4
+    ]
+  },
+  "torch": "2.8.0+cu128",
+  "triton": "3.4.0",
+  "device": "NVIDIA GeForce RTX 4090",
+  "sources": {
+    "register14/sweep.py": "85a8ab22871173fe9066d361b385036ab07b6aaf56e36277d9ca8ce7266e7dbb",
+    "register14/micro.py": "08cfb70acf80f30ed627afe268c32881068c3c1f7dd6c83efc9c4e4f62c9cebb",
+    "direct12/micro.py": "b26a9caf521b5d03da906dac9b3e108fad1c583f33fd6db6c359603ccb46f673",
+    "amd_optimizer/attention13.py": "0bfd49ea8abadb684a59b66474e81ed9ebd61c463eace8bf1238a6a388c20f31",
+    "amd_optimizer/attention14.py": "20d27c4fc6610d29b15e09d6fe88e0455b1541d2b388766000b21d69a2f094ed"
+  },
+  "weights_sha256": {
+    "model.layers.0.self_attn.q_proj.weight": "d2bbccdb5f2f2ff17e2e5d4798e20e549e7cc7f4035323e414069da50f850fa9",
+    "model.layers.0.self_attn.q_proj.bias": "649100b462c49935eb75517ad90cc99bc748614c5a295202fd8569209e6275fc",
+    "model.layers.0.self_attn.k_proj.weight": "cebad24a60f2ec43ec037ed65b38ce741fb03d88e1fd38beb60917103bc632ed",
+    "model.layers.0.self_attn.k_proj.bias": "43267c3641bc1dd9d5c90a4ceabba9fcd0630dd63c85fc8344b6aa1cc154848e",
+    "model.layers.0.self_attn.v_proj.weight": "3cf3a2c91bc7953b4069e6e1f628abd8a3178f8184519cc0c8e008d4adaccb9d",
+    "model.layers.0.self_attn.v_proj.bias": "2cc1e6d7dbadd498bcaab48433acfb84e0b6f51c31f73f7c501430c36ec4fa99",
+    "model.layers.0.self_attn.o_proj.weight": "1433c2fedec7a47a940f764f9436c68c822c1f67e8819f09ee457ee9c1822b29"
+  },
+  "cases": [
+    {
+      "op": "qkv",
+      "stats": {
+        "production": {
+          "n_regs": 255,
+          "n_spills": 98,
+          "shared": 9216,
+          "bit_mismatches": [
+            0,
+            0,
+            0
+          ],
+          "median_us": 901.6320109367371
+        },
+        "more_warps": {
+          "n_regs": 255,
+          "n_spills": 8,
+          "shared": 18432,
+          "bit_mismatches": [
+            0,
+            0,
+            0
+          ],
+          "median_us": 1334.9120020866394
+        },
+        "half_m": {
+          "n_regs": 255,
+          "n_spills": 8,
+          "shared": 9216,
+          "bit_mismatches": [
+            0,
+            0,
+            0
+          ],
+          "median_us": 1274.2400169372559
+        },
+        "half_n": {
+          "n_regs": 255,
+          "n_spills": 0,
+          "shared": 5120,
+          "bit_mismatches": [
+            0,
+            0,
+            0
+          ],
+          "median_us": 1245.1199889183044
+        }
+      },
+      "samples": [
+        {
+          "order": [
+            "half_m",
+            "production",
+            "half_n",
+            "more_warps"
+          ],
+          "us": {
+            "half_m": 1401.8559455871582,
+            "production": 982.912003993988,
+            "half_n": 1354.6240329742432,
+            "more_warps": 1411.3279581069946
+          }
+        },
+        {
+          "order": [
+            "half_n",
+            "production",
+            "more_warps",
+            "half_m"
+          ],
+          "us": {
+            "half_n": 1356.7999601364136,
+            "production": 1003.775954246521,
+            "more_warps": 1468.5440063476562,
+            "half_m": 1212.1599912643433
+          }
+        },
+        {
+          "order": [
+            "more_warps",
+            "production",
+            "half_n",
+            "half_m"
+          ],
+          "us": {
+            "more_warps": 1319.6799755096436,
+            "production": 884.3520283699036,
+            "half_n": 1239.2959594726562,
+            "half_m": 1255.552053451538
+          }
+        },
+        {
+          "order": [
+            "production",
+            "half_m",
+            "half_n",
+            "more_warps"
+          ],
+          "us": {
+            "production": 903.1680226325989,
+            "half_m": 1233.2799434661865,
+            "half_n": 1214.3360376358032,
+            "more_warps": 1286.0159873962402
+          }
+        },
+        {
+          "order": [
+            "half_m",
+            "more_warps",
+            "half_n",
+            "production"
+          ],
+          "us": {
+            "half_m": 1267.840027809143,
+            "more_warps": 1363.968014717102,
+            "half_n": 1120.6400394439697,
+            "production": 855.679988861084
+          }
+        },
+        {
+          "order": [
+            "production",
+            "more_warps",
+            "half_n",
+            "half_m"
+          ],
+          "us": {
+            "production": 872.5759983062744,
+            "more_warps": 1342.3360586166382,
+            "half_n": 1249.6639490127563,
+            "half_m": 1247.488021850586
+          }
+        },
+        {
+          "order": [
+            "half_m",
+            "more_warps",
+            "production",
+            "half_n"
+          ],
+          "us": {
+            "half_m": 1259.6479654312134,
+            "more_warps": 1303.1680583953857,
+            "production": 897.9200124740601,
+            "half_n": 1208.575963973999
+          }
+        },
+        {
+          "order": [
+            "production",
+            "half_m",
+            "more_warps",
+            "half_n"
+          ],
+          "us": {
+            "production": 905.4719805717468,
+            "half_m": 1310.9760284423828,
+            "more_warps": 1175.6800413131714,
+            "half_n": 1181.696057319641
+          }
+        },
+        {
+          "order": [
+            "half_n",
+            "half_m",
+            "production",
+            "more_warps"
+          ],
+          "us": {
+            "half_n": 1254.6559572219849,
+            "half_m": 1285.248041152954,
+            "production": 912.6399755477905,
+            "more_warps": 1347.3279476165771
+          }
+        },
+        {
+          "order": [
+            "half_m",
+            "production",
+            "more_warps",
+            "half_n"
+          ],
+          "us": {
+            "half_m": 1293.1840419769287,
+            "production": 914.5600199699402,
+            "more_warps": 1365.887999534607,
+            "half_n": 1258.4960460662842
+          }
+        },
+        {
+          "order": [
+            "more_warps",
+            "half_n",
+            "production",
+            "half_m"
+          ],
+          "us": {
+            "more_warps": 1319.808006286621,
+            "half_n": 1134.8479986190796,
+            "production": 915.0720238685608,
+            "half_m": 1279.9999713897705
+          }
+        },
+        {
+          "order": [
+            "half_m",
+            "half_n",
+            "production",
+            "more_warps"
+          ],
+          "us": {
+            "half_m": 1259.2639923095703,
+            "half_n": 1215.4879570007324,
+            "production": 893.3119773864746,
+            "more_warps": 1339.136004447937
+          }
+        },
+        {
+          "order": [
+            "half_n",
+            "more_warps",
+            "half_m",
+            "production"
+          ],
+          "us": {
+            "half_n": 1249.9200105667114,
+            "more_warps": 1326.3360261917114,
+            "half_m": 1268.7360048294067,
+            "production": 949.7600197792053
+          }
+        },
+        {
+          "order": [
+            "production",
+            "more_warps",
+            "half_m",
+            "half_n"
+          ],
+          "us": {
+            "production": 805.6319952011108,
+            "more_warps": 1293.8239574432373,
+            "half_m": 1275.6479978561401,
+            "half_n": 1241.3439750671387
+          }
+        },
+        {
+          "order": [
+            "production",
+            "half_n",
+            "more_warps",
+            "half_m"
+          ],
+          "us": {
+            "production": 900.6080031394958,
+            "half_n": 1243.6480522155762,
+            "more_warps": 1369.3439960479736,
+            "half_m": 1283.8399410247803
+          }
+        },
+        {
+          "order": [
+            "half_n",
+            "production",
+            "half_m",
+            "more_warps"
+          ],
+          "us": {
+            "half_n": 1272.1920013427734,
+            "production": 873.8560080528259,
+            "half_m": 1226.3679504394531,
+            "more_warps": 1192.7039623260498
+          }
+        },
+        {
+          "order": [
+            "more_warps",
+            "half_n",
+            "half_m",
+            "production"
+          ],
+          "us": {
+            "more_warps": 1284.8639488220215,
+            "half_n": 1255.0400495529175,
+            "half_m": 1280.2560329437256,
+            "production": 917.1199798583984
+          }
+        },
+        {
+          "order": [
+            "half_m",
+            "half_n",
+            "more_warps",
+            "production"
+          ],
+          "us": {
+            "half_m": 1272.8320360183716,
+            "half_n": 1243.1360483169556,
+            "more_warps": 1355.5200099945068,
+            "production": 927.6160001754761
+          }
+        },
+        {
+          "order": [
+            "half_n",
+            "half_m",
+            "more_warps",
+            "production"
+          ],
+          "us": {
+            "half_n": 1250.048041343689,
+            "half_m": 1311.8720054626465,
+            "more_warps": 1187.7119541168213,
+            "production": 893.0559754371643
+          }
+        },
+        {
+          "order": [
+            "more_warps",
+            "production",
+            "half_m",
+            "half_n"
+          ],
+          "us": {
+            "more_warps": 1312.384009361267,
+            "production": 873.6000061035156,
+            "half_m": 1283.3280563354492,
+            "half_n": 1249.0240335464478
+          }
+        },
+        {
+          "order": [
+            "half_n",
+            "more_warps",
+            "production",
+            "half_m"
+          ],
+          "us": {
+            "half_n": 1244.4159984588623,
+            "more_warps": 1339.0079736709595,
+            "production": 907.7759981155396,
+            "half_m": 1259.0080499649048
+          }
+        },
+        {
+          "order": [
+            "more_warps",
+            "half_m",
+            "production",
+            "half_n"
+          ],
+          "us": {
+            "more_warps": 1369.215965270996,
+            "half_m": 1165.6960248947144,
+            "production": 902.6560187339783,
+            "half_n": 1240.3199672698975
+          }
+        },
+        {
+          "order": [
+            "more_warps",
+            "half_m",
+            "half_n",
+            "production"
+          ],
+          "us": {
+            "more_warps": 1363.584041595459,
+            "half_m": 1297.6640462875366,
+            "half_n": 1265.663981437683,
+            "production": 884.8639726638794
+          }
+        },
+        {
+          "order": [
+            "production",
+            "half_n",
+            "half_m",
+            "more_warps"
+          ],
+          "us": {
+            "production": 868.224024772644,
+            "half_n": 1245.8239793777466,
+            "half_m": 1294.335961341858,
+            "more_warps": 1330.8160305023193
+          }
+        }
+      ]
+    },
+    {
+      "op": "o",
+      "stats": {
+        "production": {
+          "n_regs": 255,
+          "n_spills": 74,
+          "shared": 9216,
+          "bit_mismatches": [
+            0
+          ],
+          "median_us": 674.6239960193634
+        },
+        "more_warps": {
+          "n_regs": 255,
+          "n_spills": 6,
+          "shared": 18432,
+          "bit_mismatches": [
+            0
+          ],
+          "median_us": 1019.0719962120056
+        },
+        "half_m": {
+          "n_regs": 255,
+          "n_spills": 8,
+          "shared": 9216,
+          "bit_mismatches": [
+            0
+          ],
+          "median_us": 984.8960041999817
+        },
+        "half_n": {
+          "n_regs": 255,
+          "n_spills": 8,
+          "shared": 5120,
+          "bit_mismatches": [
+            0
+          ],
+          "median_us": 937.0879828929901
+        }
+      },
+      "samples": [
+        {
+          "order": [
+            "half_m",
+            "production",
+            "half_n",
+            "more_warps"
+          ],
+          "us": {
+            "half_m": 1069.823980331421,
+            "production": 806.1439990997314,
+            "half_n": 1025.0240564346313,
+            "more_warps": 1165.824055671692
+          }
+        },
+        {
+          "order": [
+            "half_n",
+            "production",
+            "more_warps",
+            "half_m"
+          ],
+          "us": {
+            "half_n": 952.7040123939514,
+            "production": 743.8079714775085,
+            "more_warps": 1167.4879789352417,
+            "half_m": 1059.9679946899414
+          }
+        },
+        {
+          "order": [
+            "more_warps",
+            "production",
+            "half_n",
+            "half_m"
+          ],
+          "us": {
+            "more_warps": 1130.3679943084717,
+            "production": 800.383985042572,
+            "half_n": 1070.5920457839966,
+            "half_m": 1066.7519569396973
+          }
+        },
+        {
+          "order": [
+            "production",
+            "half_m",
+            "half_n",
+            "more_warps"
+          ],
+          "us": {
+            "production": 734.0800166130066,
+            "half_m": 1037.3120307922363,
+            "half_n": 985.9840273857117,
+            "more_warps": 1127.9360055923462
+          }
+        },
+        {
+          "order": [
+            "half_m",
+            "more_warps",
+            "half_n",
+            "production"
+          ],
+          "us": {
+            "half_m": 964.2239809036255,
+            "more_warps": 1045.248031616211,
+            "half_n": 859.391987323761,
+            "production": 698.7519860267639
+          }
+        },
+        {
+          "order": [
+            "production",
+            "more_warps",
+            "half_n",
+            "half_m"
+          ],
+          "us": {
+            "production": 655.1039814949036,
+            "more_warps": 1025.1519680023193,
+            "half_n": 915.1999950408936,
+            "half_m": 955.0079703330994
+          }
+        },
+        {
+          "order": [
+            "half_m",
+            "more_warps",
+            "production",
+            "half_n"
+          ],
+          "us": {
+            "half_m": 973.3120203018188,
+            "more_warps": 974.5919704437256,
+            "production": 631.168007850647,
+            "half_n": 924.1600036621094
+          }
+        },
+        {
+          "order": [
+            "production",
+            "half_m",
+            "more_warps",
+            "half_n"
+          ],
+          "us": {
+            "production": 669.439971446991,
+            "half_m": 1028.480052947998,
+            "more_warps": 1043.071985244751,
+            "half_n": 976.5120148658752
+          }
+        },
+        {
+          "order": [
+            "half_n",
+            "half_m",
+            "production",
+            "more_warps"
+          ],
+          "us": {
+            "half_n": 912.0000004768372,
+            "half_m": 910.5920195579529,
+            "production": 662.1440052986145,
+            "more_warps": 980.8639883995056
+          }
+        },
+        {
+          "order": [
+            "half_m",
+            "production",
+            "more_warps",
+            "half_n"
+          ],
+          "us": {
+            "half_m": 959.8720073699951,
+            "production": 679.0400147438049,
+            "more_warps": 1028.480052947998,
+            "half_n": 892.2880291938782
+          }
+        },
+        {
+          "order": [
+            "more_warps",
+            "half_n",
+            "production",
+            "half_m"
+          ],
+          "us": {
+            "more_warps": 1024.1279602050781,
+            "half_n": 951.2959718704224,
+            "production": 675.3280162811279,
+            "half_m": 947.2000002861023
+          }
+        },
+        {
+          "order": [
+            "half_m",
+            "half_n",
+            "production",
+            "more_warps"
+          ],
+          "us": {
+            "half_m": 963.0720019340515,
+            "half_n": 900.6080031394958,
+            "production": 670.0800061225891,
+            "more_warps": 1051.1360168457031
+          }
+        },
+        {
+          "order": [
+            "half_n",
+            "more_warps",
+            "half_m",
+            "production"
+          ],
+          "us": {
+            "half_n": 873.9839792251587,
+            "more_warps": 971.0080027580261,
+            "half_m": 952.1920084953308,
+            "production": 673.9199757575989
+          }
+        },
+        {
+          "order": [
+            "production",
+            "more_warps",
+            "half_m",
+            "half_n"
+          ],
+          "us": {
+            "production": 634.6240043640137,
+            "more_warps": 1018.8800096511841,
+            "half_m": 984.063982963562,
+            "half_n": 930.6880235671997
+          }
+        },
+        {
+          "order": [
+            "production",
+            "half_n",
+            "more_warps",
+            "half_m"
+          ],
+          "us": {
+            "production": 692.0959949493408,
+            "half_n": 940.4159784317017,
+            "more_warps": 999.9359846115112,
+            "half_m": 1000.5760192871094
+          }
+        },
+        {
+          "order": [
+            "half_n",
+            "production",
+            "half_m",
+            "more_warps"
+          ],
+          "us": {
+            "half_n": 967.1679735183716,
+            "production": 672.5119948387146,
+            "half_m": 997.8880286216736,
+            "more_warps": 940.8000111579895
+          }
+        },
+        {
+          "order": [
+            "more_warps",
+            "half_n",
+            "half_m",
+            "production"
+          ],
+          "us": {
+            "more_warps": 1016.1919593811035,
+            "half_n": 993.5359954833984,
+            "half_m": 1005.1840543746948,
+            "production": 689.1520023345947
+          }
+        },
+        {
+          "order": [
+            "half_m",
+            "half_n",
+            "more_warps",
+            "production"
+          ],
+          "us": {
+            "half_m": 987.2639775276184,
+            "half_n": 965.3760194778442,
+            "more_warps": 1013.2479667663574,
+            "production": 700.0319957733154
+          }
+        },
+        {
+          "order": [
+            "half_n",
+            "half_m",
+            "more_warps",
+            "production"
+          ],
+          "us": {
+            "half_n": 933.7599873542786,
+            "half_m": 986.7519736289978,
+            "more_warps": 1019.2639827728271,
+            "production": 652.9279947280884
+          }
+        },
+        {
+          "order": [
+            "more_warps",
+            "production",
+            "half_m",
+            "half_n"
+          ],
+          "us": {
+            "more_warps": 1008.1280469894409,
+            "production": 623.744010925293,
+            "half_m": 864.512026309967,
+            "half_n": 911.3600254058838
+          }
+        },
+        {
+          "order": [
+            "half_n",
+            "more_warps",
+            "production",
+            "half_m"
+          ],
+          "us": {
+            "half_n": 940.671980381012,
+            "more_warps": 1002.4960041046143,
+            "production": 691.7120218276978,
+            "half_m": 978.6880016326904
+          }
+        },
+        {
+          "order": [
+            "more_warps",
+            "half_m",
+            "production",
+            "half_n"
+          ],
+          "us": {
+            "more_warps": 1002.3679733276367,
+            "half_m": 985.7280254364014,
+            "production": 681.4720034599304,
+            "half_n": 912.8959774971008
+          }
+        },
+        {
+          "order": [
+            "more_warps",
+            "half_m",
+            "half_n",
+            "production"
+          ],
+          "us": {
+            "more_warps": 1008.2559585571289,
+            "half_m": 981.7600250244141,
+            "half_n": 943.3599710464478,
+            "production": 607.7439785003662
+          }
+        },
+        {
+          "order": [
+            "production",
+            "half_n",
+            "half_m",
+            "more_warps"
+          ],
+          "us": {
+            "production": 632.5759887695312,
+            "half_n": 915.4559969902039,
+            "half_m": 985.9840273857117,
+            "more_warps": 1022.7199792861938
+          }
+        }
+      ]
+    }
+  ]
+}
