@@ -1,6 +1,6 @@
 """Adaptive inference kernel selection on ROCm and CUDA."""
 
-__version__ = "0.10.0"
+__version__ = "0.11.0"
 
 
 def optimize(

@@ -1,0 +1,173 @@
+{
+  "source_sha256": "21e43de3981dbe3333f9143fce42d2e68480ce82145a69269789b1cc6d57e33c",
+  "torch": "2.8.0+cu128",
+  "triton": "3.4.0",
+  "device": "NVIDIA GeForce RTX 4090",
+  "card": "3",
+  "seed": 1203311,
+  "graph": false,
+  "tile": [
+    64,
+    64,
+    4,
+    3,
+    32
+  ],
+  "mode": "random_bf16_cuda_events",
+  "length": 2033,
+  "bitwise_checks": [
+    {
+      "scale": 0.125,
+      "mismatches": {
+        "previous": 0,
+        "candidate": 0
+      }
+    },
+    {
+      "scale": 1.0,
+      "mismatches": {
+        "previous": 0,
+        "candidate": 0
+      }
+    },
+    {
+      "scale": 8.0,
+      "mismatches": {
+        "previous": 0,
+        "candidate": 0
+      }
+    }
+  ],
+  "repeats": 16,
+  "pairs_us": [
+    {
+      "candidate": 3419.77596282959,
+      "reference": 3623.4240531921387,
+      "previous": 3430.720090866089
+    },
+    {
+      "previous": 3416.383981704712,
+      "candidate": 3441.7920112609863,
+      "reference": 3620.352029800415
+    },
+    {
+      "previous": 3427.2639751434326,
+      "candidate": 3438.015937805176,
+      "reference": 3620.60809135437
+    },
+    {
+      "previous": 3425.5359172821045,
+      "candidate": 3444.416046142578,
+      "reference": 3606.208086013794
+    },
+    {
+      "reference": 3714.3681049346924,
+      "candidate": 3589.184045791626,
+      "previous": 3520.3840732574463
+    },
+    {
+      "reference": 3791.4879322052,
+      "previous": 3582.655906677246,
+      "candidate": 3592.576026916504
+    },
+    {
+      "previous": 3521.8560695648193,
+      "reference": 3793.600082397461,
+      "candidate": 3601.9840240478516
+    },
+    {
+      "candidate": 3542.8481101989746,
+      "previous": 3468.6079025268555,
+      "reference": 3697.216033935547
+    },
+    {
+      "candidate": 3489.919900894165,
+      "previous": 3402.8160572052,
+      "reference": 3656.383991241455
+    },
+    {
+      "candidate": 3453.632116317749,
+      "reference": 3644.416093826294,
+      "previous": 3476.54390335083
+    },
+    {
+      "candidate": 3509.887933731079,
+      "reference": 3732.095956802368,
+      "previous": 3569.920063018799
+    },
+    {
+      "previous": 3559.8719120025635,
+      "reference": 3793.4720516204834,
+      "candidate": 3604.480028152466
+    },
+    {
+      "reference": 3756.7999362945557,
+      "previous": 3582.848072052002,
+      "candidate": 3585.6640338897705
+    },
+    {
+      "reference": 3699.455976486206,
+      "previous": 3525.629997253418,
+      "candidate": 3487.1039390563965
+    },
+    {
+      "reference": 3643.5840129852295,
+      "candidate": 3481.4720153808594,
+      "previous": 3376.3198852539062
+    },
+    {
+      "candidate": 3454.335927963257,
+      "reference": 3680.448055267334,
+      "previous": 3516.416072845459
+    },
+    {
+      "previous": 3517.5681114196777,
+      "reference": 3774.463891983032,
+      "candidate": 3574.079990386963
+    },
+    {
+      "candidate": 3528.320074081421,
+      "previous": 3519.6800231933594,
+      "reference": 3804.863929748535
+    },
+    {
+      "previous": 3576.1280059814453,
+      "candidate": 3570.1119899749756,
+      "reference": 3743.1681156158447
+    },
+    {
+      "reference": 3765.376091003418,
+      "candidate": 3527.2319316864014,
+      "previous": 3432.3840141296387
+    },
+    {
+      "candidate": 3482.9440116882324,
+      "previous": 3407.2320461273193,
+      "reference": 3670.3360080718994
+    },
+    {
+      "reference": 3716.2880897521973,
+      "candidate": 3545.408010482788,
+      "previous": 3468.224048614502
+    },
+    {
+      "previous": 3520.319938659668,
+      "reference": 3782.3359966278076,
+      "candidate": 3581.2480449676514
+    },
+    {
+      "reference": 3749.7599124908447,
+      "previous": 3582.335948944092,
+      "candidate": 3580.9919834136963
+    }
+  ],
+  "median_us": {
+    "reference": 3715.328097343445,
+    "previous": 3516.9920921325684,
+    "candidate": 3527.776002883911
+  },
+  "paired_reduction_pct": {
+    "reference": 5.047084869434393,
+    "previous": -0.6474347876614273
+  }
+}

@@ -5,8 +5,8 @@ cd "$(dirname "$0")"
 stage=${1:-packed}
 suite=${2:-main}
 backend=${3:-cuda}
-if [[ $# -gt 3 || ! $stage =~ ^(packed|prefill|clean|fresh)$ || ! $suite =~ ^(main|replica|ablation)$ || ! $backend =~ ^(cuda|rocm)$ ]]; then
-  echo 'Usage: bash benchmark.sh [packed|prefill|clean|fresh] [main|replica|ablation] [cuda|rocm]' >&2
+if [[ $# -gt 3 || ! $stage =~ ^(packed|prefill|clean|fresh|single|fast|memory)$ || ! $suite =~ ^(main|replica|ablation)$ || ! $backend =~ ^(cuda|rocm)$ ]]; then
+  echo 'Usage: bash benchmark.sh [packed|prefill|clean|fresh|single|fast|memory] [main|replica|ablation] [cuda|rocm]' >&2
   exit 2
 fi
 if [[ ! -f ${QWEN7:-}/config.json ]]; then
@@ -15,6 +15,25 @@ if [[ ! -f ${QWEN7:-}/config.json ]]; then
 fi
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TORCHINDUCTOR_COMPILE_THREADS=1
 export PYTHONUNBUFFERED=1
+if [[ $stage =~ ^(single|fast|memory)$ ]]; then
+  if [[ $suite == ablation ]]; then
+    echo 'Use main or replica for v11.' >&2
+    exit 2
+  fi
+  mkdir -p runs
+  out=$(mktemp -d "runs/${stage}_${suite}_XXXXXXXX")
+  echo "Saving reports to $out"
+  flags=(--mode "$stage" --memory)
+  if [[ $stage == fast ]]; then
+    flags+=(--native-down)
+  elif [[ $stage == memory ]]; then
+    # No second model. For a stock-checked comparison, use the single suite.
+    flags=(--mode single --memory-only)
+  fi
+  python -m amd_optimizer.bench11 --model "$QWEN7" --backend "$backend" --out "$out" \
+    --suite "$suite" "${flags[@]}" 2>&1 | tee "$out/run.log"
+  exit 0
+fi
 module=amd_optimizer.packed_bench
 if [[ $stage == prefill ]]; then
   module=amd_optimizer.qwen_bench9

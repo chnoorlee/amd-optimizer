@@ -1,0 +1,173 @@
+{
+  "source_sha256": "96b3cae77479f84ac8800a3be87e44cbdcc8b59af8a2cf88396457b8da7c1d96",
+  "torch": "2.8.0+cu128",
+  "triton": "3.4.0",
+  "device": "NVIDIA GeForce RTX 4090",
+  "card": "3",
+  "seed": 1203311,
+  "graph": false,
+  "tile": [
+    64,
+    64,
+    4,
+    2,
+    32
+  ],
+  "mode": "random_bf16_cuda_events",
+  "length": 2033,
+  "bitwise_checks": [
+    {
+      "scale": 0.125,
+      "mismatches": {
+        "previous": 0,
+        "candidate": 0
+      }
+    },
+    {
+      "scale": 1.0,
+      "mismatches": {
+        "previous": 0,
+        "candidate": 0
+      }
+    },
+    {
+      "scale": 8.0,
+      "mismatches": {
+        "previous": 0,
+        "candidate": 0
+      }
+    }
+  ],
+  "repeats": 16,
+  "pairs_us": [
+    {
+      "candidate": 3482.367992401123,
+      "reference": 3677.1199703216553,
+      "previous": 3418.6880588531494
+    },
+    {
+      "previous": 3415.2960777282715,
+      "candidate": 3424.3199825286865,
+      "reference": 3622.6561069488525
+    },
+    {
+      "previous": 3454.2720317840576,
+      "candidate": 3417.088031768799,
+      "reference": 3623.2359409332275
+    },
+    {
+      "previous": 3423.3601093292236,
+      "candidate": 3427.7119636535645,
+      "reference": 3620.60809135437
+    },
+    {
+      "reference": 3738.9440536499023,
+      "candidate": 3576.4479637145996,
+      "previous": 3518.9759731292725
+    },
+    {
+      "reference": 3799.5519638061523,
+      "previous": 3589.3120765686035,
+      "candidate": 3563.7118816375732
+    },
+    {
+      "previous": 3517.4999237060547,
+      "reference": 3791.232109069824,
+      "candidate": 3568.5760974884033
+    },
+    {
+      "candidate": 3474.2400646209717,
+      "previous": 3457.1518898010254,
+      "reference": 3699.7759342193604
+    },
+    {
+      "candidate": 3473.855972290039,
+      "previous": 3414.2720699310303,
+      "reference": 3678.208112716675
+    },
+    {
+      "candidate": 3448.256015777588,
+      "reference": 3662.8479957580566,
+      "previous": 3519.808053970337
+    },
+    {
+      "candidate": 3514.431953430176,
+      "reference": 3732.1600914001465,
+      "previous": 3583.872079849243
+    },
+    {
+      "previous": 3568.7038898468018,
+      "reference": 3790.015935897827,
+      "candidate": 3569.4079399108887
+    },
+    {
+      "reference": 3761.535882949829,
+      "previous": 3567.3599243164062,
+      "candidate": 3523.3280658721924
+    },
+    {
+      "reference": 3705.6639194488525,
+      "previous": 3512.8960609436035,
+      "candidate": 3476.8640995025635
+    },
+    {
+      "reference": 3652.031898498535,
+      "candidate": 3454.2720317840576,
+      "previous": 3410.6240272521973
+    },
+    {
+      "candidate": 3461.695909500122,
+      "reference": 3685.120105743408,
+      "previous": 3518.399953842163
+    },
+    {
+      "previous": 3518.656015396118,
+      "reference": 3765.631914138794,
+      "candidate": 3562.432050704956
+    },
+    {
+      "candidate": 3507.456064224243,
+      "previous": 3523.200035095215,
+      "reference": 3806.720018386841
+    },
+    {
+      "previous": 3576.1280059814453,
+      "candidate": 3526.7839431762695,
+      "reference": 3702.143907546997
+    },
+    {
+      "reference": 3750.0159740448,
+      "candidate": 3514.0480995178223,
+      "previous": 3434.7519874572754
+    },
+    {
+      "candidate": 3459.968090057373,
+      "previous": 3421.4398860931396,
+      "reference": 3697.535991668701
+    },
+    {
+      "reference": 3726.975917816162,
+      "candidate": 3511.615991592407,
+      "previous": 3463.104009628296
+    },
+    {
+      "previous": 3533.6320400238037,
+      "reference": 3796.6721057891846,
+      "candidate": 3564.095973968506
+    },
+    {
+      "reference": 3746.5600967407227,
+      "previous": 3582.40008354187,
+      "candidate": 3543.2960987091064
+    }
+  ],
+  "median_us": {
+    "reference": 3716.3199186325073,
+    "previous": 3517.949938774109,
+    "candidate": 3509.536027908325
+  },
+  "paired_reduction_pct": {
+    "reference": 5.827302010287605,
+    "previous": -0.19567129229236535
+  }
+}
