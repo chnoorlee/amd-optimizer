@@ -15,6 +15,7 @@ results/*
 !results/prefill/
 !results/packed/
 !results/lean11/
+!results/direct12/
 !results/retrace.py
 !results/table.py
 !results/test_evidence.py

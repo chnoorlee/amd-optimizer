@@ -1,0 +1,1933 @@
+{
+  "mode": "layer0_bf16_randn_cuda_events",
+  "graph": false,
+  "seed": 1203312,
+  "repeats": 8,
+  "card": "7",
+  "torch": "2.8.0+cu128",
+  "triton": "3.4.0",
+  "device": "NVIDIA GeForce RTX 4090",
+  "sources": {
+    "micro.py": "b26a9caf521b5d03da906dac9b3e108fad1c583f33fd6db6c359603ccb46f673",
+    "gemm12.py": "8bcd6d33d54aefe0be51cc4efa2e31eca314e45b30e4ba35129d89b8f9babe12",
+    "long_down11.py": "a5264276daf9823d97043fc88facefe1117e625b739b1d5202809cf3d416747b",
+    "long_gate11.py": "6f1b4ad3cfa5a5f0ff88bec82e0cc903ac6b23d71f60010b65b8948b3054df4a",
+    "qwen_prefill9.py": "3998c757c08fdbd53fe957ed0cd6ad244a8827f8e177991cae4c0e4b905d2874",
+    "single11.py": "0f9af1082056bceb7182172a4675d1fecc2d67de9bf324a47edcae6fa1bd394b"
+  },
+  "weights_sha256": {
+    "model.layers.0.mlp.gate_proj.weight": "2e6f02e81c74b4ec65c8670d4f07b067ac4bcac3d7f428f93b2edd38fa204bbb",
+    "model.layers.0.mlp.up_proj.weight": "7c9510efd00dd33bf2af7293ecb5519b8d6ed6d5c610252548089415b0653b92",
+    "model.layers.0.mlp.down_proj.weight": "de030cb8427c13c351f228e4cdc95415912ee9dc33840be73945b6ee92e72009"
+  },
+  "cases": [
+    {
+      "length": 52,
+      "op": "gate",
+      "side_rows": 16,
+      "packed_bytes": 220964864,
+      "bit_mismatches": {
+        "dense": 0,
+        "single": 0,
+        "direct": 0
+      },
+      "direct_gemm": {
+        "n_regs": 255,
+        "n_spills": 4,
+        "shared_bytes": 6144,
+        "mma_k_widths": [
+          2
+        ]
+      },
+      "median_us": {
+        "dense": 304.25599217414856,
+        "single": 878.7840008735657,
+        "direct": 346.9439893960953
+      },
+      "paired_reduction_pct": {
+        "single": 60.45534824015621,
+        "dense": -14.14417771347588
+      },
+      "samples": [
+        {
+          "order": [
+            "direct",
+            "dense",
+            "single"
+          ],
+          "us": {
+            "direct": 339.4559919834137,
+            "dense": 306.17600679397583,
+            "single": 887.8080248832703
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "single",
+            "dense"
+          ],
+          "us": {
+            "direct": 353.5360097885132,
+            "single": 887.55202293396,
+            "dense": 304.8959970474243
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "direct",
+            "single"
+          ],
+          "us": {
+            "dense": 304.76799607276917,
+            "direct": 354.559987783432,
+            "single": 887.935996055603
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "single",
+            "dense"
+          ],
+          "us": {
+            "direct": 355.45599460601807,
+            "single": 886.784017086029,
+            "dense": 305.1519989967346
+          }
+        },
+        {
+          "order": [
+            "single",
+            "direct",
+            "dense"
+          ],
+          "us": {
+            "single": 886.5280151367188,
+            "direct": 354.3039858341217,
+            "dense": 305.4080009460449
+          }
+        },
+        {
+          "order": [
+            "single",
+            "dense",
+            "direct"
+          ],
+          "us": {
+            "single": 888.1999850273132,
+            "dense": 304.8959970474243,
+            "direct": 354.68798875808716
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "direct",
+            "single"
+          ],
+          "us": {
+            "dense": 305.1519989967346,
+            "direct": 351.99999809265137,
+            "single": 887.6799941062927
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "direct",
+            "single"
+          ],
+          "us": {
+            "dense": 305.1519989967346,
+            "direct": 346.6239869594574,
+            "single": 877.0520091056824
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "dense",
+            "single"
+          ],
+          "us": {
+            "direct": 345.2160060405731,
+            "dense": 304.1279911994934,
+            "single": 878.0800104141235
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "single",
+            "dense"
+          ],
+          "us": {
+            "direct": 348.4160006046295,
+            "single": 878.8480162620544,
+            "dense": 303.8719892501831
+          }
+        },
+        {
+          "order": [
+            "single",
+            "direct",
+            "dense"
+          ],
+          "us": {
+            "single": 878.9759874343872,
+            "direct": 345.6000089645386,
+            "dense": 303.6240041255951
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "single",
+            "direct"
+          ],
+          "us": {
+            "dense": 303.23201417922974,
+            "single": 877.951979637146,
+            "direct": 346.1120128631592
+          }
+        },
+        {
+          "order": [
+            "single",
+            "dense",
+            "direct"
+          ],
+          "us": {
+            "single": 879.360020160675,
+            "dense": 303.99999022483826,
+            "direct": 347.00798988342285
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "single",
+            "direct"
+          ],
+          "us": {
+            "dense": 303.8640022277832,
+            "single": 878.7199854850769,
+            "direct": 345.8560109138489
+          }
+        },
+        {
+          "order": [
+            "single",
+            "dense",
+            "direct"
+          ],
+          "us": {
+            "single": 877.6959776878357,
+            "dense": 304.51199412345886,
+            "direct": 347.3919928073883
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "dense",
+            "single"
+          ],
+          "us": {
+            "direct": 345.6000089645386,
+            "dense": 303.99999022483826,
+            "single": 878.9759874343872
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "direct",
+            "single"
+          ],
+          "us": {
+            "dense": 303.48798632621765,
+            "direct": 346.1120128631592,
+            "single": 879.4879913330078
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "single",
+            "dense"
+          ],
+          "us": {
+            "direct": 346.8799889087677,
+            "single": 876.6720294952393,
+            "dense": 305.1519989967346
+          }
+        },
+        {
+          "order": [
+            "single",
+            "direct",
+            "dense"
+          ],
+          "us": {
+            "single": 877.6959776878357,
+            "direct": 344.57600116729736,
+            "dense": 304.3839931488037
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "single",
+            "direct"
+          ],
+          "us": {
+            "dense": 303.74398827552795,
+            "single": 878.0760169029236,
+            "direct": 346.8799889087677
+          }
+        },
+        {
+          "order": [
+            "single",
+            "dense",
+            "direct"
+          ],
+          "us": {
+            "single": 877.1839737892151,
+            "dense": 303.23201417922974,
+            "direct": 347.3919928073883
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "single",
+            "direct"
+          ],
+          "us": {
+            "dense": 303.6159873008728,
+            "single": 878.2079815864563,
+            "direct": 348.03199768066406
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "dense",
+            "single"
+          ],
+          "us": {
+            "direct": 347.77599573135376,
+            "dense": 303.99999022483826,
+            "single": 877.951979637146
+          }
+        },
+        {
+          "order": [
+            "single",
+            "direct",
+            "dense"
+          ],
+          "us": {
+            "single": 877.5680065155029,
+            "direct": 346.49598598480225,
+            "dense": 304.3839931488037
+          }
+        }
+      ]
+    },
+    {
+      "length": 64,
+      "op": "gate",
+      "side_rows": 16,
+      "packed_bytes": 220964864,
+      "bit_mismatches": {
+        "dense": 0,
+        "single": 0,
+        "direct": 0
+      },
+      "direct_gemm": {
+        "n_regs": 255,
+        "n_spills": 8,
+        "shared_bytes": 6144,
+        "mma_k_widths": [
+          2
+        ]
+      },
+      "median_us": {
+        "dense": 304.3839931488037,
+        "single": 878.4639835357666,
+        "direct": 358.91199111938477
+      },
+      "paired_reduction_pct": {
+        "single": 59.132970208626844,
+        "dense": -17.97514391094859
+      },
+      "samples": [
+        {
+          "order": [
+            "direct",
+            "dense",
+            "single"
+          ],
+          "us": {
+            "direct": 344.83200311660767,
+            "dense": 305.02399802207947,
+            "single": 879.1040182113647
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "single",
+            "dense"
+          ],
+          "us": {
+            "direct": 358.7839901447296,
+            "single": 878.0800104141235,
+            "dense": 304.639995098114
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "single",
+            "direct"
+          ],
+          "us": {
+            "dense": 303.99200320243835,
+            "single": 878.4639835357666,
+            "direct": 359.5519959926605
+          }
+        },
+        {
+          "order": [
+            "single",
+            "dense",
+            "direct"
+          ],
+          "us": {
+            "single": 878.2079815864563,
+            "dense": 304.1279911994934,
+            "direct": 359.0399920940399
+          }
+        },
+        {
+          "order": [
+            "single",
+            "dense",
+            "direct"
+          ],
+          "us": {
+            "single": 878.3360123634338,
+            "dense": 304.1279911994934,
+            "direct": 358.91199111938477
+          }
+        },
+        {
+          "order": [
+            "single",
+            "direct",
+            "dense"
+          ],
+          "us": {
+            "single": 878.7199854850769,
+            "direct": 359.8079979419708,
+            "dense": 304.8959970474243
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "direct",
+            "single"
+          ],
+          "us": {
+            "dense": 303.74398827552795,
+            "direct": 360.0639998912811,
+            "single": 879.1040182113647
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "direct",
+            "single"
+          ],
+          "us": {
+            "dense": 303.8719892501831,
+            "direct": 358.7839901447296,
+            "single": 877.8240084648132
+          }
+        },
+        {
+          "order": [
+            "single",
+            "dense",
+            "direct"
+          ],
+          "us": {
+            "single": 878.3360123634338,
+            "dense": 303.99999022483826,
+            "direct": 359.16799306869507
+          }
+        },
+        {
+          "order": [
+            "single",
+            "direct",
+            "dense"
+          ],
+          "us": {
+            "single": 878.0800104141235,
+            "direct": 358.39998722076416,
+            "dense": 304.639995098114
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "single",
+            "dense"
+          ],
+          "us": {
+            "direct": 359.0399920940399,
+            "single": 878.4639835357666,
+            "dense": 304.25599217414856
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "single",
+            "direct"
+          ],
+          "us": {
+            "dense": 303.3599853515625,
+            "single": 878.5920143127441,
+            "direct": 360.1920008659363
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "dense",
+            "single"
+          ],
+          "us": {
+            "direct": 357.37600922584534,
+            "dense": 305.01601099967957,
+            "single": 879.1040182113647
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "single",
+            "dense"
+          ],
+          "us": {
+            "direct": 362.2399866580963,
+            "single": 878.5920143127441,
+            "dense": 305.02399802207947
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "dense",
+            "single"
+          ],
+          "us": {
+            "direct": 359.935998916626,
+            "dense": 304.51199412345886,
+            "single": 877.5680065155029
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "single",
+            "direct"
+          ],
+          "us": {
+            "dense": 305.4080009460449,
+            "single": 878.5920143127441,
+            "direct": 359.8079979419708
+          }
+        },
+        {
+          "order": [
+            "single",
+            "dense",
+            "direct"
+          ],
+          "us": {
+            "single": 878.3360123634338,
+            "dense": 303.8719892501831,
+            "direct": 358.39998722076416
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "single",
+            "dense"
+          ],
+          "us": {
+            "direct": 357.7600121498108,
+            "single": 878.4639835357666,
+            "dense": 304.639995098114
+          }
+        },
+        {
+          "order": [
+            "single",
+            "direct",
+            "dense"
+          ],
+          "us": {
+            "single": 878.7199854850769,
+            "direct": 358.91199111938477,
+            "dense": 304.639995098114
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "single",
+            "direct"
+          ],
+          "us": {
+            "dense": 303.23201417922974,
+            "single": 878.7199854850769,
+            "direct": 359.42399501800537
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "dense",
+            "single"
+          ],
+          "us": {
+            "direct": 357.2480082511902,
+            "dense": 304.8959970474243,
+            "single": 878.3360123634338
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "direct",
+            "single"
+          ],
+          "us": {
+            "dense": 303.8719892501831,
+            "direct": 357.88801312446594,
+            "single": 878.2079815864563
+          }
+        },
+        {
+          "order": [
+            "single",
+            "direct",
+            "dense"
+          ],
+          "us": {
+            "single": 878.3360123634338,
+            "direct": 358.0160140991211,
+            "dense": 305.1519989967346
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "direct",
+            "single"
+          ],
+          "us": {
+            "dense": 303.6159873008728,
+            "direct": 357.7600121498108,
+            "single": 878.5920143127441
+          }
+        }
+      ]
+    },
+    {
+      "length": 2033,
+      "op": "gate",
+      "side_rows": 16,
+      "packed_bytes": 220964864,
+      "bit_mismatches": {
+        "dense": 0,
+        "single": 0,
+        "direct": 0
+      },
+      "direct_gemm": {
+        "n_regs": 255,
+        "n_spills": 18,
+        "shared_bytes": 12288,
+        "mma_k_widths": [
+          2
+        ]
+      },
+      "median_us": {
+        "dense": 3447.360038757324,
+        "single": 4012.6079320907593,
+        "direct": 4666.815996170044
+      },
+      "paired_reduction_pct": {
+        "single": -15.908999798441915,
+        "dense": -34.84712135711446
+      },
+      "samples": [
+        {
+          "order": [
+            "single",
+            "dense",
+            "direct"
+          ],
+          "us": {
+            "single": 3912.3198986053467,
+            "dense": 3369.3439960479736,
+            "direct": 4574.592113494873
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "direct",
+            "single"
+          ],
+          "us": {
+            "dense": 3383.807897567749,
+            "direct": 4555.520057678223,
+            "single": 3927.4239540100098
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "dense",
+            "single"
+          ],
+          "us": {
+            "direct": 4530.176162719727,
+            "dense": 3375.231981277466,
+            "single": 3972.223997116089
+          }
+        },
+        {
+          "order": [
+            "single",
+            "direct",
+            "dense"
+          ],
+          "us": {
+            "single": 3942.6560401916504,
+            "direct": 4528.895854949951,
+            "dense": 3377.919912338257
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "direct",
+            "single"
+          ],
+          "us": {
+            "dense": 3419.1360473632812,
+            "direct": 4660.863876342773,
+            "single": 4031.4879417419434
+          }
+        },
+        {
+          "order": [
+            "single",
+            "direct",
+            "dense"
+          ],
+          "us": {
+            "single": 4065.152168273926,
+            "direct": 4708.479881286621,
+            "dense": 3496.5760707855225
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "direct",
+            "single"
+          ],
+          "us": {
+            "dense": 3576.319932937622,
+            "direct": 4780.416011810303,
+            "single": 4063.488006591797
+          }
+        },
+        {
+          "order": [
+            "single",
+            "dense",
+            "direct"
+          ],
+          "us": {
+            "single": 4067.200183868408,
+            "dense": 3507.3280334472656,
+            "direct": 4780.928134918213
+          }
+        },
+        {
+          "order": [
+            "single",
+            "direct",
+            "dense"
+          ],
+          "us": {
+            "single": 4066.8158531188965,
+            "direct": 4692.863941192627,
+            "dense": 3496.5760707855225
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "dense",
+            "single"
+          ],
+          "us": {
+            "direct": 4774.2719650268555,
+            "dense": 3521.023988723755,
+            "single": 4084.3520164489746
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "single",
+            "dense"
+          ],
+          "us": {
+            "direct": 4685.823917388916,
+            "single": 3993.727922439575,
+            "dense": 3430.6559562683105
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "direct",
+            "single"
+          ],
+          "us": {
+            "dense": 3453.9520740509033,
+            "direct": 4641.791820526123,
+            "single": 3947.904109954834
+          }
+        },
+        {
+          "order": [
+            "single",
+            "dense",
+            "direct"
+          ],
+          "us": {
+            "single": 3929.215908050537,
+            "dense": 3389.9519443511963,
+            "direct": 4603.775978088379
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "single",
+            "direct"
+          ],
+          "us": {
+            "dense": 3393.4080600738525,
+            "single": 3975.167989730835,
+            "direct": 4582.272052764893
+          }
+        },
+        {
+          "order": [
+            "single",
+            "dense",
+            "direct"
+          ],
+          "us": {
+            "single": 3969.1519737243652,
+            "dense": 3440.768003463745,
+            "direct": 4720.511913299561
+          }
+        },
+        {
+          "order": [
+            "single",
+            "direct",
+            "dense"
+          ],
+          "us": {
+            "single": 4033.792018890381,
+            "direct": 4665.472030639648,
+            "dense": 3474.1759300231934
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "dense",
+            "single"
+          ],
+          "us": {
+            "direct": 4768.640041351318,
+            "dense": 3506.943941116333,
+            "single": 4126.719951629639
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "single",
+            "direct"
+          ],
+          "us": {
+            "dense": 3541.1200523376465,
+            "single": 4126.719951629639,
+            "direct": 4739.071846008301
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "dense",
+            "single"
+          ],
+          "us": {
+            "direct": 4717.184066772461,
+            "dense": 3492.7361011505127,
+            "single": 4126.976013183594
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "single",
+            "direct"
+          ],
+          "us": {
+            "dense": 3540.8639907836914,
+            "single": 4126.463890075684,
+            "direct": 4718.080043792725
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "single",
+            "direct"
+          ],
+          "us": {
+            "dense": 3478.656053543091,
+            "single": 4061.9521141052246,
+            "direct": 4668.159961700439
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "single",
+            "dense"
+          ],
+          "us": {
+            "direct": 4622.975826263428,
+            "single": 3973.3760356903076,
+            "dense": 3434.4959259033203
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "single",
+            "dense"
+          ],
+          "us": {
+            "direct": 4633.21590423584,
+            "single": 3975.2960205078125,
+            "dense": 3430.3998947143555
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "single",
+            "dense"
+          ],
+          "us": {
+            "direct": 4649.343967437744,
+            "single": 3960.4480266571045,
+            "dense": 3433.0880641937256
+          }
+        }
+      ]
+    },
+    {
+      "length": 52,
+      "op": "down",
+      "side_rows": 6,
+      "packed_bytes": 110571520,
+      "bit_mismatches": {
+        "dense": 0,
+        "single": 0,
+        "direct": 0
+      },
+      "direct_gemm": {
+        "n_regs": 255,
+        "n_spills": 4,
+        "shared_bytes": 6144,
+        "mma_k_widths": [
+          2
+        ]
+      },
+      "median_us": {
+        "dense": 174.3360012769699,
+        "single": 443.77601146698,
+        "direct": 188.6720061302185
+      },
+      "paired_reduction_pct": {
+        "single": 57.462469743228894,
+        "dense": -8.305797068402487
+      },
+      "samples": [
+        {
+          "order": [
+            "direct",
+            "dense",
+            "single"
+          ],
+          "us": {
+            "direct": 171.1360067129135,
+            "dense": 174.20800030231476,
+            "single": 445.5679953098297
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "single",
+            "dense"
+          ],
+          "us": {
+            "direct": 191.6159987449646,
+            "single": 443.90401244163513,
+            "dense": 174.5920032262802
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "direct",
+            "single"
+          ],
+          "us": {
+            "dense": 173.43999445438385,
+            "direct": 189.56799805164337,
+            "single": 444.0320134162903
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "single",
+            "dense"
+          ],
+          "us": {
+            "direct": 189.82400000095367,
+            "single": 444.16001439094543,
+            "dense": 174.3360012769699
+          }
+        },
+        {
+          "order": [
+            "single",
+            "direct",
+            "dense"
+          ],
+          "us": {
+            "single": 444.16001439094543,
+            "direct": 189.43999707698822,
+            "dense": 174.3360012769699
+          }
+        },
+        {
+          "order": [
+            "single",
+            "dense",
+            "direct"
+          ],
+          "us": {
+            "single": 444.16001439094543,
+            "dense": 174.46400225162506,
+            "direct": 188.92799317836761
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "direct",
+            "single"
+          ],
+          "us": {
+            "dense": 173.8239973783493,
+            "direct": 188.28800320625305,
+            "single": 443.0080056190491
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "direct",
+            "single"
+          ],
+          "us": {
+            "dense": 174.84800517559052,
+            "direct": 188.54400515556335,
+            "single": 442.75200366973877
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "dense",
+            "single"
+          ],
+          "us": {
+            "direct": 190.8479928970337,
+            "dense": 173.567995429039,
+            "single": 444.67198848724365
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "single",
+            "dense"
+          ],
+          "us": {
+            "direct": 188.28800320625305,
+            "single": 442.6240026950836,
+            "dense": 174.5920032262802
+          }
+        },
+        {
+          "order": [
+            "single",
+            "direct",
+            "dense"
+          ],
+          "us": {
+            "single": 443.3920085430145,
+            "direct": 189.95200097560883,
+            "dense": 174.5920032262802
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "single",
+            "direct"
+          ],
+          "us": {
+            "dense": 173.3119934797287,
+            "single": 443.64801049232483,
+            "direct": 188.03200125694275
+          }
+        },
+        {
+          "order": [
+            "single",
+            "dense",
+            "direct"
+          ],
+          "us": {
+            "single": 442.3680007457733,
+            "dense": 174.97600615024567,
+            "direct": 187.391996383667
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "single",
+            "direct"
+          ],
+          "us": {
+            "dense": 173.95199835300446,
+            "single": 443.64801049232483,
+            "direct": 189.31199610233307
+          }
+        },
+        {
+          "order": [
+            "single",
+            "dense",
+            "direct"
+          ],
+          "us": {
+            "single": 443.77601146698,
+            "dense": 174.3360012769699,
+            "direct": 187.3839944601059
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "dense",
+            "single"
+          ],
+          "us": {
+            "direct": 185.2159947156906,
+            "dense": 174.3360012769699,
+            "single": 443.5200095176697
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "direct",
+            "single"
+          ],
+          "us": {
+            "dense": 174.3360012769699,
+            "direct": 188.03200125694275,
+            "single": 442.3680007457733
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "single",
+            "dense"
+          ],
+          "us": {
+            "direct": 188.9359951019287,
+            "single": 442.23999977111816,
+            "dense": 174.20800030231476
+          }
+        },
+        {
+          "order": [
+            "single",
+            "direct",
+            "dense"
+          ],
+          "us": {
+            "single": 444.15199756622314,
+            "direct": 188.6720061302185,
+            "dense": 175.74399709701538
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "single",
+            "direct"
+          ],
+          "us": {
+            "dense": 173.3119934797287,
+            "single": 443.77601146698,
+            "direct": 188.6720061302185
+          }
+        },
+        {
+          "order": [
+            "single",
+            "dense",
+            "direct"
+          ],
+          "us": {
+            "single": 444.16001439094543,
+            "dense": 174.46400225162506,
+            "direct": 188.28800320625305
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "single",
+            "direct"
+          ],
+          "us": {
+            "dense": 173.8239973783493,
+            "single": 444.2799985408783,
+            "direct": 189.05599415302277
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "dense",
+            "single"
+          ],
+          "us": {
+            "direct": 185.59999763965607,
+            "dense": 173.95199835300446,
+            "single": 443.77601146698
+          }
+        },
+        {
+          "order": [
+            "single",
+            "direct",
+            "dense"
+          ],
+          "us": {
+            "single": 443.77601146698,
+            "direct": 188.92799317836761,
+            "dense": 175.61599612236023
+          }
+        }
+      ]
+    },
+    {
+      "length": 64,
+      "op": "down",
+      "side_rows": 6,
+      "packed_bytes": 110571520,
+      "bit_mismatches": {
+        "dense": 0,
+        "single": 0,
+        "direct": 0
+      },
+      "direct_gemm": {
+        "n_regs": 255,
+        "n_spills": 4,
+        "shared_bytes": 6144,
+        "mma_k_widths": [
+          2
+        ]
+      },
+      "median_us": {
+        "dense": 175.86799710988998,
+        "single": 445.18399238586426,
+        "direct": 191.93600118160248
+      },
+      "paired_reduction_pct": {
+        "single": 56.91688160143022,
+        "dense": -9.130565960629799
+      },
+      "samples": [
+        {
+          "order": [
+            "direct",
+            "dense",
+            "single"
+          ],
+          "us": {
+            "direct": 173.69599640369415,
+            "dense": 175.87199807167053,
+            "single": 447.2320079803467
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "single",
+            "dense"
+          ],
+          "us": {
+            "direct": 194.04800236225128,
+            "single": 445.95199823379517,
+            "dense": 176.12800002098083
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "single",
+            "direct"
+          ],
+          "us": {
+            "dense": 174.84800517559052,
+            "single": 445.0559914112091,
+            "direct": 191.6159987449646
+          }
+        },
+        {
+          "order": [
+            "single",
+            "dense",
+            "direct"
+          ],
+          "us": {
+            "single": 445.3119933605194,
+            "dense": 175.74399709701538,
+            "direct": 192.25600361824036
+          }
+        },
+        {
+          "order": [
+            "single",
+            "dense",
+            "direct"
+          ],
+          "us": {
+            "single": 445.0559914112091,
+            "dense": 175.87199807167053,
+            "direct": 193.66399943828583
+          }
+        },
+        {
+          "order": [
+            "single",
+            "direct",
+            "dense"
+          ],
+          "us": {
+            "single": 444.92799043655396,
+            "direct": 191.103994846344,
+            "dense": 175.74399709701538
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "direct",
+            "single"
+          ],
+          "us": {
+            "dense": 175.10400712490082,
+            "direct": 191.8720006942749,
+            "single": 445.0559914112091
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "direct",
+            "single"
+          ],
+          "us": {
+            "dense": 175.74399709701538,
+            "direct": 192.00000166893005,
+            "single": 444.92799043655396
+          }
+        },
+        {
+          "order": [
+            "single",
+            "dense",
+            "direct"
+          ],
+          "us": {
+            "single": 445.0559914112091,
+            "dense": 176.12800002098083,
+            "direct": 192.00000166893005
+          }
+        },
+        {
+          "order": [
+            "single",
+            "direct",
+            "dense"
+          ],
+          "us": {
+            "single": 445.3119933605194,
+            "direct": 192.00000166893005,
+            "dense": 175.61599612236023
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "single",
+            "dense"
+          ],
+          "us": {
+            "direct": 192.00000166893005,
+            "single": 445.95199823379517,
+            "dense": 176.256000995636
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "single",
+            "direct"
+          ],
+          "us": {
+            "dense": 174.97600615024567,
+            "single": 445.82399725914,
+            "direct": 192.51200556755066
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "dense",
+            "single"
+          ],
+          "us": {
+            "direct": 189.43999707698822,
+            "dense": 175.61599612236023,
+            "single": 445.43999433517456
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "single",
+            "dense"
+          ],
+          "us": {
+            "direct": 192.25600361824036,
+            "single": 444.41598653793335,
+            "dense": 176.12800002098083
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "dense",
+            "single"
+          ],
+          "us": {
+            "direct": 191.23199582099915,
+            "dense": 176.12800002098083,
+            "single": 445.69599628448486
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "single",
+            "direct"
+          ],
+          "us": {
+            "dense": 178.43200266361237,
+            "single": 444.67198848724365,
+            "direct": 192.25600361824036
+          }
+        },
+        {
+          "order": [
+            "single",
+            "dense",
+            "direct"
+          ],
+          "us": {
+            "single": 444.4119930267334,
+            "dense": 175.87199807167053,
+            "direct": 191.103994846344
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "single",
+            "dense"
+          ],
+          "us": {
+            "direct": 189.82000648975372,
+            "single": 443.90401244163513,
+            "dense": 175.99999904632568
+          }
+        },
+        {
+          "order": [
+            "single",
+            "direct",
+            "dense"
+          ],
+          "us": {
+            "single": 444.67198848724365,
+            "direct": 191.74399971961975,
+            "dense": 175.74399709701538
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "single",
+            "direct"
+          ],
+          "us": {
+            "dense": 174.84800517559052,
+            "single": 446.9839930534363,
+            "direct": 192.25600361824036
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "dense",
+            "single"
+          ],
+          "us": {
+            "direct": 188.80000710487366,
+            "dense": 175.99999904632568,
+            "single": 445.69599628448486
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "direct",
+            "single"
+          ],
+          "us": {
+            "dense": 176.12800002098083,
+            "direct": 191.23199582099915,
+            "single": 444.2879855632782
+          }
+        },
+        {
+          "order": [
+            "single",
+            "direct",
+            "dense"
+          ],
+          "us": {
+            "single": 446.46400213241577,
+            "direct": 192.89599359035492,
+            "dense": 175.86399614810944
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "direct",
+            "single"
+          ],
+          "us": {
+            "dense": 174.84800517559052,
+            "direct": 191.48799777030945,
+            "single": 445.82399725914
+          }
+        }
+      ]
+    },
+    {
+      "length": 2033,
+      "op": "down",
+      "side_rows": 6,
+      "packed_bytes": 110571520,
+      "bit_mismatches": {
+        "dense": 0,
+        "single": 0,
+        "direct": 0
+      },
+      "direct_gemm": {
+        "n_regs": 255,
+        "n_spills": 50,
+        "shared_bytes": 12288,
+        "mma_k_widths": [
+          2
+        ]
+      },
+      "median_us": {
+        "dense": 1802.5599718093872,
+        "single": 2061.1839294433594,
+        "direct": 2842.944025993347
+      },
+      "paired_reduction_pct": {
+        "single": -37.10788844306293,
+        "dense": -56.74263224814979
+      },
+      "samples": [
+        {
+          "order": [
+            "single",
+            "dense",
+            "direct"
+          ],
+          "us": {
+            "single": 2033.2798957824707,
+            "dense": 1791.2319898605347,
+            "direct": 2841.856002807617
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "direct",
+            "single"
+          ],
+          "us": {
+            "dense": 1796.6079711914062,
+            "direct": 2753.5359859466553,
+            "single": 2041.599988937378
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "dense",
+            "single"
+          ],
+          "us": {
+            "direct": 2727.5519371032715,
+            "dense": 1791.6159629821777,
+            "single": 2053.6320209503174
+          }
+        },
+        {
+          "order": [
+            "single",
+            "direct",
+            "dense"
+          ],
+          "us": {
+            "single": 2102.2720336914062,
+            "direct": 2823.4241008758545,
+            "dense": 1795.0760126113892
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "direct",
+            "single"
+          ],
+          "us": {
+            "dense": 1798.7840175628662,
+            "direct": 2819.5838928222656,
+            "single": 2061.055898666382
+          }
+        },
+        {
+          "order": [
+            "single",
+            "direct",
+            "dense"
+          ],
+          "us": {
+            "single": 2049.2799282073975,
+            "direct": 2768.8961029052734,
+            "dense": 1799.4279861450195
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "direct",
+            "single"
+          ],
+          "us": {
+            "dense": 1789.4400358200073,
+            "direct": 2866.5599822998047,
+            "single": 2061.311960220337
+          }
+        },
+        {
+          "order": [
+            "single",
+            "dense",
+            "direct"
+          ],
+          "us": {
+            "single": 2046.2079048156738,
+            "dense": 1810.9439611434937,
+            "direct": 2809.727907180786
+          }
+        },
+        {
+          "order": [
+            "single",
+            "direct",
+            "dense"
+          ],
+          "us": {
+            "single": 2060.6720447540283,
+            "direct": 2743.1681156158447,
+            "dense": 1801.4719486236572
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "dense",
+            "single"
+          ],
+          "us": {
+            "direct": 2725.1200675964355,
+            "dense": 1805.6960105895996,
+            "single": 2045.6960201263428
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "single",
+            "dense"
+          ],
+          "us": {
+            "direct": 2844.032049179077,
+            "single": 2057.8560829162598,
+            "dense": 1803.6479949951172
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "direct",
+            "single"
+          ],
+          "us": {
+            "dense": 1863.2960319519043,
+            "direct": 2977.7920246124268,
+            "single": 2146.048069000244
+          }
+        },
+        {
+          "order": [
+            "single",
+            "dense",
+            "direct"
+          ],
+          "us": {
+            "single": 2124.799966812134,
+            "dense": 1930.4959774017334,
+            "direct": 2993.0241107940674
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "single",
+            "direct"
+          ],
+          "us": {
+            "dense": 1899.7759819030762,
+            "single": 2130.687952041626,
+            "direct": 2975.4879474639893
+          }
+        },
+        {
+          "order": [
+            "single",
+            "dense",
+            "direct"
+          ],
+          "us": {
+            "single": 2124.0320205688477,
+            "dense": 1862.5279664993286,
+            "direct": 2962.9440307617188
+          }
+        },
+        {
+          "order": [
+            "single",
+            "direct",
+            "dense"
+          ],
+          "us": {
+            "single": 2139.1360759735107,
+            "direct": 2925.6958961486816,
+            "dense": 1849.0879535675049
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "dense",
+            "single"
+          ],
+          "us": {
+            "direct": 2893.183946609497,
+            "dense": 1843.5839414596558,
+            "single": 2103.5521030426025
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "single",
+            "direct"
+          ],
+          "us": {
+            "dense": 1906.9440364837646,
+            "single": 2157.439947128296,
+            "direct": 2939.39208984375
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "dense",
+            "single"
+          ],
+          "us": {
+            "direct": 2826.3680934906006,
+            "dense": 1800.704002380371,
+            "single": 2045.9520816802979
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "single",
+            "direct"
+          ],
+          "us": {
+            "dense": 1839.6159410476685,
+            "single": 2124.9279975891113,
+            "direct": 2908.672094345093
+          }
+        },
+        {
+          "order": [
+            "dense",
+            "single",
+            "direct"
+          ],
+          "us": {
+            "dense": 1836.1599445343018,
+            "single": 2062.2079372406006,
+            "direct": 2865.0240898132324
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "single",
+            "dense"
+          ],
+          "us": {
+            "direct": 2773.1199264526367,
+            "single": 2045.6960201263428,
+            "dense": 1794.3040132522583
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "single",
+            "dense"
+          ],
+          "us": {
+            "direct": 2844.6719646453857,
+            "single": 2055.295944213867,
+            "dense": 1798.0159521102905
+          }
+        },
+        {
+          "order": [
+            "direct",
+            "single",
+            "dense"
+          ],
+          "us": {
+            "direct": 2823.551893234253,
+            "single": 2062.4639987945557,
+            "dense": 1801.4719486236572
+          }
+        }
+      ]
+    }
+  ]
+}
