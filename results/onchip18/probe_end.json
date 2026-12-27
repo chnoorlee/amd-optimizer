@@ -1,0 +1,63 @@
+{
+  "mode": "cuda_initialization_only",
+  "hardware_timings": false,
+  "cards": [
+    {
+      "index": 0,
+      "smi_exit": 0,
+      "utilization_pct": "0",
+      "free_MiB": "48096",
+      "power_W": "6.52",
+      "recovery_action": "Reboot",
+      "cuInit": 999
+    },
+    {
+      "index": 1,
+      "smi_exit": 0,
+      "utilization_pct": "0",
+      "free_MiB": "48501",
+      "power_W": "28.52",
+      "recovery_action": "Reboot",
+      "cuInit": 999
+    },
+    {
+      "index": 2,
+      "smi_exit": 6
+    },
+    {
+      "index": 3,
+      "smi_exit": 0,
+      "utilization_pct": "0",
+      "free_MiB": "48501",
+      "power_W": "26.32",
+      "recovery_action": "Reboot",
+      "cuInit": 999
+    },
+    {
+      "index": 4,
+      "smi_exit": 0,
+      "utilization_pct": "0",
+      "free_MiB": "48493",
+      "power_W": "28.56",
+      "recovery_action": "Reboot",
+      "cuInit": 999
+    },
+    {
+      "index": 5,
+      "smi_exit": 6
+    },
+    {
+      "index": 6,
+      "smi_exit": 0,
+      "utilization_pct": "[N/A]",
+      "free_MiB": "48501",
+      "power_W": "[N/A]",
+      "recovery_action": "Reboot",
+      "cuInit": 999
+    },
+    {
+      "index": 7,
+      "smi_exit": 6
+    }
+  ]
+}

@@ -1,0 +1,409 @@
+Checked v18 compiler records: 10 SM89, 40 HIP, 4 IR extracts, 18 sweep rows. No GPU execution.
+test_intact_archives (__main__.CompilerEvidence.test_intact_archives) ... ok
+test_reject_duplicate_sweep (__main__.CompilerEvidence.test_reject_duplicate_sweep) ... ok
+test_reject_extra_store_or_different_rhs (__main__.CompilerEvidence.test_reject_extra_store_or_different_rhs) ... ok
+test_reject_spill_or_gpu_timing (__main__.CompilerEvidence.test_reject_spill_or_gpu_timing) ... ok
+test_reject_tampered_hip (__main__.CompilerEvidence.test_reject_tampered_hip) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.027s
+
+OK
+<site-packages>/torch/cuda/__init__.py:182: UserWarning: CUDA initialization: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero. (Triggered internally at /pytorch/c10/cuda/CUDAFunctions.cpp:109.)
+  return torch._C._cuda_getDeviceCount() > 0
+test_no_training_or_cpu_fallback (test_api.SelectionTests.test_no_training_or_cpu_fallback) ... ok
+test_rejects_inaccurate_or_marginal_replacements (test_api.SelectionTests.test_rejects_inaccurate_or_marginal_replacements) ... ok
+test_candidate_shapes_and_features (test_attention.AttentionTests.test_candidate_shapes_and_features) ... ok
+test_input_contract_checked_before_launch (test_attention.AttentionTests.test_input_contract_checked_before_launch) ... ok
+test_invalid_candidates (test_attention.AttentionTests.test_invalid_candidates) ... ok
+test_lower_right_cache_offset_and_head_grouping (test_attention.AttentionTests.test_lower_right_cache_offset_and_head_grouping) ... ok
+test_rope_uses_halves_and_accepts_a_shared_table (test_attention.AttentionTests.test_rope_uses_halves_and_accepts_a_shared_table) ... ok
+test_bf16 (test_attention.GPUAttentionTests.test_bf16) ... skipped 'requires Triton GPU'
+test_fp16 (test_attention.GPUAttentionTests.test_fp16) ... skipped 'requires Triton GPU'
+test_bad_inputs (test_attention13.TestPackedAttention.test_bad_inputs) ... skipped 'requires a Triton GPU'
+test_decode_prefill_and_round_trip (test_attention13.TestPackedAttention.test_decode_prefill_and_round_trip) ... skipped 'requires a Triton GPU'
+test_fallback_and_validation (test_attention14.TestAttention14.test_fallback_and_validation) ... skipped 'requires a Triton GPU'
+test_no_restore (test_attention14.TestAttention14.test_no_restore) ... skipped 'requires a Triton GPU'
+test_fallback_and_validation (test_attention15.TestAttention15.test_fallback_and_validation) ... skipped 'requires a Triton GPU'
+test_no_restore (test_attention15.TestAttention15.test_no_restore) ... skipped 'requires a Triton GPU'
+test_fallback_and_guards (test_attention17.TestAttention17.test_fallback_and_guards) ... skipped 'requires a Triton GPU'
+test_fused_rounding_and_exceptions (test_attention17.TestAttention17.test_fused_rounding_and_exceptions) ... skipped 'requires a Triton GPU'
+test_reject_wrong_projection_before_launch (test_attention17.TestDispatch17.test_reject_wrong_projection_before_launch) ... ok
+test_short_geometry (test_attention17.TestDispatch17.test_short_geometry) ... ok
+test_every_column_unpacked_by_one_program (test_attention18.TestDispatch18.test_every_column_unpacked_by_one_program) ... ok
+test_fallback_for_other_lengths_and_alignment (test_attention18.TestDispatch18.test_fallback_for_other_lengths_and_alignment) ... ok
+test_reject_invalid_projection_or_prompt (test_attention18.TestDispatch18.test_reject_invalid_projection_or_prompt) ... ok
+test_exact_bias_partition_order_and_exceptions (test_attention18.TestShortQKV18.test_exact_bias_partition_order_and_exceptions) ... skipped 'requires a Triton GPU'
+test_validation_before_launch (test_attention18.TestShortQKV18.test_validation_before_launch) ... skipped 'requires a Triton GPU'
+test_event_sampling_uses_one_replay_or_all_dispatches (test_bench.MeasurementTests.test_event_sampling_uses_one_replay_or_all_dispatches) ... ok
+test_input_hash_includes_shape_precision_and_content (test_bench.MeasurementTests.test_input_hash_includes_shape_precision_and_content) ... ok
+test_invalid_or_missing_measurement_is_incomplete (test_bench.MeasurementTests.test_invalid_or_missing_measurement_is_incomplete) ... ok
+test_nonfinite_shape_dtype_residual_and_precision_gates (test_bench.MeasurementTests.test_nonfinite_shape_dtype_residual_and_precision_gates) ... ok
+test_refuse_implicit_fallback (test_bench.MeasurementTests.test_refuse_implicit_fallback) ... ok
+test_job_order_and_distinct_prompt_seeds (test_bench17.Comparisons.test_job_order_and_distinct_prompt_seeds) ... ok
+test_only_stable_native_comparisons_can_meet_target (test_bench17.Comparisons.test_only_stable_native_comparisons_can_meet_target) ... ok
+test_reject_mismatched_controls (test_bench17.Comparisons.test_reject_mismatched_controls) ... ok
+test_reject_prompt_length_drift_before_scoring (test_bench17.Comparisons.test_reject_prompt_length_drift_before_scoring) ... ok
+test_stock_and_extra_prompts (test_bench17.Comparisons.test_stock_and_extra_prompts) ... ok
+test_arm_specific_launches (test_bench17.Profile.test_arm_specific_launches) ... ok
+test_failed_profile_cannot_publish_complete_report (test_bench17.Profile.test_failed_profile_cannot_publish_complete_report) ... ok
+test_profile_rejects_missing_extra_or_cross_arm_launches (test_bench17.Profile.test_profile_rejects_missing_extra_or_cross_arm_launches) ... ok
+test_bindings_and_dispatch (test_bench18.TestWide18.test_bindings_and_dispatch) ... ok
+test_onchip_control_loads_v17 (test_bench18.TestWide18.test_onchip_control_loads_v17) ... ok
+test_short_rejects_old_down_trace (test_bench18.TestWide18.test_short_rejects_old_down_trace) ... ok
+test_source_labels_and_control_seeds (test_bench18.TestWide18.test_source_labels_and_control_seeds) ... ok
+test_cache_scope_and_corruption (test_calibration.CalibrationTests.test_cache_scope_and_corruption) ... ok
+test_cached_name_is_only_a_hint (test_calibration.CalibrationTests.test_cached_name_is_only_a_hint) ... ok
+test_cached_prefix_native_causality (test_calibration.CalibrationTests.test_cached_prefix_native_causality) ... ok
+test_custom_threshold_reaches_pair_selection (test_calibration.CalibrationTests.test_custom_threshold_reaches_pair_selection) ... ok
+test_default_pair_reuses_weights (test_calibration.CalibrationTests.test_default_pair_reuses_weights) ... ok
+test_independent_inputs_and_failed_records (test_calibration.CalibrationTests.test_independent_inputs_and_failed_records) ... ok
+test_no_implicit_bias_or_unsupported_module (test_calibration.CalibrationTests.test_no_implicit_bias_or_unsupported_module) ... ok
+test_validate_single_tensor (test_calibration.CalibrationTests.test_validate_single_tensor) ... ok
+test_optimize_cached_and_uncached (test_calibration.IntegrationTests.test_optimize_cached_and_uncached) ... skipped 'requires GPU'
+test_consistent_rejections (test_chat_audit.ChatAuditTests.test_consistent_rejections) ... ok
+test_joint_count_schema_for_old_variants (test_chat_audit.ChatAuditTests.test_joint_count_schema_for_old_variants) ... ok
+test_joint_decode_counts (test_chat_audit.ChatAuditTests.test_joint_decode_counts) ... ok
+test_lean_control_counts (test_chat_audit.ChatAuditTests.test_lean_control_counts) ... ok
+test_mlp_count_schema (test_chat_audit.ChatAuditTests.test_mlp_count_schema) ... ok
+test_mlp_counters_and_target (test_chat_audit.ChatAuditTests.test_mlp_counters_and_target) ... ok
+test_residual_counts_and_schema (test_chat_audit.ChatAuditTests.test_residual_counts_and_schema) ... ok
+test_single_token_path_counts (test_chat_audit.ChatAuditTests.test_single_token_path_counts) ... ok
+test_strict_ids_cannot_exceed_vocab (test_chat_audit.ChatAuditTests.test_strict_ids_cannot_exceed_vocab) ... ok
+test_strict_logits (test_chat_audit.ChatAuditTests.test_strict_logits) ... ok
+test_strict_preflight_rejects_signed_zero_and_nonfinite (test_chat_audit.ChatAuditTests.test_strict_preflight_rejects_signed_zero_and_nonfinite) ... ok
+test_strict_rejects_output_drift_in_timing (test_chat_audit.ChatAuditTests.test_strict_rejects_output_drift_in_timing) ... ok
+test_tampering (test_chat_audit.ChatAuditTests.test_tampering) ... ok
+test_target_environment (test_chat_audit.ChatAuditTests.test_target_environment) ... ok
+test_target_lean (test_chat_audit.ChatAuditTests.test_target_lean) ... ok
+test_target_replica_checks (test_chat_audit.ChatAuditTests.test_target_replica_checks) ... ok
+test_target_threshold (test_chat_audit.ChatAuditTests.test_target_threshold) ... ok
+test_variants (test_chat_audit.ChatAuditTests.test_variants) ... ok
+test_cli_creates_parent_and_protects_input (test_dashboard.DashboardTests.test_cli_creates_parent_and_protects_input) ... ok
+test_invalid_baselines_are_excluded (test_dashboard.DashboardTests.test_invalid_baselines_are_excluded) ... ok
+test_invalid_selected_is_visible_and_never_replaced_post_hoc (test_dashboard.DashboardTests.test_invalid_selected_is_visible_and_never_replaced_post_hoc) ... ok
+test_pair_compares_selected_methods_even_if_cuda_is_slower_than_its_baseline (test_dashboard.DashboardTests.test_pair_compares_selected_methods_even_if_cuda_is_slower_than_its_baseline) ... ok
+test_rejects_inconsistent_samples_and_protocol (test_dashboard.DashboardTests.test_rejects_inconsistent_samples_and_protocol) ... ok
+test_rejects_mismatched_or_incomplete_inputs (test_dashboard.DashboardTests.test_rejects_mismatched_or_incomplete_inputs) ... ok
+test_selected_is_fixed_and_baseline_excludes_other_candidates (test_dashboard.DashboardTests.test_selected_is_fixed_and_baseline_excludes_other_candidates) ... ok
+test_v3_requires_softmax_for_every_size (test_dashboard.DashboardTests.test_v3_requires_softmax_for_every_size) ... ok
+test_baseline_keeps_its_original_children (test_demo.DemoTests.test_baseline_keeps_its_original_children) ... ok
+test_exit_status_checks_holdout_and_restoration_and_writes_failures (test_demo.DemoTests.test_exit_status_checks_holdout_and_restoration_and_writes_failures) ... ok
+test_partition_boundaries_rounding_and_last_element (test_down9.Down9Tests.test_partition_boundaries_rounding_and_last_element) ... skipped 'requires Triton GPU'
+test_shapes_and_cpu_guard (test_down9.Down9Tests.test_shapes_and_cpu_guard) ... ok
+test_capture_rejected (test_eager.EagerTests.test_capture_rejected) ... ok
+test_chat_verifies_timed_text_and_raw_logits (test_eager.EagerTests.test_chat_verifies_timed_text_and_raw_logits) ... ok
+test_gate (test_eager.EagerTests.test_gate) ... ok
+test_missing_hook_or_restoration (test_eager.EagerTests.test_missing_hook_or_restoration) ... ok
+test_prompts (test_eager.EagerTests.test_prompts) ... ok
+test_schedule (test_eager.EagerTests.test_schedule) ... ok
+test_accept_and_documented_rejection (test_eager_audit.EagerAuditTests.test_accept_and_documented_rejection) ... ok
+test_detect_inconsistent_records (test_eager_audit.EagerAuditTests.test_detect_inconsistent_records) ... ok
+test_all_codes_and_exceptional_rows (test_embed12.TestPackedEmbedding.test_all_codes_and_exceptional_rows) ... skipped 'requires a Triton GPU'
+test_inference_contract (test_embed12.TestPackedEmbedding.test_inference_contract) ... skipped 'requires a Triton GPU'
+test_private_conversion_and_retirement (test_embed12.TestPackedEmbedding.test_private_conversion_and_retirement) ... skipped 'requires a Triton GPU'
+test_bf16 (test_gemm.GPUProjectionTests.test_bf16) ... skipped 'requires Triton GPU'
+test_fp16 (test_gemm.GPUProjectionTests.test_fp16) ... skipped 'requires Triton GPU'
+test_bad_dimensions_and_options (test_gemm.ProjectionTests.test_bad_dimensions_and_options) ... ok
+test_reject_before_dispatch (test_gemm.ProjectionTests.test_reject_before_dispatch) ... ok
+test_space_for_short_and_long_inputs (test_gemm.ProjectionTests.test_space_for_short_and_long_inputs) ... ok
+test_wave_size_and_pipeline_depth (test_gemm.ProjectionTests.test_wave_size_and_pipeline_depth) ... ok
+test_down_residual (test_gemm12.TestDirectGemm.test_down_residual) ... skipped 'requires a Triton GPU'
+test_gate_up (test_gemm12.TestDirectGemm.test_gate_up) ... skipped 'requires a Triton GPU'
+test_input_contract (test_gemm12.TestDirectGemm.test_input_contract) ... skipped 'requires a Triton GPU'
+test_down_and_residual (test_gemm13.TestStripeGemm.test_down_and_residual) ... skipped 'requires a Triton GPU'
+test_gate_and_up (test_gemm13.TestStripeGemm.test_gate_and_up) ... skipped 'requires a Triton GPU'
+test_rejects_invalid_inputs (test_gemm13.TestStripeGemm.test_rejects_invalid_inputs) ... skipped 'requires a Triton GPU'
+test_down_and_residual (test_gemm14.TestPairedGemm.test_down_and_residual) ... skipped 'requires a Triton GPU'
+test_gate_and_up (test_gemm14.TestPairedGemm.test_gate_and_up) ... skipped 'requires a Triton GPU'
+test_rejects_invalid_inputs (test_gemm14.TestPairedGemm.test_rejects_invalid_inputs) ... skipped 'requires a Triton GPU'
+test_down_residual (test_gemm16.TestReuse16.test_down_residual) ... skipped 'requires a Triton GPU'
+test_gate_up (test_gemm16.TestReuse16.test_gate_up) ... skipped 'requires a Triton GPU'
+test_validation (test_gemm16.TestReuse16.test_validation) ... skipped 'requires a Triton GPU'
+test_production_grids (test_gemm17.TestLaunch17.test_production_grids) ... ok
+test_down_residual (test_gemm17.TestOnChip17.test_down_residual) ... skipped 'requires a Triton GPU'
+test_gate_up (test_gemm17.TestOnChip17.test_gate_up) ... skipped 'requires a Triton GPU'
+test_validation (test_gemm17.TestOnChip17.test_validation) ... skipped 'requires a Triton GPU'
+test_all_regular_bits_in_all_lanes (test_gemm17.TestPackedFields.test_all_regular_bits_in_all_lanes) ... ok
+test_invalid_residual (test_gemm18.TestLaunch18.test_invalid_residual) ... ok
+test_long_reuse_and_no_split_workspace (test_gemm18.TestLaunch18.test_long_reuse_and_no_split_workspace) ... ok
+test_split_stripes (test_gemm18.TestLaunch18.test_split_stripes) ... ok
+test_down_residual (test_gemm18.TestOnChip18.test_down_residual) ... skipped 'requires a Triton GPU'
+test_gate_up (test_gemm18.TestOnChip18.test_gate_up) ... skipped 'requires a Triton GPU'
+test_cli_works_without_site_packages (test_generation_report.GenerationReportTests.test_cli_works_without_site_packages) ... ok
+test_drift_from_first_native_reference_is_diagnostic (test_generation_report.GenerationReportTests.test_drift_from_first_native_reference_is_diagnostic) ... ok
+test_duplicate_tokenized_prompt (test_generation_report.GenerationReportTests.test_duplicate_tokenized_prompt) ... ok
+test_every_median_sample_count_and_calibration_checked (test_generation_report.GenerationReportTests.test_every_median_sample_count_and_calibration_checked) ... ok
+test_excludes_failed_methods_and_recomputes_selection (test_generation_report.GenerationReportTests.test_excludes_failed_methods_and_recomputes_selection) ... ok
+test_mislabelled_quality_never_qualifies (test_generation_report.GenerationReportTests.test_mislabelled_quality_never_qualifies) ... ok
+test_pair_requires_model_and_complete_matching_protocol (test_generation_report.GenerationReportTests.test_pair_requires_model_and_complete_matching_protocol) ... ok
+test_pair_suppresses_ratios_on_output_drift (test_generation_report.GenerationReportTests.test_pair_suppresses_ratios_on_output_drift) ... ok
+test_single_valid_and_self_contained (test_generation_report.GenerationReportTests.test_single_valid_and_self_contained) ... ok
+test_verify_first_layer_errors_and_gain (test_generation_report.GenerationReportTests.test_verify_first_layer_errors_and_gain) ... ok
+test_fused_prefix_append_matches_separate_passes (test_gqa8.GQA8GPUTests.test_fused_prefix_append_matches_separate_passes) ... skipped 'requires Triton GPU'
+test_henry_flash_bitwise_and_launcher_reuse (test_gqa8.GQA8GPUTests.test_henry_flash_bitwise_and_launcher_reuse) ... skipped 'requires Triton GPU'
+test_invalid_shapes_dtype_and_scale (test_gqa8.GQA8GPUTests.test_invalid_shapes_dtype_and_scale) ... skipped 'requires Triton GPU'
+test_lengths_layouts_and_group_mapping (test_gqa8.GQA8GPUTests.test_lengths_layouts_and_group_mapping) ... skipped 'requires Triton GPU'
+test_nonuniform_attention_on_strided_kv (test_gqa8.GQA8GPUTests.test_nonuniform_attention_on_strided_kv) ... skipped 'requires Triton GPU'
+test_invalid_config_before_jit (test_gqa8.GQA8Tests.test_invalid_config_before_jit) ... ok
+test_reject_training_and_cpu_before_jit (test_gqa8.GQA8Tests.test_reject_training_and_cpu_before_jit) ... ok
+test_guards (test_head8.LMHeadGPUTests.test_guards) ... skipped 'requires Triton GPU'
+test_history_guards (test_head8.LMHeadGPUTests.test_history_guards) ... skipped 'requires Triton GPU'
+test_history_repetition_penalty_eos_and_duplicates (test_head8.LMHeadGPUTests.test_history_repetition_penalty_eos_and_duplicates) ... skipped 'requires Triton GPU'
+test_history_ties_full_precision_nan_and_all_negative_infinity (test_head8.LMHeadGPUTests.test_history_ties_full_precision_nan_and_all_negative_infinity) ... skipped 'requires Triton GPU'
+test_negative_scores_nan_infinity_and_mask (test_head8.LMHeadGPUTests.test_negative_scores_nan_infinity_and_mask) ... skipped 'requires Triton GPU'
+test_order_rounding_ties_and_cached_launch (test_head8.LMHeadGPUTests.test_order_rounding_ties_and_cached_launch) ... skipped 'requires Triton GPU'
+test_rejected_configurations (test_head8.LMHeadTests.test_rejected_configurations) ... ok
+test_tile_and_reduction_bounds (test_head8.LMHeadTests.test_tile_and_reduction_bounds) ... ok
+test_contract (test_head9.PackedHeadTests.test_contract) ... ok
+test_lossless_fallback_and_history (test_head9.PackedHeadTests.test_lossless_fallback_and_history) ... skipped 'requires Triton GPU'
+test_bf16 (test_kernels.GPUKernelTests.test_bf16) ... skipped 'requires Triton GPU'
+test_fp16 (test_kernels.GPUKernelTests.test_fp16) ... skipped 'requires Triton GPU'
+test_candidate_space_tracks_wave_size_and_tile_budget (test_kernels.KernelTests.test_candidate_space_tracks_wave_size_and_tile_budget) ... ok
+test_fused_rejects_invalid_inputs_before_launch (test_kernels.KernelTests.test_fused_rejects_invalid_inputs_before_launch) ... ok
+test_invalid_candidates (test_kernels.KernelTests.test_invalid_candidates) ... ok
+test_reference_rounds_sum_before_accumulating (test_kernels.KernelTests.test_reference_rounds_sum_before_accumulating) ... ok
+test_reference_uses_last_dimension (test_kernels.KernelTests.test_reference_uses_last_dimension) ... ok
+test_branch_reset_and_alias (test_kv8.KVGPUTests.test_branch_reset_and_alias) ... skipped 'requires Triton GPU'
+test_dynamic_lengths_layouts_and_tail (test_kv8.KVGPUTests.test_dynamic_lengths_layouts_and_tail) ... skipped 'requires Triton GPU'
+test_lazy_allocation_append_and_overflow (test_kv8.KVGPUTests.test_lazy_allocation_append_and_overflow) ... skipped 'requires Triton GPU'
+test_reject_bad_layout_and_shape (test_kv8.KVGPUTests.test_reject_bad_layout_and_shape) ... skipped 'requires Triton GPU'
+test_rope_matches_separate_rotation_and_concat (test_kv8.KVGPUTests.test_rope_matches_separate_rotation_and_concat) ... skipped 'requires Triton GPU'
+test_rope_reject_invalid_inputs (test_kv8.KVGPUTests.test_rope_reject_invalid_inputs) ... skipped 'requires Triton GPU'
+test_invalid_capacity (test_kv8.KVTests.test_invalid_capacity) ... ok
+test_reject_before_jit (test_kv8.KVTests.test_reject_before_jit) ... ok
+test_rope_reject_before_jit (test_kv8.KVTests.test_rope_reject_before_jit) ... ok
+test_layout_and_side_table (test_layout13.Layout13Tests.test_layout_and_side_table) ... skipped 'requires a GPU and Triton'
+test_matches_single11 (test_layout13.Layout13Tests.test_matches_single11) ... skipped 'requires a GPU and Triton'
+test_each_partition_and_last_row (test_long_down11.LongDown11Tests.test_each_partition_and_last_row) ... skipped 'requires Triton GPU'
+test_fixed_shape_and_device (test_long_down11.LongDown11Tests.test_fixed_shape_and_device) ... ok
+test_full_grid_and_m_tail (test_long_gate11.TestLongGate.test_full_grid_and_m_tail) ... ok
+test_recorded_microbenchmarks (test_long_gate11.TestLongGate.test_recorded_microbenchmarks) ... ok
+test_rejects_unsupported_inputs (test_long_gate11.TestLongGate.test_rejects_unsupported_inputs) ... ok
+test_both_outputs_and_weights_preserved (test_model.GraphTests.test_both_outputs_and_weights_preserved) ... ok
+test_unsupported_patterns (test_model.GraphTests.test_unsupported_patterns) ... ok
+test_contract (test_packed_mlp.PackedMLPTests.test_contract) ... ok
+test_outputs (test_packed_mlp.PackedMLPTests.test_outputs) ... skipped 'requires Triton GPU'
+test_gain_and_balanced_orders (test_paired.PairedTests.test_gain_and_balanced_orders) ... ok
+test_order_effect_even_with_positive_interval (test_paired.PairedTests.test_order_effect_even_with_positive_interval) ... ok
+test_pilot_and_missing_order (test_paired.PairedTests.test_pilot_and_missing_order) ... ok
+test_reject_invalid (test_paired.PairedTests.test_reject_invalid) ... ok
+test_strict_threshold_and_distinct_estimators (test_paired.PairedTests.test_strict_threshold_and_distinct_estimators) ... ok
+test_ties_losses_and_uncertainty (test_paired.PairedTests.test_ties_losses_and_uncertainty) ... ok
+test_profile_and_calibrate_two_layers (test_pipeline.PipelineGPU.test_profile_and_calibrate_two_layers) ... skipped 'requires GPU'
+test_dispatch_and_restore_after_partial_install (test_pipeline.PipelineTests.test_dispatch_and_restore_after_partial_install) ... ok
+test_outermost_only_and_exclude_aliases (test_pipeline.PipelineTests.test_outermost_only_and_exclude_aliases) ... ok
+test_parent_validation_and_latency_gate (test_pipeline.PipelineTests.test_parent_validation_and_latency_gate) ... ok
+test_rank_and_clean_up_hooks (test_pipeline.PipelineTests.test_rank_and_clean_up_hooks) ... ok
+test_reject_training_layout_and_cpu (test_pipeline.PipelineTests.test_reject_training_layout_and_cpu) ... ok
+test_validation_must_exercise_proposal (test_pipeline.PipelineTests.test_validation_must_exercise_proposal) ... ok
+test_first_last_and_padded_rows (test_prefill9.TestPrefill.test_first_last_and_padded_rows) ... skipped 'requires Triton GPU'
+test_only_supported_lengths_and_long_down_is_opt_in (test_prefill9.TestPrefill.test_only_supported_lengths_and_long_down_is_opt_in) ... ok
+test_shapes_and_guard (test_prefill9.TestPrefill.test_shapes_and_guard) ... ok
+test_decode_only_runs_original_prefill (test_qwen.QwenTests.test_decode_only_runs_original_prefill) ... ok
+test_deployment_uses_both_checks_and_falls_back_on_small_gain (test_qwen.QwenTests.test_deployment_uses_both_checks_and_falls_back_on_small_gain) ... ok
+test_duplicate_tokenized_prompts_rejected_before_gpu_use (test_qwen.QwenTests.test_duplicate_tokenized_prompts_rejected_before_gpu_use) ... ok
+test_legacy_cache_name_and_nonfinite_rejection (test_qwen.QwenTests.test_legacy_cache_name_and_nonfinite_rejection) ... ok
+test_logits_gate_can_fail_despite_identical_greedy_ids (test_qwen.QwenTests.test_logits_gate_can_fail_despite_identical_greedy_ids) ... ok
+test_nonfinite_question_is_reported (test_qwen.QwenTests.test_nonfinite_question_is_reported) ... ok
+test_packing_preserves_original_and_restores_after_exceptions (test_qwen.QwenTests.test_packing_preserves_original_and_restores_after_exceptions) ... ok
+test_prefill_decode_plans_use_real_shapes_and_fallback (test_qwen.QwenTests.test_prefill_decode_plans_use_real_shapes_and_fallback) ... ok
+test_reject_mismatched_blocks_before_rebinding_any_weight (test_qwen.QwenTests.test_reject_mismatched_blocks_before_rebinding_any_weight) ... ok
+test_reject_training_bias_hooks_and_autograd (test_qwen.QwenTests.test_reject_training_bias_hooks_and_autograd) ... ok
+test_storage_is_shared_as_contiguous_disjoint_views_after_opt_in (test_qwen.QwenTests.test_storage_is_shared_as_contiguous_disjoint_views_after_opt_in) ... ok
+test_teacher_forcing_and_kv_cache_advancement (test_qwen.QwenTests.test_teacher_forcing_and_kv_cache_advancement) ... ok
+test_weight_digest_tracks_exact_shards_and_index (test_qwen.QwenTests.test_weight_digest_tracks_exact_shards_and_index) ... ok
+test_invalid_requests_restore_bindings_even_after_exceptions (test_qwen_direct.DirectOpsTests.test_invalid_requests_restore_bindings_even_after_exceptions) ... ok
+test_lean_uses_standard_attention_with_mask_bias_or_another_device (test_qwen_direct.DirectOpsTests.test_lean_uses_standard_attention_with_mask_bias_or_another_device) ... ok
+test_prefill_decode_runner_counts_and_cache_order (test_qwen_direct.DirectOpsTests.test_prefill_decode_runner_counts_and_cache_order) ... ok
+test_reject_grad_training_or_replaced_parameter_at_activation (test_qwen_direct.DirectOpsTests.test_reject_grad_training_or_replaced_parameter_at_activation) ... ok
+test_reject_incompatible_configuration_and_modified_layers (test_qwen_direct.DirectOpsTests.test_reject_incompatible_configuration_and_modified_layers) ... ok
+test_bad_input_and_rebound_weight (test_qwen_gateup.GateUpGPUTests.test_bad_input_and_rebound_weight) ... skipped 'requires Triton GPU'
+test_order_rounding_and_cached_launch (test_qwen_gateup.GateUpGPUTests.test_order_rounding_and_cached_launch) ... skipped 'requires Triton GPU'
+test_cpu_and_invalid_tile (test_qwen_gateup.GateUpTests.test_cpu_and_invalid_tile) ... ok
+test_full_tiles_only (test_qwen_gateup.GateUpTests.test_full_tiles_only) ... ok
+test_bad_input_and_changed_weight (test_qwen_gemv.GEMVGPUTests.test_bad_input_and_changed_weight) ... skipped 'requires Triton GPU'
+test_reduction_order_and_cached_launch (test_qwen_gemv.GEMVGPUTests.test_reduction_order_and_cached_launch) ... skipped 'requires Triton GPU'
+test_no_partial_tiles (test_qwen_gemv.GEMVTests.test_no_partial_tiles) ... ok
+test_unsupported_shapes_and_cpu (test_qwen_gemv.GEMVTests.test_unsupported_shapes_and_cpu) ... ok
+test_bf16 (test_qwen_norm.NormGPUTests.test_bf16) ... skipped 'requires Triton GPU'
+test_bound_state_and_inputs (test_qwen_norm.NormGPUTests.test_bound_state_and_inputs) ... skipped 'requires Triton GPU'
+test_fp16 (test_qwen_norm.NormGPUTests.test_fp16) ... skipped 'requires Triton GPU'
+test_offline_inputs (test_qwen_norm.NormValidationTests.test_offline_inputs) ... ok
+test_reject_invalid_norm_before_jit (test_qwen_norm.NormValidationTests.test_reject_invalid_norm_before_jit) ... ok
+test_decode_and_prefill (test_qwen_norm7.Norm7GPUTests.test_decode_and_prefill) ... skipped 'requires Triton GPU'
+test_guards (test_qwen_norm7.Norm7GPUTests.test_guards) ... skipped 'requires Triton GPU'
+test_invalid_weight (test_qwen_norm7.Norm7ValidationTests.test_invalid_weight) ... ok
+test_missing_or_ambiguous_hook (test_qwen_ops.QwenOpsTests.test_missing_or_ambiguous_hook) ... ok
+test_offline_coverage (test_qwen_ops.QwenOpsTests.test_offline_coverage) ... ok
+test_only_selected_modules_change_and_restore_after_exception (test_qwen_ops.QwenOpsTests.test_only_selected_modules_change_and_restore_after_exception) ... ok
+test_reject_grad_and_changed_state_at_activation (test_qwen_ops.QwenOpsTests.test_reject_grad_and_changed_state_at_activation) ... ok
+test_reject_preexisting_forward_and_hooks (test_qwen_ops.QwenOpsTests.test_reject_preexisting_forward_and_hooks) ... ok
+test_reject_unknown_variant_model_and_training (test_qwen_ops.QwenOpsTests.test_reject_unknown_variant_model_and_training) ... ok
+test_bf16 (test_qwen_ops.QwenRopeGPUTests.test_bf16) ... skipped 'requires Triton GPU'
+test_fp16 (test_qwen_ops.QwenRopeGPUTests.test_fp16) ... skipped 'requires Triton GPU'
+test_invalid_inputs_and_changed_weight (test_qwen_qkv.QKVGPUTests.test_invalid_inputs_and_changed_weight) ... skipped 'requires Triton GPU'
+test_unpacked_weights_bias_and_output_views (test_qwen_qkv.QKVGPUTests.test_unpacked_weights_bias_and_output_views) ... skipped 'requires Triton GPU'
+test_reject_cpu_before_jit (test_qwen_qkv.QKVTests.test_reject_cpu_before_jit) ... ok
+test_reject_missing_bias (test_qwen_qkv.QKVTests.test_reject_missing_bias) ... ok
+test_guard_input_residual_and_bound_storage (test_qwen_residual.ResidualProjectionGPUTests.test_guard_input_residual_and_bound_storage) ... skipped 'requires Triton GPU'
+test_matches_existing_gemv_plus_residual_bitwise (test_qwen_residual.ResidualProjectionGPUTests.test_matches_existing_gemv_plus_residual_bitwise) ... skipped 'requires Triton GPU'
+test_reduction_rounding_offsets_and_cached_launch (test_qwen_residual.ResidualProjectionGPUTests.test_reduction_rounding_offsets_and_cached_launch) ... skipped 'requires Triton GPU'
+test_invalid_weight_and_width (test_qwen_residual.ResidualProjectionTests.test_invalid_weight_and_width) ... ok
+test_offline_variants (test_qwen_residual.ResidualProjectionTests.test_offline_variants) ... ok
+test_supported_tiles (test_qwen_residual.ResidualProjectionTests.test_supported_tiles) ... ok
+test_reject_incompatible_inputs (test_qwen_square.AddSquareGPUTests.test_reject_incompatible_inputs) ... skipped 'requires Triton GPU'
+test_round_before_squaring_and_cached_launch (test_qwen_square.AddSquareGPUTests.test_round_before_squaring_and_cached_launch) ... skipped 'requires Triton GPU'
+test_reject_grad_and_cpu_before_jit (test_qwen_square.AddSquareTests.test_reject_grad_and_cpu_before_jit) ... ok
+test_bad_inputs_and_stale_snapshot (test_qwen_stream.StreamGPUTests.test_bad_inputs_and_stale_snapshot) ... skipped 'requires Triton GPU'
+test_matches_unpacked_on_all_tiles_and_misaligned_inputs (test_qwen_stream.StreamGPUTests.test_matches_unpacked_on_all_tiles_and_misaligned_inputs) ... skipped 'requires Triton GPU'
+test_full_tiles_and_input_guards (test_qwen_stream.StreamTests.test_full_tiles_and_input_guards) ... ok
+test_layout_preserves_all_weight_bits (test_qwen_stream.StreamTests.test_layout_preserves_all_weight_bits) ... ok
+test_non_integer_tile_rejected (test_qwen_stream.StreamTests.test_non_integer_tile_rejected) ... ok
+test_regular_and_inference_version_counters (test_qwen_stream.StreamTests.test_regular_and_inference_version_counters) ... ok
+test_every_finite_bf16_gate (test_qwen_swiglu.SwiGLUGPUTests.test_every_finite_bf16_gate) ... skipped 'requires Triton GPU'
+test_reject_incompatible_or_aliasing_projections (test_qwen_swiglu.SwiGLUGPUTests.test_reject_incompatible_or_aliasing_projections) ... skipped 'requires Triton GPU'
+test_rounding_cached_launch_stream_and_offsets (test_qwen_swiglu.SwiGLUGPUTests.test_rounding_cached_launch_stream_and_offsets) ... skipped 'requires Triton GPU'
+test_reject_grad_and_cpu_before_jit (test_qwen_swiglu.SwiGLUTests.test_reject_grad_and_cpu_before_jit) ... ok
+test_multiple_prompts_independent_buffers_and_stream_guard (test_replay.ReplayGPU.test_multiple_prompts_independent_buffers_and_stream_guard) ... skipped 'requires GPU'
+test_exact_prompt_contract (test_replay.ReplayTests.test_exact_prompt_contract) ... ok
+test_greedy_kv_and_exactness (test_replay.ReplayTests.test_greedy_kv_and_exactness) ... ok
+test_nonfinite_or_different_logits_in_last_chunk_are_detected (test_replay.ReplayTests.test_nonfinite_or_different_logits_in_last_chunk_are_detected) ... ok
+test_selection_requires_eligible_guard_and_strict_gain (test_replay.ReplayTests.test_selection_requires_eligible_guard_and_strict_gain) ... ok
+test_cli_standard_library_only (test_replay_report.ReplayReportTests.test_cli_standard_library_only) ... ok
+test_drift_against_first_eager_reference (test_replay_report.ReplayReportTests.test_drift_against_first_eager_reference) ... ok
+test_invalid_combo_error (test_replay_report.ReplayReportTests.test_invalid_combo_error) ... ok
+test_invalid_guard_and_heldout (test_replay_report.ReplayReportTests.test_invalid_guard_and_heldout) ... ok
+test_missing_or_contradictory_evidence (test_replay_report.ReplayReportTests.test_missing_or_contradictory_evidence) ... ok
+test_pair_and_cross_device_drift (test_replay_report.ReplayReportTests.test_pair_and_cross_device_drift) ... ok
+test_pair_requires_matching_inputs_and_digests (test_replay_report.ReplayReportTests.test_pair_requires_matching_inputs_and_digests) ... ok
+test_single_replays_tie_break_and_strict_threshold (test_replay_report.ReplayReportTests.test_single_replays_tie_break_and_strict_threshold) ... ok
+test_atomic_snapshot_avoids_temp_collisions_and_preserves_good_data (test_report.ReportTests.test_atomic_snapshot_avoids_temp_collisions_and_preserves_good_data) ... ok
+test_diagnostics_come_from_inputs (test_report.ReportTests.test_diagnostics_come_from_inputs) ... ok
+test_hip_is_separate_from_gpu_evidence (test_report.ReportTests.test_hip_is_separate_from_gpu_evidence) ... ok
+test_matched_pair_uses_all_valid_nvidia_entries (test_report.ReportTests.test_matched_pair_uses_all_valid_nvidia_entries) ... ok
+test_rejects_bad_medians (test_report.ReportTests.test_rejects_bad_medians) ... ok
+test_rejects_mismatches_and_duplicates (test_report.ReportTests.test_rejects_mismatches_and_duplicates) ... ok
+test_report_never_overwrites_its_inputs (test_report.ReportTests.test_report_never_overwrites_its_inputs) ... ok
+test_requires_whole_protocol_even_if_two_inputs_match (test_report.ReportTests.test_requires_whole_protocol_even_if_two_inputs_match) ... ok
+test_sample_validation_and_even_rounds (test_report.ReportTests.test_sample_validation_and_even_rounds) ... ok
+test_single_device_excludes_invalid_and_escapes_html (test_report.ReportTests.test_single_device_excludes_invalid_and_escapes_html) ... ok
+test_deterministic_coverage_with_flat_latencies_and_duplicate_rows (test_search.SearchTests.test_deterministic_coverage_with_flat_latencies_and_duplicate_rows) ... ok
+test_initial_points_spread_out_and_skip_failures (test_search.SearchTests.test_initial_points_spread_out_and_skip_failures) ... ok
+test_invalid_inputs (test_search.SearchTests.test_invalid_inputs) ... ok
+test_measured_latency_changes_next_trial (test_search.SearchTests.test_measured_latency_changes_next_trial) ... ok
+test_down_decode_and_input_contract (test_single11.TestSingleCopy.test_down_decode_and_input_contract) ... skipped 'requires a Triton GPU'
+test_down_regular_and_exceptional_tiles (test_single11.TestSingleCopy.test_down_regular_and_exceptional_tiles) ... skipped 'requires a Triton GPU'
+test_gate_union_and_head_tile_offsets (test_single11.TestSingleCopy.test_gate_union_and_head_tile_offsets) ... skipped 'requires a Triton GPU'
+test_bf16 (test_softmax.GPUSoftmaxTests.test_bf16) ... skipped 'requires Triton GPU'
+test_fp16 (test_softmax.GPUSoftmaxTests.test_fp16) ... skipped 'requires Triton GPU'
+test_large_batches_use_a_second_grid_dimension (test_softmax.SoftmaxTests.test_large_batches_use_a_second_grid_dimension) ... ok
+test_validate_before_loading_triton (test_softmax.SoftmaxTests.test_validate_before_loading_triton) ... ok
+test_wave_size_and_tile_limit (test_softmax.SoftmaxTests.test_wave_size_and_tile_limit) ... ok
+test_attribution (test_validation_audit.ValidationAuditTests.test_attribution) ... ok
+test_equivalence (test_validation_audit.ValidationAuditTests.test_equivalence) ... ok
+test_joint_controls (test_validation_audit.ValidationAuditTests.test_joint_controls) ... ok
+test_joint_equivalence_and_profile (test_validation_audit.ValidationAuditTests.test_joint_equivalence_and_profile) ... ok
+test_matched_attribution_target (test_validation_audit.ValidationAuditTests.test_matched_attribution_target) ... ok
+test_mlp_attribution_hashes (test_validation_audit.ValidationAuditTests.test_mlp_attribution_hashes) ... ok
+test_mlp_controls (test_validation_audit.ValidationAuditTests.test_mlp_controls) ... ok
+test_mlp_modes (test_validation_audit.ValidationAuditTests.test_mlp_modes) ... ok
+test_mlp_profile (test_validation_audit.ValidationAuditTests.test_mlp_profile) ... ok
+test_modes (test_validation_audit.ValidationAuditTests.test_modes) ... ok
+test_profile (test_validation_audit.ValidationAuditTests.test_profile) ... ok
+test_profile_event_count_bound (test_validation_audit.ValidationAuditTests.test_profile_event_count_bound) ... ok
+test_projection_controls (test_validation_audit.ValidationAuditTests.test_projection_controls) ... ok
+test_projection_paths (test_validation_audit.ValidationAuditTests.test_projection_paths) ... ok
+test_qkv_dispatch_control_at_both_lengths (test_validation_audit.ValidationAuditTests.test_qkv_dispatch_control_at_both_lengths) ... ok
+test_qkv_kernel_identity (test_validation_audit.ValidationAuditTests.test_qkv_kernel_identity) ... ok
+test_reject_mixed_versions (test_validation_audit.ValidationAuditTests.test_reject_mixed_versions) ... ok
+test_source_tracks_kernels_and_normalizes_line_endings (test_validation_audit.ValidationAuditTests.test_source_tracks_kernels_and_normalizes_line_endings) ... ok
+test_suite_30_requires_both_lengths_exact_and_profile (test_validation_audit.ValidationAuditTests.test_suite_30_requires_both_lengths_exact_and_profile) ... ok
+test_suite_40 (test_validation_audit.ValidationAuditTests.test_suite_40) ... ok
+test_target_30 (test_validation_audit.ValidationAuditTests.test_target_30) ... ok
+test_target_30_excludes_nonmatched_controls_and_old_kernels (test_validation_audit.ValidationAuditTests.test_target_30_excludes_nonmatched_controls_and_old_kernels) ... ok
+test_target_30_historical_source_bound_to_exact_bytes (test_validation_audit.ValidationAuditTests.test_target_30_historical_source_bound_to_exact_bytes) ... ok
+test_target_30_requires_source_and_runtime (test_validation_audit.ValidationAuditTests.test_target_30_requires_source_and_runtime) ... ok
+test_target_40_requires_matched_rev6_projections (test_validation_audit.ValidationAuditTests.test_target_40_requires_matched_rev6_projections) ... ok
+
+----------------------------------------------------------------------
+Ran 314 tests in 27.144s
+
+OK (skipped=91)
+PARTIAL v16 archive only. No native timing or full-suite verdict.
+mma_gate_2033 offline SM89 spill stores/loads (bytes): 0 0
+mma_down_2033 offline SM89 spill stores/loads (bytes): 40 40
+Checked 17 file digests including pilot logs and offline compiler records.
+main: 12428384256 resident bytes, peak 12735388160, peak deltas vs v15 [-1118208, -1118208, -998400, -1376256, -1376256, -1376256, -9245696, -9245696, -9245696]
+replica: 12428384256 resident bytes, peak 12735388160, peak deltas vs v15 [-1118208, -1118208, -998400, -1376256, -1376256, -1376256, -9245696, -9245696, -9245696]
+v12 vs v16 zh    1 tokens: 52.48 -> 52.60 ms, -1.11% [-5.586, -0.004], wins 3/12
+v12 vs v16 en    1 tokens: 50.37 -> 50.76 ms, -0.62% [-2.227, 0.206], wins 4/12
+v12 vs v16 logs  1 tokens: 310.68 -> 299.00 ms, +3.78% [3.583, 4.027], wins 12/12
+v12 vs v16 zh   24 tokens: 479.60 -> 471.77 ms, +2.26% [-1.243, 3.032], wins 9/12
+v12 vs v16 en   24 tokens: 480.17 -> 467.59 ms, +2.75% [1.294, 3.252], wins 10/12
+v12 vs v16 logs 24 tokens: 759.00 -> 729.90 ms, +3.69% [2.650, 4.174], wins 12/12
+Checked 120 offline HIP compilation records. No AMD execution or hardware timings.
+12 stock checks plus 4/6 extra checks in an incomplete file, 18 memory trials, 72 v12 pairs. Missing 48-token timing and repeats.
+test_idle_and_identity (test_resume.ResumeTest.test_idle_and_identity) ... ok
+test_incomplete_runs_rejected (test_resume.ResumeTest.test_incomplete_runs_rejected) ... ok
+test_probe_only (test_resume.ResumeTest.test_probe_only) ... ok
+test_timeout_is_scoped_to_new_job (test_resume.ResumeTest.test_timeout_is_scoped_to_new_job) ... ok
+test_extra_prompt_projections (test_verify.VerificationTests.test_extra_prompt_projections) ... ok
+test_gpu_trace_independent_of_counters (test_verify.VerificationTests.test_gpu_trace_independent_of_counters) ... ok
+test_identity_and_storage_match_v15 (test_verify.VerificationTests.test_identity_and_storage_match_v15) ... ok
+test_manifest_keeps_independent_controls (test_verify.VerificationTests.test_manifest_keeps_independent_controls) ... ok
+test_memory_deltas_are_paired_by_input_and_length (test_verify.VerificationTests.test_memory_deltas_are_paired_by_input_and_length) ... ok
+test_memory_probes_check_all_nine_outputs (test_verify.VerificationTests.test_memory_probes_check_all_nine_outputs) ... ok
+test_native_ci_and_all_timed_rows (test_verify.VerificationTests.test_native_ci_and_all_timed_rows) ... ok
+test_repeat_guards (test_verify.VerificationTests.test_repeat_guards) ... ok
+test_repeats_have_separate_seeds_and_profiles (test_verify.VerificationTests.test_repeats_have_separate_seeds_and_profiles) ... ok
+test_v12_and_v15_control_rows (test_verify.VerificationTests.test_v12_and_v15_control_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.552s
+
+OK
+v17 offline reports checked: 10 SM89, 40 HIP, 84 BF16 weight matrices. No GPU execution.
+test_archive (__main__.OfflineReportTests.test_archive) ... ok
+test_cuda_rejects_repeated_op_and_spills (__main__.OfflineReportTests.test_cuda_rejects_repeated_op_and_spills) ... ok
+test_hip_rejects_failure_and_changed_target (__main__.OfflineReportTests.test_hip_rejects_failure_and_changed_target) ... ok
+test_ir_rejects_unshared_operand_or_extra_store (__main__.OfflineReportTests.test_ir_rejects_unshared_operand_or_extra_store) ... ok
+test_weights_rejects_changed_references (__main__.OfflineReportTests.test_weights_rejects_changed_references) ... ok
+test_weights_rejects_invalid_counts_or_gpu_claim (__main__.OfflineReportTests.test_weights_rejects_invalid_counts_or_gpu_claim) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.042s
+
+OK
+test_archived_v16_pair_checks_reject_changed_output_or_gain (__main__.ResumeTests.test_archived_v16_pair_checks_reject_changed_output_or_gain) ... ok
+test_full_manifest_and_per_control_verdict (__main__.ResumeTests.test_full_manifest_and_per_control_verdict) ... ok
+test_identity_drift_stops_before_launch (__main__.ResumeTests.test_identity_drift_stops_before_launch) ... ok
+test_launch_wide_and_v17_control (__main__.ResumeTests.test_launch_wide_and_v17_control) ... ok
+test_no_skips_and_distinct_idle_devices (__main__.ResumeTests.test_no_skips_and_distinct_idle_devices) ... ok
+test_require_exact_gpu_test_names (__main__.ResumeTests.test_require_exact_gpu_test_names) ... ok
+test_trace_rejects_stage16_missing_fusion_or_graph (__main__.ResumeTests.test_trace_rejects_stage16_missing_fusion_or_graph) ... ok
+test_v16_failure_stops_before_probe (__main__.ResumeTests.test_v16_failure_stops_before_probe) ... ok
+test_v17_failure_stops_before_wide_probe (__main__.ResumeTests.test_v17_failure_stops_before_wide_probe) ... ok
+test_wide_manifest_and_verdict (__main__.ResumeTests.test_wide_manifest_and_verdict) ... ok
+test_wide_verification_requires_both_prior_runs (__main__.ResumeTests.test_wide_verification_requires_both_prior_runs) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.100s
+
+OK
+test_reject_bad_tile (__main__.TileArchiveTests.test_reject_bad_tile) ... ok
+test_reject_wrong_run (__main__.TileArchiveTests.test_reject_wrong_run) ... ok
+test_tiles (__main__.TileArchiveTests.test_tiles) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.022s
+
+OK
+test_reject_missing_or_mismatched (__main__.QkvArchiveTests.test_reject_missing_or_mismatched) ... ok
+test_sources_and_weights (__main__.QkvArchiveTests.test_sources_and_weights) ... ok
+test_tiles (__main__.QkvArchiveTests.test_tiles) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK

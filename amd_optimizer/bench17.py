@@ -14,16 +14,22 @@ from .qwen_decode8 import DecodePlan
 from .storage import write_json
 
 
-def sources():
+def sources(wide=False):
     hashes = bench16.sources()
-    for name in ("bench17.py", "plan17.py", "gemm17.py", "attention17.py"):
+    names = ["bench17.py", "plan17.py", "gemm17.py", "attention17.py"]
+    if wide:
+        names.extend(["gemm18.py", "attention18.py"])
+    for name in names:
         data = Path(__file__).with_name(name).read_bytes().replace(b"\r\n", b"\n")
         hashes[name] = hashlib.sha256(data).hexdigest()
     return hashes
 
 
-def _comparison_jobs(control, suite):
-    start = {"direct": 17001, "reuse": 17101}[control]
+def _comparison_jobs(control, suite, wide=False):
+    if wide:
+        start = {"direct": 18001, "reuse": 18101, "onchip": 18401}[control]
+    else:
+        start = {"direct": 17001, "reuse": 17101}[control]
     lengths = (1, 24, 48)
     order = lengths
     if suite == "replica":
@@ -56,10 +62,13 @@ def _expected(arm, long):
         expected.update(_stage16=336, _mma_gate16=224, _mma_down16=112)
     elif arm == "reuse":
         expected.update(_mma_gate14=28, _mma_down14=28)
-    elif arm == "onchip":
+    elif arm in ("onchip", "wide"):
         expected.update(_mma_gate17=28, _mma_down17=28)
         if not long:
             expected.update(_attention_mm15=28, _attention_o17=28)
+            if arm == "wide":
+                del expected["_down9_merge"], expected["_mma_down17"]
+                expected["_fused_down18"] = 28
     else:
         raise ValueError(f"unknown arm {arm}")
     return expected
@@ -72,11 +81,11 @@ def _check_length(task, row):
         raise RuntimeError(f"{task}: expected {expected} input tokens, got {row['input_length']}")
 
 
-def _trials(request, control, pairs, seed, only_long):
+def _trials(request, control, pairs, seed, only_long, custom="onchip"):
     if pairs == -2:
         for case in _profile(request):
             _check_length(case["task"], case["output"])
-            arm = "onchip" if case["custom"] else control
+            arm = custom if case["custom"] else control
             want = _expected(arm, case["output"]["input_length"] == 2033)
             got = {k: n for k, n in case["kernels"].items() if k.startswith("_")}
             if got != want:
@@ -106,10 +115,11 @@ def _trials(request, control, pairs, seed, only_long):
 
 def _control(args, plan, identity):
     if args.compare:
-        loader = bench12.load_plan if args.compare == "direct" else bench16.load_plan
+        loader = {"direct": bench12.load_plan, "reuse": bench16.load_plan,
+                  "onchip": plan17.load_plan}[args.compare]
         other, _, *stack = loader(args)
-        if args.compare == "reuse" and other.attention_storage != plan.attention_storage:
-            raise RuntimeError("v16 attention storage mismatch")
+        if args.compare != "direct" and other.attention_storage != plan.attention_storage:
+            raise RuntimeError(f"{args.compare} attention storage mismatch")
         if any(getattr(other, k) != getattr(plan, k) for k in ("storage", "checked", "embedding")):
             raise RuntimeError("paired storage mismatch for MLP, head or embedding")
     else:
@@ -127,7 +137,9 @@ def run(args):
         raise RuntimeError("select exactly one visible GPU")
     torch.cuda.reset_peak_memory_stats()
     start = time.perf_counter()
-    plan, tokenizer, device, metadata, hf = plan17.load_plan(args)
+    wide = getattr(args, "wide", False)
+    custom = "wide" if wide else "onchip"
+    plan, tokenizer, device, metadata, hf = plan17.load_plan(args, wide=wide)
     torch.cuda.synchronize()
     setup_ms = (time.perf_counter() - start) * 1000
     if not plan.prefill.single or plan.checked != 85 or plan.model.config._attn_implementation != "sdpa":
@@ -140,21 +152,26 @@ def run(args):
         keys = ["ROCR_VISIBLE_DEVICES", "HIP_VISIBLE_DEVICES", *keys]
     masks = {k: hashlib.sha256(os.environ[k].encode()).hexdigest() for k in keys if os.getenv(k)}
     common = dict(
-        revision=17, sources=sources(), model=metadata, device=device,
+        revision=18 if wide else 17, sources=sources(wide), model=metadata, device=device,
         transformers=hf, kernels=version("kernels"), card=os.getenv("CARD"),
         visible=next(iter(masks.values()), None), visibility_filters=masks,
         graph=False, compile=False, cache="dynamic", precision="bf16", batch=1,
-        greedy=True, generation="GenerationMixin._sample", custom="onchip", setup_ms=setup_ms,
+        greedy=True, generation="GenerationMixin._sample", custom=custom, setup_ms=setup_ms,
         embedding=plan.embedding, storage=plan.storage, checked=plan.checked, checked_bytes=plan.checked_bytes,
         long_down=True, long_gate=True, attention_storage=plan.attention_storage,
     )
-    print("loaded onchip", setup_ms, torch.cuda.memory_allocated(), flush=True)
+    if wide:
+        from . import attention18, gemm18
+
+        common["tiles"] = dict(long_gate=gemm18.GATE[True], long_down=gemm18.DOWN[True],
+                               short_qkv=attention18.TILE, short_down=gemm18.DOWN[False])
+    print("loaded", custom, setup_ms, torch.cuda.memory_allocated(), flush=True)
     if args.memory or args.memory_only:
         memory = bench14.sample_memory(plan, tokenizer)
         for trial in memory["trials"]:
             _check_length(trial["task"], trial["row"])
-        bench11.save(args.out / f"{args.suite}_onchip_memory.json", dict(**common, memory=memory))
-        print("memory onchip", memory["trials"][-1]["after"], flush=True)
+        bench11.save(args.out / f"{args.suite}_{custom}_memory.json", dict(**common, memory=memory))
+        print("memory", custom, memory["trials"][-1]["after"], flush=True)
     if args.memory_only:
         return
 
@@ -176,7 +193,7 @@ def run(args):
             (result[0] if inspect else result)["restores"] = 0
             return result
 
-        for case in _trials(request, control, k, seed, args.only_long):
+        for case in _trials(request, control, k, seed, args.only_long, custom):
             report["cases"].append(case)
             write_json(path, report)
             if not case.get("valid", case.get("exact")):
@@ -197,15 +214,18 @@ def main():
     p.add_argument("--memory", action="store_true")
     p.add_argument("--memory-only", action="store_true")
     p.add_argument("--only-long", action="store_true", help="restrict positive-pair timing to logs")
+    p.add_argument("--wide", action="store_true", help="run the v18 candidate instead of v17")
     group = p.add_mutually_exclusive_group()
-    for name in ("direct", "reuse"):
+    for name in ("direct", "reuse", "onchip"):
         group.add_argument(f"--compare-{name}", action="store_const", dest="compare", const=name)
     p.add_argument("--jobs", nargs="+", help="control,tokens,pairs,seed,label (-2 profile, -1 stock, 0 extra)")
     args = p.parse_args()
+    if args.compare == "onchip" and not args.wide:
+        p.error("--compare-onchip requires --wide")
     if args.memory_only and (args.jobs or args.compare):
         p.error("--memory-only cannot be combined with --jobs or comparisons")
     if not args.jobs and not args.memory_only:
-        args.jobs = (list(_comparison_jobs(args.compare, args.suite)) if args.compare else
+        args.jobs = (list(_comparison_jobs(args.compare, args.suite, args.wide)) if args.compare else
                      [*bench11.jobs(args.suite), "lean_dispatch,8,-2,0,profile"])
     args.dtype, args.prompt_tokens, args.new_tokens = "bf16", 4096, 64
     run(args)
