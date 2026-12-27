@@ -19,6 +19,7 @@ results/*
 !results/mma13/
 !results/register14/
 !results/register15/
+!results/reuse16/
 !results/retrace.py
 !results/table.py
 !results/test_evidence.py

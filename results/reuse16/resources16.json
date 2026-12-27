@@ -1,0 +1,445 @@
+{
+  "mode": "offline_cuda_compile",
+  "arch": "sm_89",
+  "alignment": 16,
+  "kernel_executed": false,
+  "hardware_timings": false,
+  "sources_sha256": {
+    "results.register14.hipcheck": "0b2bb9e06a99db0ae1bbce0957e78798cb9adfa0acbb600e5d343b2fb4c22995",
+    "results.register15.hipcheck": "3aa1a3b62c0c9d304f3be62b51e67059a8ac7a97623ccda2b5f9e7e4edd59eaa",
+    "amd_optimizer.attention13": "0bfd49ea8abadb684a59b66474e81ed9ebd61c463eace8bf1238a6a388c20f31",
+    "amd_optimizer.attention14": "20d27c4fc6610d29b15e09d6fe88e0455b1541d2b388766000b21d69a2f094ed",
+    "amd_optimizer.attention15": "3327cb4a313b8e1ae7b4d1a58dfb00902b89b6832dc38280dc74f73ec3cfbd1b",
+    "amd_optimizer.decode14": "53bf5dcdf8599addb19583ed72b99a3a9b2460f9951842791fe77db44910f957",
+    "amd_optimizer.gemm14": "9b9da4fd35a2e6fdc2dfd9f184e6aaab532c3f7ae777ad1b76a6b58369c9b6ff",
+    "amd_optimizer.packed_mlp": "89ef5906b4414504a7e37b25491ecbe159a8e8bdf644ea7c85fe8e2e01269bf8",
+    "amd_optimizer.qwen_down9": "a1c472c07e86dc86a13bbaab3a02b2ecf606d7ce4576f94eed950d6dfbc39ecb",
+    "amd_optimizer.single11": "0f9af1082056bceb7182172a4675d1fecc2d67de9bf324a47edcae6fa1bd394b",
+    "amd_optimizer.gemm16": "894bdcfa3167ae115d82bb1979965bf21b7bdc778f76de28417773ad33829c2e",
+    "results.reuse16.hipcheck": "35f3b8d31cb36c3ea5ba03460956fbf5e96e344fc59a9d1e1ee5da38aeb4cba1",
+    "results.reuse16.cuda_resources": "769ba29d7741d4f6dad966c361bff4c5571df71d68b5d5cb03e311e176369650"
+  },
+  "triton": "3.4.0",
+  "ptxas": "12.8",
+  "trials": [
+    {
+      "revision": 15,
+      "op": "mma_gate_52",
+      "constants": {
+        "M": 52,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "shared_bytes": 6144,
+      "ptx_counts": {
+        "mma.sync.": 80,
+        "ldmatrix.sync.": 60,
+        "cp.async.ca.": 0,
+        "cp.async.cg.": 0,
+        "cp.async.wait_group": 0
+      },
+      "ptx_sha256": "c3e644691d2f7ad86f43fd6285c381034eea03b7f9d42bb551a9b262ca47b781",
+      "registers": 138,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "stack_bytes": 0
+    },
+    {
+      "revision": 15,
+      "op": "mma_down_52",
+      "constants": {
+        "M": 52,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1
+      },
+      "shared_bytes": 5120,
+      "ptx_counts": {
+        "mma.sync.": 80,
+        "ldmatrix.sync.": 60,
+        "cp.async.ca.": 0,
+        "cp.async.cg.": 0,
+        "cp.async.wait_group": 0
+      },
+      "ptx_sha256": "aa31078680b5352ca5831171360d88183e5d6d3ff871396f59437eab99c70556",
+      "registers": 128,
+      "spill_stores_bytes": 8,
+      "spill_loads_bytes": 8,
+      "stack_bytes": 8
+    },
+    {
+      "revision": 15,
+      "op": "mma_gate_64",
+      "constants": {
+        "M": 64,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "shared_bytes": 6144,
+      "ptx_counts": {
+        "mma.sync.": 80,
+        "ldmatrix.sync.": 60,
+        "cp.async.ca.": 0,
+        "cp.async.cg.": 0,
+        "cp.async.wait_group": 0
+      },
+      "ptx_sha256": "3583c4ec4ef7272cdb08fe4f294580f4876ff91468eeef79ac5775bf3e099af2",
+      "registers": 144,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "stack_bytes": 0
+    },
+    {
+      "revision": 15,
+      "op": "mma_down_64",
+      "constants": {
+        "M": 64,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1
+      },
+      "shared_bytes": 5120,
+      "ptx_counts": {
+        "mma.sync.": 80,
+        "ldmatrix.sync.": 60,
+        "cp.async.ca.": 0,
+        "cp.async.cg.": 0,
+        "cp.async.wait_group": 0
+      },
+      "ptx_sha256": "98bcec62a5b2c2571bb6fc5b14c0a43c2f498fbcf295e8ed38b5d20c83de1aec",
+      "registers": 142,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "stack_bytes": 0
+    },
+    {
+      "revision": 15,
+      "op": "mma_gate_2033",
+      "constants": {
+        "M": 2033,
+        "A": 256,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "enable_fp_fusion": false
+      },
+      "shared_bytes": 18432,
+      "ptx_counts": {
+        "mma.sync.": 320,
+        "ldmatrix.sync.": 120,
+        "cp.async.ca.": 0,
+        "cp.async.cg.": 0,
+        "cp.async.wait_group": 0
+      },
+      "ptx_sha256": "bfb60b0bbdb7bd21ade54b65db80db004b963bf68a0c9ef325a29a8ca736558b",
+      "registers": 255,
+      "spill_stores_bytes": 16,
+      "spill_loads_bytes": 12,
+      "stack_bytes": 16
+    },
+    {
+      "revision": 15,
+      "op": "mma_down_2033",
+      "constants": {
+        "M": 2033,
+        "A": 128,
+        "B": 64
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "shared_bytes": 12288,
+      "ptx_counts": {
+        "mma.sync.": 320,
+        "ldmatrix.sync.": 120,
+        "cp.async.ca.": 0,
+        "cp.async.cg.": 0,
+        "cp.async.wait_group": 0
+      },
+      "ptx_sha256": "3b3358442cd158616cfd4dc401207ae71cc399be63c1ac761cc7ff4cb23271d4",
+      "registers": 255,
+      "spill_stores_bytes": 620,
+      "spill_loads_bytes": 508,
+      "stack_bytes": 200
+    },
+    {
+      "revision": 16,
+      "op": "mma_gate_52",
+      "constants": {
+        "M": 52,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "shared_bytes": 49152,
+      "ptx_counts": {
+        "mma.sync.": 80,
+        "ldmatrix.sync.": 60,
+        "cp.async.ca.": 80,
+        "cp.async.cg.": 40,
+        "cp.async.wait_group": 3
+      },
+      "ptx_sha256": "0bf8665812b81db6e2549c58df364404555916a55236512f1f49b92b45de1a7a",
+      "registers": 148,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "stack_bytes": 0
+    },
+    {
+      "revision": 16,
+      "op": "mma_down_52",
+      "constants": {
+        "M": 52,
+        "A": 64,
+        "B": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "shared_bytes": 6144,
+      "ptx_counts": {
+        "mma.sync.": 80,
+        "ldmatrix.sync.": 60,
+        "cp.async.ca.": 0,
+        "cp.async.cg.": 0,
+        "cp.async.wait_group": 0
+      },
+      "ptx_sha256": "0c1079cd3b7e4b422d5e703e4c607a5ad14872cdd0561f5936d5ec01888193b1",
+      "registers": 140,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "stack_bytes": 0
+    },
+    {
+      "revision": 16,
+      "op": "mma_gate_64",
+      "constants": {
+        "M": 64,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "shared_bytes": 49152,
+      "ptx_counts": {
+        "mma.sync.": 80,
+        "ldmatrix.sync.": 60,
+        "cp.async.ca.": 80,
+        "cp.async.cg.": 40,
+        "cp.async.wait_group": 3
+      },
+      "ptx_sha256": "7b48db782cd78e04befbd37162f13a7dc70f1b1beb612a2be2e9ab635e7896b7",
+      "registers": 128,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "stack_bytes": 0
+    },
+    {
+      "revision": 16,
+      "op": "mma_down_64",
+      "constants": {
+        "M": 64,
+        "A": 64,
+        "B": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "shared_bytes": 6144,
+      "ptx_counts": {
+        "mma.sync.": 80,
+        "ldmatrix.sync.": 60,
+        "cp.async.ca.": 0,
+        "cp.async.cg.": 0,
+        "cp.async.wait_group": 0
+      },
+      "ptx_sha256": "ffe73762337ef87012cf5a24f90d7488bf088537d4ea854808a8a6dccdd0a1f5",
+      "registers": 128,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "stack_bytes": 0
+    },
+    {
+      "revision": 16,
+      "op": "stage_gate_2033",
+      "constants": {
+        "N": 18944,
+        "K": 3584,
+        "C": 2368,
+        "R": 16
+      },
+      "options": {
+        "num_warps": 4
+      },
+      "shared_bytes": 0,
+      "ptx_counts": {
+        "mma.sync.": 0,
+        "ldmatrix.sync.": 0,
+        "cp.async.ca.": 0,
+        "cp.async.cg.": 0,
+        "cp.async.wait_group": 0
+      },
+      "ptx_sha256": "952f8b24f0ab278e0d2ce27822919e70bc04b2a7cc21b1278c0df61053468d32",
+      "registers": 33,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "stack_bytes": 0
+    },
+    {
+      "revision": 16,
+      "op": "stage_down_2033",
+      "constants": {
+        "N": 3584,
+        "K": 18944,
+        "C": 896,
+        "R": 16
+      },
+      "options": {
+        "num_warps": 4
+      },
+      "shared_bytes": 0,
+      "ptx_counts": {
+        "mma.sync.": 0,
+        "ldmatrix.sync.": 0,
+        "cp.async.ca.": 0,
+        "cp.async.cg.": 0,
+        "cp.async.wait_group": 0
+      },
+      "ptx_sha256": "61e3c296f92fac9263915653add3a3a95338629b3c2516a701088c1a68049b9b",
+      "registers": 33,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "stack_bytes": 0
+    },
+    {
+      "revision": 16,
+      "op": "mma_gate_2033",
+      "constants": {
+        "C": 2368,
+        "A": 128,
+        "B": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "shared_bytes": 24576,
+      "ptx_counts": {
+        "mma.sync.": 64,
+        "ldmatrix.sync.": 24,
+        "cp.async.ca.": 0,
+        "cp.async.cg.": 24,
+        "cp.async.wait_group": 2
+      },
+      "ptx_sha256": "318dd6b8c0efca84f89adb2b7f86299bc484d9ee4f70c15a5510235c121e094f",
+      "registers": 242,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "stack_bytes": 0
+    },
+    {
+      "revision": 16,
+      "op": "mma_down_2033",
+      "constants": {
+        "A": 64,
+        "B": 128
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "shared_bytes": 49152,
+      "ptx_counts": {
+        "mma.sync.": 64,
+        "ldmatrix.sync.": 24,
+        "cp.async.ca.": 0,
+        "cp.async.cg.": 36,
+        "cp.async.wait_group": 2
+      },
+      "ptx_sha256": "0a2209c0edfb20db34da68d6255ed596dd5fc8b6fada9d386a1210997705301d",
+      "registers": 254,
+      "spill_stores_bytes": 40,
+      "spill_loads_bytes": 40,
+      "stack_bytes": 40
+    },
+    {
+      "revision": 16,
+      "op": "down_n64_candidate",
+      "constants": {
+        "A": 64,
+        "B": 64
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "shared_bytes": 32768,
+      "ptx_counts": {
+        "mma.sync.": 32,
+        "ldmatrix.sync.": 20,
+        "cp.async.ca.": 0,
+        "cp.async.cg.": 24,
+        "cp.async.wait_group": 2
+      },
+      "ptx_sha256": "916b9b43e90a22437713413dc5944732c024c93a690629b71aee9e94d98c6b5d",
+      "registers": 184,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "stack_bytes": 0
+    },
+    {
+      "revision": 16,
+      "op": "down_depth2_candidate",
+      "constants": {
+        "A": 64,
+        "B": 128
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "shared_bytes": 24576,
+      "ptx_counts": {
+        "mma.sync.": 64,
+        "ldmatrix.sync.": 24,
+        "cp.async.ca.": 0,
+        "cp.async.cg.": 24,
+        "cp.async.wait_group": 2
+      },
+      "ptx_sha256": "d318eb937a00a0c89e41be2688ea69d45872b6ba7b5fc383aa65474ccb0f6286",
+      "registers": 254,
+      "spill_stores_bytes": 24,
+      "spill_loads_bytes": 24,
+      "stack_bytes": 24
+    }
+  ]
+}

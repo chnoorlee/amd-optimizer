@@ -1,0 +1,1533 @@
+{
+  "revision": 16,
+  "sources": {
+    "base": "af0aacd3643e84924cecb11d1b67c2c6d0aee795511b05299a52d0d28e4e1f28",
+    "packed_bench.py": "82182761886f413644e8b940ed0f00255eb7e46c0f3307b9c8e67fec784f2195",
+    "packed_mlp.py": "89ef5906b4414504a7e37b25491ecbe159a8e8bdf644ea7c85fe8e2e01269bf8",
+    "plan11.py": "8679ab790e036a7995193e0a0677f6c0453c1d43fb93bcbd9e7e44ccccca8050",
+    "bench11.py": "791c4e3862db38757c4f8dcd107e52ee3d6b59de5b530e42615d8a88432a7c9d",
+    "single11.py": "0f9af1082056bceb7182172a4675d1fecc2d67de9bf324a47edcae6fa1bd394b",
+    "long_down11.py": "a5264276daf9823d97043fc88facefe1117e625b739b1d5202809cf3d416747b",
+    "long_gate11.py": "6f1b4ad3cfa5a5f0ff88bec82e0cc903ac6b23d71f60010b65b8948b3054df4a",
+    "bench12.py": "99e52a53b2b0cd0e16e061a2b9508d9c3c2269b063e22813a16683c32f6891bc",
+    "plan12.py": "010afd045eb7ee830ff8f4cdb27fa30668fd43cf3b164fe68742af828a584265",
+    "gemm12.py": "8bcd6d33d54aefe0be51cc4efa2e31eca314e45b30e4ba35129d89b8f9babe12",
+    "qwen_down9.py": "a1c472c07e86dc86a13bbaab3a02b2ecf606d7ce4576f94eed950d6dfbc39ecb",
+    "staged11.py": "5c6f70ca297304c49f8dfa1adfa564660db82abe1038b8aa3593ef15ea70c1ed",
+    "embed12.py": "89f7a9749701564a1bcbe45e6856c98c4ee40c88dadffb23b6e430b7fa779e20",
+    "bench13.py": "b1a60c19b37c1e3abce740c7a1aa1074068b44e4965fca561fb27eeea040e6a2",
+    "plan13.py": "9df61fb4ae939beaf840fb5a16b6f46e27c30595c74c3c205c330d1342c75903",
+    "gemm13.py": "e33c1db01a5c8a2518e94bcee06e0c635792239e0f150525b0e3d95e7a96a5da",
+    "attention13.py": "0bfd49ea8abadb684a59b66474e81ed9ebd61c463eace8bf1238a6a388c20f31",
+    "layout13.py": "8d235e88297b4bf0518cbaf34ce3f0609d1b04542fb433bbf8bc08567c32347c",
+    "bench14.py": "79b2798eb7bc2ad543f9769035ec0ea23e22951ed418e98e8e922577f29f382a",
+    "plan14.py": "3dba3dc2ca093c83b39ef73f6fcb16b40ac761352ef3c9b6dfc45b36693d9142",
+    "gemm14.py": "9b9da4fd35a2e6fdc2dfd9f184e6aaab532c3f7ae777ad1b76a6b58369c9b6ff",
+    "attention14.py": "20d27c4fc6610d29b15e09d6fe88e0455b1541d2b388766000b21d69a2f094ed",
+    "decode14.py": "53bf5dcdf8599addb19583ed72b99a3a9b2460f9951842791fe77db44910f957",
+    "bench15.py": "9c789d8f939eaea9cb95131b67d66b5b4de0d0bd49c752af0b2934a34cd8aa6f",
+    "plan15.py": "a22963941fc1e534a7e229de419b82b492682ed63bda6488421e4035389844b0",
+    "attention15.py": "3327cb4a313b8e1ae7b4d1a58dfb00902b89b6832dc38280dc74f73ec3cfbd1b",
+    "bench16.py": "be9e9954d2143cb6d6c8ebe5047d86803c6f2534f2d10dea541d79b42fb192f0",
+    "plan16.py": "2039405fa01a98e441deaf52e0ac38082814f837a50e8fcd735ba8c4c8764faa",
+    "gemm16.py": "894bdcfa3167ae115d82bb1979965bf21b7bdc778f76de28417773ad33829c2e"
+  },
+  "model": {
+    "architecture": "Qwen2ForCausalLM",
+    "layers": 28,
+    "hidden": 3584,
+    "inner": 18944,
+    "weights_sha256": "3d90d023dec1656fac2fdf95d57a3511086f1c164dcde441e4720f63092672d2",
+    "config_sha256": "9a3f59b9adea9843584ccae0748538d5f571b5368487c2a98a1232576d34e320"
+  },
+  "device": {
+    "backend": "cuda",
+    "name": "NVIDIA GeForce RTX 4090",
+    "arch": "89",
+    "wave_size": 32,
+    "memory_bytes": 50874875904,
+    "torch": "2.8.0+cu128",
+    "triton": "3.4.0",
+    "runtime": "12.8"
+  },
+  "transformers": "5.27.1",
+  "kernels": "0.19.3",
+  "card": "0",
+  "visible": "2846853bb388522c22f554bd5388d8c487336cc90143bba425cb865622865343",
+  "graph": false,
+  "compile": false,
+  "cache": "dynamic",
+  "precision": "bf16",
+  "batch": 1,
+  "greedy": true,
+  "generation": "GenerationMixin._sample",
+  "custom": "reuse",
+  "setup_ms": 71532.12714102119,
+  "embedding": {
+    "bytes": 903690240,
+    "side_rows": 2436,
+    "checked": 152064,
+    "checked_bytes": 1089994752
+  },
+  "storage": {
+    "head": [
+      {
+        "bytes": 887089152,
+        "side_rows": 120
+      }
+    ],
+    "gate": [
+      {
+        "bytes": 220964864,
+        "side_rows": 16
+      },
+      {
+        "bytes": 221036544,
+        "side_rows": 21
+      },
+      {
+        "bytes": 220907520,
+        "side_rows": 12
+      },
+      {
+        "bytes": 220749824,
+        "side_rows": 1
+      },
+      {
+        "bytes": 220807168,
+        "side_rows": 5
+      },
+      {
+        "bytes": 220764160,
+        "side_rows": 2
+      },
+      {
+        "bytes": 220778496,
+        "side_rows": 3
+      },
+      {
+        "bytes": 220778496,
+        "side_rows": 3
+      },
+      {
+        "bytes": 220792832,
+        "side_rows": 4
+      },
+      {
+        "bytes": 220749824,
+        "side_rows": 1
+      },
+      {
+        "bytes": 220749824,
+        "side_rows": 1
+      },
+      {
+        "bytes": 220792832,
+        "side_rows": 4
+      },
+      {
+        "bytes": 220749824,
+        "side_rows": 1
+      },
+      {
+        "bytes": 220764160,
+        "side_rows": 2
+      },
+      {
+        "bytes": 220764160,
+        "side_rows": 2
+      },
+      {
+        "bytes": 220807168,
+        "side_rows": 5
+      },
+      {
+        "bytes": 220792832,
+        "side_rows": 4
+      },
+      {
+        "bytes": 220764160,
+        "side_rows": 2
+      },
+      {
+        "bytes": 220792832,
+        "side_rows": 4
+      },
+      {
+        "bytes": 220764160,
+        "side_rows": 2
+      },
+      {
+        "bytes": 220792832,
+        "side_rows": 4
+      },
+      {
+        "bytes": 220792832,
+        "side_rows": 4
+      },
+      {
+        "bytes": 220778496,
+        "side_rows": 3
+      },
+      {
+        "bytes": 220792832,
+        "side_rows": 4
+      },
+      {
+        "bytes": 220764160,
+        "side_rows": 2
+      },
+      {
+        "bytes": 220792832,
+        "side_rows": 4
+      },
+      {
+        "bytes": 220749824,
+        "side_rows": 1
+      },
+      {
+        "bytes": 220764160,
+        "side_rows": 2
+      }
+    ],
+    "down": [
+      {
+        "bytes": 110571520,
+        "side_rows": 6
+      },
+      {
+        "bytes": 111101952,
+        "side_rows": 20
+      },
+      {
+        "bytes": 110495744,
+        "side_rows": 4
+      },
+      {
+        "bytes": 110495744,
+        "side_rows": 4
+      },
+      {
+        "bytes": 110495744,
+        "side_rows": 4
+      },
+      {
+        "bytes": 110344194,
+        "side_rows": 0
+      },
+      {
+        "bytes": 110495744,
+        "side_rows": 4
+      },
+      {
+        "bytes": 110495744,
+        "side_rows": 4
+      },
+      {
+        "bytes": 110495744,
+        "side_rows": 4
+      },
+      {
+        "bytes": 110495744,
+        "side_rows": 4
+      },
+      {
+        "bytes": 110419968,
+        "side_rows": 2
+      },
+      {
+        "bytes": 110419968,
+        "side_rows": 2
+      },
+      {
+        "bytes": 110495744,
+        "side_rows": 4
+      },
+      {
+        "bytes": 110495744,
+        "side_rows": 4
+      },
+      {
+        "bytes": 110495744,
+        "side_rows": 4
+      },
+      {
+        "bytes": 110495744,
+        "side_rows": 4
+      },
+      {
+        "bytes": 110495744,
+        "side_rows": 4
+      },
+      {
+        "bytes": 110419968,
+        "side_rows": 2
+      },
+      {
+        "bytes": 110495744,
+        "side_rows": 4
+      },
+      {
+        "bytes": 110419968,
+        "side_rows": 2
+      },
+      {
+        "bytes": 110419968,
+        "side_rows": 2
+      },
+      {
+        "bytes": 110419968,
+        "side_rows": 2
+      },
+      {
+        "bytes": 110495744,
+        "side_rows": 4
+      },
+      {
+        "bytes": 110495744,
+        "side_rows": 4
+      },
+      {
+        "bytes": 110495744,
+        "side_rows": 4
+      },
+      {
+        "bytes": 110419968,
+        "side_rows": 2
+      },
+      {
+        "bytes": 110419968,
+        "side_rows": 2
+      },
+      {
+        "bytes": 110419968,
+        "side_rows": 2
+      }
+    ]
+  },
+  "checked": 85,
+  "checked_bytes": 12496404480,
+  "long_down": true,
+  "long_gate": true,
+  "attention_storage": [
+    {
+      "kind": "qkv",
+      "bytes": 26855426,
+      "side_rows": 0,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20916224,
+      "side_rows": 4,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26884096,
+      "side_rows": 4,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20887554,
+      "side_rows": 0,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26869760,
+      "side_rows": 2,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20887554,
+      "side_rows": 0,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26869760,
+      "side_rows": 2,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20887554,
+      "side_rows": 0,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26869760,
+      "side_rows": 2,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20916224,
+      "side_rows": 4,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26869760,
+      "side_rows": 2,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20887554,
+      "side_rows": 0,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26869760,
+      "side_rows": 2,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20901888,
+      "side_rows": 2,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26869760,
+      "side_rows": 2,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20887554,
+      "side_rows": 0,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26855426,
+      "side_rows": 0,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20887554,
+      "side_rows": 0,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26855426,
+      "side_rows": 0,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20887554,
+      "side_rows": 0,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26855426,
+      "side_rows": 0,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20901888,
+      "side_rows": 2,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26855426,
+      "side_rows": 0,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20887554,
+      "side_rows": 0,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26855426,
+      "side_rows": 0,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20887554,
+      "side_rows": 0,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26869760,
+      "side_rows": 2,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20916224,
+      "side_rows": 4,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26869760,
+      "side_rows": 2,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20901888,
+      "side_rows": 2,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26855426,
+      "side_rows": 0,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20887554,
+      "side_rows": 0,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26855426,
+      "side_rows": 0,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20887554,
+      "side_rows": 0,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26869760,
+      "side_rows": 2,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20901888,
+      "side_rows": 2,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26855426,
+      "side_rows": 0,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20887554,
+      "side_rows": 0,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26855426,
+      "side_rows": 0,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20887554,
+      "side_rows": 0,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26855426,
+      "side_rows": 0,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20887554,
+      "side_rows": 0,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26898432,
+      "side_rows": 6,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20901888,
+      "side_rows": 2,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26869760,
+      "side_rows": 2,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20901888,
+      "side_rows": 2,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26855426,
+      "side_rows": 0,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20901888,
+      "side_rows": 2,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26855426,
+      "side_rows": 0,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20887554,
+      "side_rows": 0,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26869760,
+      "side_rows": 2,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20916224,
+      "side_rows": 4,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26855426,
+      "side_rows": 0,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20901888,
+      "side_rows": 2,
+      "checked": 1,
+      "checked_bytes": 25690112
+    },
+    {
+      "kind": "qkv",
+      "bytes": 26855426,
+      "side_rows": 0,
+      "checked": 3,
+      "checked_bytes": 33030144
+    },
+    {
+      "kind": "o",
+      "bytes": 20887554,
+      "side_rows": 0,
+      "checked": 1,
+      "checked_bytes": 25690112
+    }
+  ],
+  "native": "stock",
+  "new_tokens": 64,
+  "pairs": 0,
+  "seed": 0,
+  "cases": [
+    {
+      "task": "rewrite",
+      "prompt": "\u628a\u8fd9\u53e5\u8bdd\u6539\u5199\u6210\u4e00\u6761\u7ed9\u987e\u5ba2\u7684\u7b80\u77ed\u77ed\u4fe1\u3002\u7531\u4e8e\u66b4\u96e8\uff0c\u4eca\u5929\u508d\u665a\u7684\u5feb\u9012\u5c06\u5ef6\u8fdf\u5230\u660e\u5929\u4e0a\u5348\u9001\u8fbe\u3002",
+      "native": {
+        "total_ms": 2760.901573114097,
+        "ids": [
+          111308,
+          6313,
+          62112,
+          36171,
+          101059,
+          29490,
+          18830,
+          109140,
+          3837,
+          97639,
+          102042,
+          108779,
+          9370,
+          104655,
+          44063,
+          112881,
+          56137,
+          30858,
+          104898,
+          113737,
+          1773,
+          111998,
+          102220,
+          108423,
+          114131,
+          119007,
+          1773,
+          102570,
+          6313,
+          145836,
+          144907,
+          144236,
+          671,
+          109140,
+          112881,
+          2,
+          671,
+          104655,
+          101151,
+          2,
+          671,
+          104305,
+          101128,
+          2,
+          671,
+          47874,
+          104327,
+          2,
+          11162,
+          98642,
+          30543,
+          144995,
+          30543,
+          146014,
+          144232,
+          144543,
+          99261,
+          100019,
+          117433,
+          110781,
+          103118,
+          100649,
+          3837,
+          100662
+        ],
+        "text": "\u60a8\u597d\uff01\u56e0\u4eca\u65e5\u672c\u5730\u6709\u66b4\u96e8\uff0c\u6211\u4eec\u9884\u8ba1\u4eca\u665a\u7684\u5feb\u9012\u5c06\u5ef6\u8fdf\u81f3\u660e\u65e5\u4e0a\u5348\u9001\u8fbe\u3002\u7ed9\u60a8\u5e26\u6765\u7684\u4e0d\u4fbf\u656c\u8bf7\u8c05\u89e3\u3002\u8c22\u8c22\uff01\ud83d\ude80\ud83c\udf1f\ud83d\ude0a #\u66b4\u96e8\u5ef6\u8fdf# #\u5feb\u9012\u901a\u77e5# #\u611f\u8c22\u7406\u89e3# #\u670d\u52a1\u627f\u8bfa# \ud83c\udf28\ufe0f\u26a1\ufe0f\ud83d\udce6\u2728\ud83d\ude4f\u513f\u8336\u915a\u80fa\u5206\u6ccc\u589e\u52a0\uff0c\u4fdd\u6301",
+        "input_length": 56,
+        "rope_calls": 0,
+        "norm_calls": 0,
+        "layer_calls": 0,
+        "square_calls": 0,
+        "decode_calls": 0,
+        "swiglu_calls": 0,
+        "gemv_calls": 0,
+        "gateup_calls": 0,
+        "norm7_calls": 0,
+        "down_calls": 0,
+        "out_calls": 0,
+        "rope_kv_calls": 0,
+        "gqa_calls": 0,
+        "head_calls": 0,
+        "argmax_calls": 0,
+        "read_calls": 0,
+        "prefill_gate_calls": 0,
+        "prefill_down_calls": 0,
+        "packed_calls": 0,
+        "restores": 0
+      },
+      "custom": {
+        "total_ms": 1510.6343948282301,
+        "ids": [
+          111308,
+          6313,
+          62112,
+          36171,
+          101059,
+          29490,
+          18830,
+          109140,
+          3837,
+          97639,
+          102042,
+          108779,
+          9370,
+          104655,
+          44063,
+          112881,
+          56137,
+          30858,
+          104898,
+          113737,
+          1773,
+          111998,
+          102220,
+          108423,
+          114131,
+          119007,
+          1773,
+          102570,
+          6313,
+          145836,
+          144907,
+          144236,
+          671,
+          109140,
+          112881,
+          2,
+          671,
+          104655,
+          101151,
+          2,
+          671,
+          104305,
+          101128,
+          2,
+          671,
+          47874,
+          104327,
+          2,
+          11162,
+          98642,
+          30543,
+          144995,
+          30543,
+          146014,
+          144232,
+          144543,
+          99261,
+          100019,
+          117433,
+          110781,
+          103118,
+          100649,
+          3837,
+          100662
+        ],
+        "text": "\u60a8\u597d\uff01\u56e0\u4eca\u65e5\u672c\u5730\u6709\u66b4\u96e8\uff0c\u6211\u4eec\u9884\u8ba1\u4eca\u665a\u7684\u5feb\u9012\u5c06\u5ef6\u8fdf\u81f3\u660e\u65e5\u4e0a\u5348\u9001\u8fbe\u3002\u7ed9\u60a8\u5e26\u6765\u7684\u4e0d\u4fbf\u656c\u8bf7\u8c05\u89e3\u3002\u8c22\u8c22\uff01\ud83d\ude80\ud83c\udf1f\ud83d\ude0a #\u66b4\u96e8\u5ef6\u8fdf# #\u5feb\u9012\u901a\u77e5# #\u611f\u8c22\u7406\u89e3# #\u670d\u52a1\u627f\u8bfa# \ud83c\udf28\ufe0f\u26a1\ufe0f\ud83d\udce6\u2728\ud83d\ude4f\u513f\u8336\u915a\u80fa\u5206\u6ccc\u589e\u52a0\uff0c\u4fdd\u6301",
+        "input_length": 56,
+        "rope_calls": 1792,
+        "norm_calls": 3648,
+        "layer_calls": 1792,
+        "square_calls": 0,
+        "decode_calls": 1764,
+        "swiglu_calls": 28,
+        "gemv_calls": 1764,
+        "gateup_calls": 1764,
+        "norm7_calls": 3591,
+        "down_calls": 1764,
+        "out_calls": 1764,
+        "rope_kv_calls": 1764,
+        "gqa_calls": 1764,
+        "head_calls": 64,
+        "argmax_calls": 64,
+        "read_calls": 1764,
+        "prefill_gate_calls": 0,
+        "prefill_down_calls": 0,
+        "restores": 84,
+        "packed_calls": 64,
+        "attention_mv_calls": 3528,
+        "attention_restores": 56,
+        "attention_gemm_calls": 0
+      },
+      "shape": [
+        64,
+        152064
+      ],
+      "dtype": "torch.float32",
+      "logits_sha256": [
+        "650351e0aabf9ed4ae0103c0c3186957a7ddc3fd6caff72bda638a83790d29ab",
+        "650351e0aabf9ed4ae0103c0c3186957a7ddc3fd6caff72bda638a83790d29ab"
+      ],
+      "logits": {
+        "valid": true,
+        "max_relative_l2": 0.0,
+        "max_peak_ratio": 0.0,
+        "max_abs": 0.0
+      },
+      "exact": true
+    },
+    {
+      "task": "code",
+      "prompt": "Write a Python function to find all adjacent equal pairs in a list. Give two tests.",
+      "native": {
+        "total_ms": 2732.442792970687,
+        "ids": [
+          95456,
+          0,
+          21193,
+          374,
+          264,
+          13027,
+          729,
+          429,
+          13719,
+          678,
+          23942,
+          6144,
+          13530,
+          304,
+          264,
+          2661,
+          1140,
+          13,
+          22406,
+          11,
+          358,
+          3278,
+          3410,
+          1378,
+          1273,
+          5048,
+          311,
+          19869,
+          1181,
+          10431,
+          323,
+          10146,
+          1181,
+          57323,
+          382,
+          73594,
+          12669,
+          198,
+          750,
+          1477,
+          42559,
+          18181,
+          11478,
+          36430,
+          46046,
+          982,
+          262,
+          3190,
+          262,
+          50630,
+          323,
+          4675,
+          264,
+          1140,
+          315,
+          45225,
+          14064,
+          678,
+          23942,
+          6144,
+          13530,
+          304,
+          279,
+          1946
+        ],
+        "text": "Certainly! Below is a Python function that finds all adjacent equal pairs in a given list. Additionally, I'll provide two test cases to demonstrate its usage and verify its correctness.\n\n```python\ndef find_adjacent_equal_pairs(lst):\n    \"\"\"\n    Finds and returns a list of tuples representing all adjacent equal pairs in the input",
+        "input_length": 47,
+        "rope_calls": 0,
+        "norm_calls": 0,
+        "layer_calls": 0,
+        "square_calls": 0,
+        "decode_calls": 0,
+        "swiglu_calls": 0,
+        "gemv_calls": 0,
+        "gateup_calls": 0,
+        "norm7_calls": 0,
+        "down_calls": 0,
+        "out_calls": 0,
+        "rope_kv_calls": 0,
+        "gqa_calls": 0,
+        "head_calls": 0,
+        "argmax_calls": 0,
+        "read_calls": 0,
+        "prefill_gate_calls": 0,
+        "prefill_down_calls": 0,
+        "packed_calls": 0,
+        "restores": 0
+      },
+      "custom": {
+        "total_ms": 1235.5746668763459,
+        "ids": [
+          95456,
+          0,
+          21193,
+          374,
+          264,
+          13027,
+          729,
+          429,
+          13719,
+          678,
+          23942,
+          6144,
+          13530,
+          304,
+          264,
+          2661,
+          1140,
+          13,
+          22406,
+          11,
+          358,
+          3278,
+          3410,
+          1378,
+          1273,
+          5048,
+          311,
+          19869,
+          1181,
+          10431,
+          323,
+          10146,
+          1181,
+          57323,
+          382,
+          73594,
+          12669,
+          198,
+          750,
+          1477,
+          42559,
+          18181,
+          11478,
+          36430,
+          46046,
+          982,
+          262,
+          3190,
+          262,
+          50630,
+          323,
+          4675,
+          264,
+          1140,
+          315,
+          45225,
+          14064,
+          678,
+          23942,
+          6144,
+          13530,
+          304,
+          279,
+          1946
+        ],
+        "text": "Certainly! Below is a Python function that finds all adjacent equal pairs in a given list. Additionally, I'll provide two test cases to demonstrate its usage and verify its correctness.\n\n```python\ndef find_adjacent_equal_pairs(lst):\n    \"\"\"\n    Finds and returns a list of tuples representing all adjacent equal pairs in the input",
+        "input_length": 47,
+        "rope_calls": 1792,
+        "norm_calls": 3648,
+        "layer_calls": 1792,
+        "square_calls": 0,
+        "decode_calls": 1764,
+        "swiglu_calls": 28,
+        "gemv_calls": 1764,
+        "gateup_calls": 1764,
+        "norm7_calls": 3591,
+        "down_calls": 1764,
+        "out_calls": 1764,
+        "rope_kv_calls": 1764,
+        "gqa_calls": 1764,
+        "head_calls": 64,
+        "argmax_calls": 64,
+        "read_calls": 1764,
+        "prefill_gate_calls": 0,
+        "prefill_down_calls": 0,
+        "restores": 84,
+        "packed_calls": 64,
+        "attention_mv_calls": 3528,
+        "attention_restores": 56,
+        "attention_gemm_calls": 0
+      },
+      "shape": [
+        64,
+        152064
+      ],
+      "dtype": "torch.float32",
+      "logits_sha256": [
+        "2b00e3ccf369df63502b4c1f62976075e5b0f6a5d7cd035052f38e13b4b670a0",
+        "2b00e3ccf369df63502b4c1f62976075e5b0f6a5d7cd035052f38e13b4b670a0"
+      ],
+      "logits": {
+        "valid": true,
+        "max_relative_l2": 0.0,
+        "max_peak_ratio": 0.0,
+        "max_abs": 0.0
+      },
+      "exact": true
+    },
+    {
+      "task": "math",
+      "prompt": "\u4e09\u4e2a\u4e66\u67b6\u5171\u6709 86 \u672c\u4e66\uff0c\u7b2c\u4e8c\u5c42\u6bd4\u7b2c\u4e00\u5c42\u591a 8 \u672c\uff0c\u7b2c\u4e09\u5c42\u662f\u7b2c\u4e00\u5c42\u7684\u4e24\u500d\u3002\u8bf7\u5217\u65b9\u7a0b\u6c42\u89e3\u3002",
+      "native": {
+        "total_ms": 2714.1314852051437,
+        "ids": [
+          29635,
+          99363,
+          99371,
+          90286,
+          110274,
+          17714,
+          17767,
+          87,
+          57758,
+          220,
+          21894,
+          3407,
+          100345,
+          33872,
+          36589,
+          3837,
+          99802,
+          99371,
+          90286,
+          110274,
+          17714,
+          17767,
+          87,
+          488,
+          220,
+          23,
+          57758,
+          220,
+          21894,
+          3407,
+          99749,
+          99371,
+          90286,
+          110274,
+          20412,
+          99363,
+          99371,
+          9370,
+          77540,
+          97306,
+          3837,
+          91676,
+          17767,
+          17,
+          87,
+          57758,
+          220,
+          21894,
+          3407,
+          101124,
+          90286,
+          99630,
+          54899,
+          99996,
+          90286,
+          110274,
+          17714,
+          220,
+          23,
+          21,
+          220,
+          21894,
+          3837,
+          99999
+        ],
+        "text": "\u8bbe\u7b2c\u4e00\u5c42\u4e66\u7684\u6570\u91cf\u4e3a \\(x\\) \u672c\u3002\n\n\u6839\u636e\u9898\u610f\uff0c\u7b2c\u4e8c\u5c42\u4e66\u7684\u6570\u91cf\u4e3a \\(x + 8\\) \u672c\u3002\n\n\u7b2c\u4e09\u5c42\u4e66\u7684\u6570\u91cf\u662f\u7b2c\u4e00\u5c42\u7684\u4e24\u500d\uff0c\u5373 \\(2x\\) \u672c\u3002\n\n\u4e09\u4e2a\u4e66\u67b6\u5171\u6709\u7684\u4e66\u7684\u6570\u91cf\u4e3a 86 \u672c\uff0c\u6240\u4ee5",
+        "input_length": 66,
+        "rope_calls": 0,
+        "norm_calls": 0,
+        "layer_calls": 0,
+        "square_calls": 0,
+        "decode_calls": 0,
+        "swiglu_calls": 0,
+        "gemv_calls": 0,
+        "gateup_calls": 0,
+        "norm7_calls": 0,
+        "down_calls": 0,
+        "out_calls": 0,
+        "rope_kv_calls": 0,
+        "gqa_calls": 0,
+        "head_calls": 0,
+        "argmax_calls": 0,
+        "read_calls": 0,
+        "prefill_gate_calls": 0,
+        "prefill_down_calls": 0,
+        "packed_calls": 0,
+        "restores": 0
+      },
+      "custom": {
+        "total_ms": 1242.1683860011399,
+        "ids": [
+          29635,
+          99363,
+          99371,
+          90286,
+          110274,
+          17714,
+          17767,
+          87,
+          57758,
+          220,
+          21894,
+          3407,
+          100345,
+          33872,
+          36589,
+          3837,
+          99802,
+          99371,
+          90286,
+          110274,
+          17714,
+          17767,
+          87,
+          488,
+          220,
+          23,
+          57758,
+          220,
+          21894,
+          3407,
+          99749,
+          99371,
+          90286,
+          110274,
+          20412,
+          99363,
+          99371,
+          9370,
+          77540,
+          97306,
+          3837,
+          91676,
+          17767,
+          17,
+          87,
+          57758,
+          220,
+          21894,
+          3407,
+          101124,
+          90286,
+          99630,
+          54899,
+          99996,
+          90286,
+          110274,
+          17714,
+          220,
+          23,
+          21,
+          220,
+          21894,
+          3837,
+          99999
+        ],
+        "text": "\u8bbe\u7b2c\u4e00\u5c42\u4e66\u7684\u6570\u91cf\u4e3a \\(x\\) \u672c\u3002\n\n\u6839\u636e\u9898\u610f\uff0c\u7b2c\u4e8c\u5c42\u4e66\u7684\u6570\u91cf\u4e3a \\(x + 8\\) \u672c\u3002\n\n\u7b2c\u4e09\u5c42\u4e66\u7684\u6570\u91cf\u662f\u7b2c\u4e00\u5c42\u7684\u4e24\u500d\uff0c\u5373 \\(2x\\) \u672c\u3002\n\n\u4e09\u4e2a\u4e66\u67b6\u5171\u6709\u7684\u4e66\u7684\u6570\u91cf\u4e3a 86 \u672c\uff0c\u6240\u4ee5",
+        "input_length": 66,
+        "rope_calls": 1792,
+        "norm_calls": 3648,
+        "layer_calls": 1792,
+        "square_calls": 0,
+        "decode_calls": 1764,
+        "swiglu_calls": 28,
+        "gemv_calls": 1764,
+        "gateup_calls": 1764,
+        "norm7_calls": 3591,
+        "down_calls": 1764,
+        "out_calls": 1764,
+        "rope_kv_calls": 1764,
+        "gqa_calls": 1764,
+        "head_calls": 64,
+        "argmax_calls": 64,
+        "read_calls": 1764,
+        "prefill_gate_calls": 0,
+        "prefill_down_calls": 0,
+        "restores": 84,
+        "packed_calls": 64,
+        "attention_mv_calls": 3528,
+        "attention_restores": 56,
+        "attention_gemm_calls": 0
+      },
+      "shape": [
+        64,
+        152064
+      ],
+      "dtype": "torch.float32",
+      "logits_sha256": [
+        "69c30fb685bb3856a9b3de469367e366e9ce7f2892d880b66624c010a60c423f",
+        "69c30fb685bb3856a9b3de469367e366e9ce7f2892d880b66624c010a60c423f"
+      ],
+      "logits": {
+        "valid": true,
+        "max_relative_l2": 0.0,
+        "max_peak_ratio": 0.0,
+        "max_abs": 0.0
+      },
+      "exact": true
+    },
+    {
+      "task": "unicode",
+      "prompt": "Translate into French and Chinese. At 08:30, Zo\u00eb bought 2 kg of apples for \u20ac4.80. \ud83c\udf4e",
+      "native": {
+        "total_ms": 2720.9950098767877,
+        "ids": [
+          14374,
+          8585,
+          38041,
+          510,
+          71953,
+          220,
+          15,
+          23,
+          71,
+          18,
+          15,
+          11,
+          44803,
+          963,
+          264,
+          33261,
+          295,
+          963,
+          220,
+          17,
+          20972,
+          409,
+          29484,
+          8828,
+          4914,
+          220,
+          19,
+          11,
+          23,
+          15,
+          12984,
+          13,
+          11162,
+          235,
+          236,
+          271,
+          14374,
+          8453,
+          38041,
+          510,
+          18493,
+          105083,
+          23,
+          27442,
+          18,
+          15,
+          17177,
+          3837,
+          105931,
+          100208,
+          105275,
+          17,
+          106301,
+          104167,
+          3837,
+          97480,
+          20412,
+          19,
+          13,
+          23,
+          15,
+          103408,
+          1773,
+          145877
+        ],
+        "text": "### French Translation:\n\u00c0 08h30, Zo\u00e9 a achet\u00e9 2 kg de pommes pour 4,80 \u20ac. \ud83c\udf4e\n\n### Chinese Translation:\n\u5728\u65e9\u4e0a8\u70b930\u5206\uff0c\u4f50\u4f0a\u4e70\u4e862\u516c\u65a4\u82f9\u679c\uff0c\u4ef7\u683c\u662f4.80\u6b27\u5143\u3002\ud83c\udf4e",
+        "input_length": 61,
+        "rope_calls": 0,
+        "norm_calls": 0,
+        "layer_calls": 0,
+        "square_calls": 0,
+        "decode_calls": 0,
+        "swiglu_calls": 0,
+        "gemv_calls": 0,
+        "gateup_calls": 0,
+        "norm7_calls": 0,
+        "down_calls": 0,
+        "out_calls": 0,
+        "rope_kv_calls": 0,
+        "gqa_calls": 0,
+        "head_calls": 0,
+        "argmax_calls": 0,
+        "read_calls": 0,
+        "prefill_gate_calls": 0,
+        "prefill_down_calls": 0,
+        "packed_calls": 0,
+        "restores": 0
+      },
+      "custom": {
+        "total_ms": 1232.3747291229665,
+        "ids": [
+          14374,
+          8585,
+          38041,
+          510,
+          71953,
+          220,
+          15,
+          23,
+          71,
+          18,
+          15,
+          11,
+          44803,
+          963,
+          264,
+          33261,
+          295,
+          963,
+          220,
+          17,
+          20972,
+          409,
+          29484,
+          8828,
+          4914,
+          220,
+          19,
+          11,
+          23,
+          15,
+          12984,
+          13,
+          11162,
+          235,
+          236,
+          271,
+          14374,
+          8453,
+          38041,
+          510,
+          18493,
+          105083,
+          23,
+          27442,
+          18,
+          15,
+          17177,
+          3837,
+          105931,
+          100208,
+          105275,
+          17,
+          106301,
+          104167,
+          3837,
+          97480,
+          20412,
+          19,
+          13,
+          23,
+          15,
+          103408,
+          1773,
+          145877
+        ],
+        "text": "### French Translation:\n\u00c0 08h30, Zo\u00e9 a achet\u00e9 2 kg de pommes pour 4,80 \u20ac. \ud83c\udf4e\n\n### Chinese Translation:\n\u5728\u65e9\u4e0a8\u70b930\u5206\uff0c\u4f50\u4f0a\u4e70\u4e862\u516c\u65a4\u82f9\u679c\uff0c\u4ef7\u683c\u662f4.80\u6b27\u5143\u3002\ud83c\udf4e",
+        "input_length": 61,
+        "rope_calls": 1792,
+        "norm_calls": 3648,
+        "layer_calls": 1792,
+        "square_calls": 0,
+        "decode_calls": 1764,
+        "swiglu_calls": 28,
+        "gemv_calls": 1764,
+        "gateup_calls": 1764,
+        "norm7_calls": 3591,
+        "down_calls": 1764,
+        "out_calls": 1764,
+        "rope_kv_calls": 1764,
+        "gqa_calls": 1764,
+        "head_calls": 64,
+        "argmax_calls": 64,
+        "read_calls": 1764,
+        "prefill_gate_calls": 0,
+        "prefill_down_calls": 0,
+        "restores": 84,
+        "packed_calls": 64,
+        "attention_mv_calls": 3528,
+        "attention_restores": 56,
+        "attention_gemm_calls": 0
+      },
+      "shape": [
+        64,
+        152064
+      ],
+      "dtype": "torch.float32",
+      "logits_sha256": [
+        "a4e50699a111d41aee40558b08ac4b92ff6b8adf9de867f85346ccb6dd29ecde",
+        "a4e50699a111d41aee40558b08ac4b92ff6b8adf9de867f85346ccb6dd29ecde"
+      ],
+      "logits": {
+        "valid": true,
+        "max_relative_l2": 0.0,
+        "max_peak_ratio": 0.0,
+        "max_abs": 0.0
+      },
+      "exact": true
+    }
+  ],
+  "complete": false
+}

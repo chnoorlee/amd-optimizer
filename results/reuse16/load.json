@@ -1,0 +1,266 @@
+{
+  "fields": [
+    "utilization_pct",
+    "free_MiB",
+    "power_W"
+  ],
+  "interval_seconds": 1,
+  "limits": {
+    "max_utilization_pct": 15,
+    "min_free_MiB": 40000,
+    "max_power_W": 130
+  },
+  "launches": [
+    {
+      "job": "main",
+      "card": 0,
+      "samples": [
+        [
+          12,
+          41211,
+          92.21
+        ],
+        [
+          12,
+          41211,
+          92.26
+        ],
+        [
+          12,
+          41211,
+          92.46
+        ],
+        [
+          12,
+          41211,
+          92.61
+        ]
+      ],
+      "exit_code": 1,
+      "visible": "2846853bb388522c22f554bd5388d8c487336cc90143bba425cb865622865343",
+      "error": "torch.AcceleratorError: CUDA error: unknown error"
+    },
+    {
+      "job": "replica",
+      "card": 1,
+      "samples": [
+        [
+          12,
+          41488,
+          102.58
+        ],
+        [
+          12,
+          41488,
+          102.69
+        ],
+        [
+          12,
+          41488,
+          102.57
+        ],
+        [
+          12,
+          41488,
+          102.56
+        ]
+      ],
+      "exit_code": 1,
+      "visible": "497268811cede26ae007aa61ead22237d1504014cbc87687d91e827cfb1e0743",
+      "error": "torch.AcceleratorError: CUDA error: unknown error"
+    },
+    {
+      "job": "direct",
+      "card": 4,
+      "samples": [
+        [
+          12,
+          41748,
+          108.93
+        ],
+        [
+          13,
+          41748,
+          108.74
+        ],
+        [
+          12,
+          41748,
+          109.0
+        ],
+        [
+          12,
+          41748,
+          108.97
+        ]
+      ],
+      "exit_code": 1,
+      "visible": "454c8244d0abda787e1cc4adb0fa4d8823dbcc23efdfc70a79ee5b315b32bdb2",
+      "error": "torch.AcceleratorError: CUDA error: unknown error"
+    },
+    {
+      "job": "tile",
+      "card": 5,
+      "samples": [
+        [
+          0,
+          42650,
+          63.64
+        ],
+        [
+          0,
+          42650,
+          63.49
+        ],
+        [
+          0,
+          42650,
+          63.15
+        ],
+        [
+          0,
+          42650,
+          62.96
+        ]
+      ],
+      "exit_code": 1,
+      "error": "torch.AcceleratorError: CUDA error: unspecified launch failure"
+    },
+    {
+      "job": "micro",
+      "card": 3,
+      "samples": [
+        [
+          0,
+          48501,
+          93.42
+        ],
+        [
+          0,
+          48501,
+          90.44
+        ],
+        [
+          0,
+          48501,
+          60.11
+        ],
+        [
+          0,
+          48501,
+          53.86
+        ]
+      ],
+      "exit_code": 1,
+      "error": "RuntimeError: CUDA unknown error"
+    },
+    {
+      "job": "gate2033",
+      "card": 3,
+      "samples": [
+        [
+          0,
+          48501,
+          25.91
+        ],
+        [
+          0,
+          48501,
+          25.86
+        ],
+        [
+          0,
+          48501,
+          25.86
+        ],
+        [
+          0,
+          48501,
+          25.9
+        ]
+      ],
+      "exit_code": 0
+    },
+    {
+      "job": "down2033",
+      "card": 5,
+      "samples": [
+        [
+          0,
+          48501,
+          17.35
+        ],
+        [
+          0,
+          48501,
+          17.37
+        ],
+        [
+          0,
+          48501,
+          17.24
+        ],
+        [
+          0,
+          48501,
+          17.28
+        ]
+      ],
+      "exit_code": 0
+    },
+    {
+      "job": "gate64",
+      "card": 3,
+      "samples": [
+        [
+          0,
+          48501,
+          26.3
+        ],
+        [
+          0,
+          48501,
+          26.53
+        ],
+        [
+          0,
+          48501,
+          26.42
+        ],
+        [
+          0,
+          48501,
+          26.39
+        ]
+      ],
+      "exit_code": 0
+    },
+    {
+      "job": "down64",
+      "card": 5,
+      "samples": [
+        [
+          0,
+          43618,
+          79.83
+        ],
+        [
+          0,
+          43618,
+          79.72
+        ],
+        [
+          0,
+          43622,
+          73.56
+        ],
+        [
+          0,
+          48501,
+          74.48
+        ]
+      ],
+      "exit_code": 0
+    }
+  ]
+}

@@ -3,6 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 stage=${1:-packed}
+if [[ $stage =~ ^(reuse|reuse-memory|vs-direct16|vs-tile)$ ]]; then
+  exec bash results/reuse16/benchmark.sh "$@"
+fi
 suite=${2:-main}
 backend=${3:-cuda}
 if [[ $# -gt 3 || ! $stage =~ ^(packed|prefill|clean|fresh|single|fast|memory|direct|direct-memory|compare|mma|mma-memory|vs-direct|register|register-memory|vs-direct14|vs-mma|tile|tile-memory|vs-direct15|vs-register)$ || ! $suite =~ ^(main|replica|ablation)$ || ! $backend =~ ^(cuda|rocm)$ ]]; then
