@@ -5,8 +5,8 @@ cd "$(dirname "$0")"
 stage=${1:-packed}
 suite=${2:-main}
 backend=${3:-cuda}
-if [[ $# -gt 3 || ! $stage =~ ^(packed|prefill|clean|fresh|single|fast|memory|direct|direct-memory|compare|mma|mma-memory|vs-direct|register|register-memory|vs-direct14|vs-mma)$ || ! $suite =~ ^(main|replica|ablation)$ || ! $backend =~ ^(cuda|rocm)$ ]]; then
-  echo 'Usage: bash benchmark.sh [packed|prefill|clean|fresh|single|fast|memory|direct|direct-memory|compare|mma|mma-memory|vs-direct|register|register-memory|vs-direct14|vs-mma] [main|replica|ablation] [cuda|rocm]' >&2
+if [[ $# -gt 3 || ! $stage =~ ^(packed|prefill|clean|fresh|single|fast|memory|direct|direct-memory|compare|mma|mma-memory|vs-direct|register|register-memory|vs-direct14|vs-mma|tile|tile-memory|vs-direct15|vs-register)$ || ! $suite =~ ^(main|replica|ablation)$ || ! $backend =~ ^(cuda|rocm)$ ]]; then
+  echo 'Usage: bash benchmark.sh [packed|prefill|clean|fresh|single|fast|memory|direct|direct-memory|compare|mma|mma-memory|vs-direct|register|register-memory|vs-direct14|vs-mma|tile|tile-memory|vs-direct15|vs-register] [main|replica|ablation] [cuda|rocm]' >&2
   exit 2
 fi
 if [[ ! -f ${QWEN7:-}/config.json ]]; then
@@ -15,6 +15,24 @@ if [[ ! -f ${QWEN7:-}/config.json ]]; then
 fi
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TORCHINDUCTOR_COMPILE_THREADS=1
 export PYTHONUNBUFFERED=1
+if [[ $stage =~ ^(tile|tile-memory|vs-direct15|vs-register)$ ]]; then
+  if [[ $suite == ablation || ( $stage == vs-* && $suite != main ) ]]; then
+    echo 'Use main or replica for tile, and main for comparisons.' >&2
+    exit 2
+  fi
+  mkdir -p runs
+  out=$(mktemp -d "runs/${stage}_${suite}_XXXXXXXX")
+  echo "Saving reports to $out"
+  case $stage in
+    tile) flag=--memory ;;
+    tile-memory) flag=--memory-only ;;
+    vs-direct15) flag=--compare-direct ;;
+    vs-register) flag=--compare-register ;;
+  esac
+  python -m amd_optimizer.bench15 --model "$QWEN7" --backend "$backend" --out "$out" \
+    --suite "$suite" "$flag" 2>&1 | tee "$out/run.log"
+  exit 0
+fi
 if [[ $stage =~ ^(register|register-memory|vs-direct14|vs-mma)$ ]]; then
   if [[ $suite == ablation || ( $stage == vs-* && $suite != main ) ]]; then
     echo 'Use main or replica for register, and main for comparisons.' >&2
