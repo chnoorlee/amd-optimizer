@@ -1,0 +1,291 @@
+{
+  "mode": "offline_cuda_compile",
+  "kernel_executed": false,
+  "hardware_timings": false,
+  "triton_version": "3.4.0",
+  "sources_sha256": {
+    "results.register14.hipcheck": "0b2bb9e06a99db0ae1bbce0957e78798cb9adfa0acbb600e5d343b2fb4c22995",
+    "results.register15.hipcheck": "3aa1a3b62c0c9d304f3be62b51e67059a8ac7a97623ccda2b5f9e7e4edd59eaa",
+    "amd_optimizer.attention13": "0bfd49ea8abadb684a59b66474e81ed9ebd61c463eace8bf1238a6a388c20f31",
+    "amd_optimizer.attention14": "20d27c4fc6610d29b15e09d6fe88e0455b1541d2b388766000b21d69a2f094ed",
+    "amd_optimizer.attention15": "3327cb4a313b8e1ae7b4d1a58dfb00902b89b6832dc38280dc74f73ec3cfbd1b",
+    "amd_optimizer.decode14": "53bf5dcdf8599addb19583ed72b99a3a9b2460f9951842791fe77db44910f957",
+    "amd_optimizer.gemm14": "9b9da4fd35a2e6fdc2dfd9f184e6aaab532c3f7ae777ad1b76a6b58369c9b6ff",
+    "amd_optimizer.packed_mlp": "89ef5906b4414504a7e37b25491ecbe159a8e8bdf644ea7c85fe8e2e01269bf8",
+    "amd_optimizer.qwen_down9": "a1c472c07e86dc86a13bbaab3a02b2ecf606d7ce4576f94eed950d6dfbc39ecb",
+    "amd_optimizer.single11": "0f9af1082056bceb7182172a4675d1fecc2d67de9bf324a47edcae6fa1bd394b",
+    "amd_optimizer.gemm16": "894bdcfa3167ae115d82bb1979965bf21b7bdc778f76de28417773ad33829c2e",
+    "results.reuse16.hipcheck": "35f3b8d31cb36c3ea5ba03460956fbf5e96e344fc59a9d1e1ee5da38aeb4cba1",
+    "amd_optimizer.gemm17": "29bf8bda20042f6df19a8fb12a5f1b48f8e633d0f0b48bd4f83622d53402d784",
+    "amd_optimizer.attention17": "d862d384dffc9d08aed11a25c76c7f53b2c0d65483eaf6eb33c7c35a080f2889",
+    "results.reuse16.cuda_resources": "769ba29d7741d4f6dad966c361bff4c5571df71d68b5d5cb03e311e176369650",
+    "results.onchip17.compile": "5bece27585ca709b571ceee11b966ffe310dc2bf3f770bafaaa65150314d242e"
+  },
+  "arch": "sm_89",
+  "alignment": 16,
+  "ptxas": "12.8",
+  "total": 10,
+  "trials": [
+    {
+      "op": "mma_gate_52",
+      "constants": {
+        "M": 52,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "shared_bytes": 36864,
+      "ptx_counts": {
+        "mma.sync.": 64,
+        "ldmatrix.sync.": 48,
+        "cp.async.ca.": 88,
+        "cp.async.cg.": 32,
+        "cp.async.wait_group": 4
+      },
+      "ptx_sha256": "9ab82ef0dd58314dfb846174beb3f8e2adb50a2cb4a8a3699d55a40f6437e485",
+      "registers": 125,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "stack_bytes": 0
+    },
+    {
+      "op": "mma_down_52",
+      "constants": {
+        "M": 52,
+        "A": 64,
+        "B": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "shared_bytes": 6144,
+      "ptx_counts": {
+        "mma.sync.": 128,
+        "ldmatrix.sync.": 96,
+        "cp.async.ca.": 0,
+        "cp.async.cg.": 0,
+        "cp.async.wait_group": 0
+      },
+      "ptx_sha256": "95c36024e0cb72d9b3c77d56cb1435ea5edd22446020517bf57d091801fc9285",
+      "registers": 146,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "stack_bytes": 0
+    },
+    {
+      "op": "mma_gate_64",
+      "constants": {
+        "M": 64,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "shared_bytes": 36864,
+      "ptx_counts": {
+        "mma.sync.": 64,
+        "ldmatrix.sync.": 48,
+        "cp.async.ca.": 88,
+        "cp.async.cg.": 32,
+        "cp.async.wait_group": 4
+      },
+      "ptx_sha256": "39736c8bed324b3042be2542ea345f9b2b4d42dbb22cdd76ae8db05b1e9a8303",
+      "registers": 126,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "stack_bytes": 0
+    },
+    {
+      "op": "mma_down_64",
+      "constants": {
+        "M": 64,
+        "A": 64,
+        "B": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "shared_bytes": 6144,
+      "ptx_counts": {
+        "mma.sync.": 128,
+        "ldmatrix.sync.": 96,
+        "cp.async.ca.": 0,
+        "cp.async.cg.": 0,
+        "cp.async.wait_group": 0
+      },
+      "ptx_sha256": "123e2b584c938bc5890c9202e41b5e3f761abb373bb5db476afcafc79d099659",
+      "registers": 144,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "stack_bytes": 0
+    },
+    {
+      "op": "mma_gate_2033",
+      "constants": {
+        "M": 2033,
+        "A": 64,
+        "B": 16
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "shared_bytes": 53248,
+      "ptx_counts": {
+        "mma.sync.": 128,
+        "ldmatrix.sync.": 64,
+        "cp.async.ca.": 88,
+        "cp.async.cg.": 64,
+        "cp.async.wait_group": 3
+      },
+      "ptx_sha256": "9691f63744ba3c2d4f4090b322b5df08d2df96a03f8b1a931f70abcc9cdc6b30",
+      "registers": 168,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "stack_bytes": 0
+    },
+    {
+      "op": "mma_down_2033",
+      "constants": {
+        "M": 2033,
+        "A": 64,
+        "B": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2
+      },
+      "shared_bytes": 53248,
+      "ptx_counts": {
+        "mma.sync.": 128,
+        "ldmatrix.sync.": 64,
+        "cp.async.ca.": 0,
+        "cp.async.cg.": 92,
+        "cp.async.wait_group": 4
+      },
+      "ptx_sha256": "7c65bdef2313b5db29a03fe804e3913b04f692860fdec695233dec83ae58525e",
+      "registers": 222,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "stack_bytes": 0
+    },
+    {
+      "op": "attention_o_52_clean",
+      "constants": {
+        "M": 52,
+        "A": 64,
+        "B": 16,
+        "HAS": false
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "shared_bytes": 19968,
+      "ptx_counts": {
+        "mma.sync.": 16,
+        "ldmatrix.sync.": 16,
+        "cp.async.ca.": 6,
+        "cp.async.cg.": 16,
+        "cp.async.wait_group": 2
+      },
+      "ptx_sha256": "bdba3d83cca0652dc1949560b0c987c0009c1ea9fe398c250ef61ebaf15b9be8",
+      "registers": 56,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "stack_bytes": 0
+    },
+    {
+      "op": "attention_o_52_mixed",
+      "constants": {
+        "M": 52,
+        "A": 64,
+        "B": 16,
+        "HAS": true
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "shared_bytes": 24064,
+      "ptx_counts": {
+        "mma.sync.": 16,
+        "ldmatrix.sync.": 16,
+        "cp.async.ca.": 22,
+        "cp.async.cg.": 16,
+        "cp.async.wait_group": 2
+      },
+      "ptx_sha256": "07af43ddc9bdfa60f4e4026f76d90a8090ec8d7129353fb579f70c728fe78c29",
+      "registers": 64,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "stack_bytes": 0
+    },
+    {
+      "op": "attention_o_64_clean",
+      "constants": {
+        "M": 64,
+        "A": 64,
+        "B": 16,
+        "HAS": false
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "shared_bytes": 19968,
+      "ptx_counts": {
+        "mma.sync.": 16,
+        "ldmatrix.sync.": 16,
+        "cp.async.ca.": 6,
+        "cp.async.cg.": 16,
+        "cp.async.wait_group": 2
+      },
+      "ptx_sha256": "92916182f9ac69b59e8db1a972a1051f1febcd475d9abb409331e1c56859dcf6",
+      "registers": 56,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "stack_bytes": 0
+    },
+    {
+      "op": "attention_o_64_mixed",
+      "constants": {
+        "M": 64,
+        "A": 64,
+        "B": 16,
+        "HAS": true
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 2,
+        "enable_fp_fusion": false
+      },
+      "shared_bytes": 24064,
+      "ptx_counts": {
+        "mma.sync.": 16,
+        "ldmatrix.sync.": 16,
+        "cp.async.ca.": 22,
+        "cp.async.cg.": 16,
+        "cp.async.wait_group": 2
+      },
+      "ptx_sha256": "d4692475ea3d73baa86660129268774ae37d2552e93a932f851c58e8c876760b",
+      "registers": 64,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "stack_bytes": 0
+    }
+  ]
+}

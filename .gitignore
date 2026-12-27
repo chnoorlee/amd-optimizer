@@ -20,6 +20,7 @@ results/*
 !results/register14/
 !results/register15/
 !results/reuse16/
+!results/onchip17/
 !results/retrace.py
 !results/table.py
 !results/test_evidence.py
