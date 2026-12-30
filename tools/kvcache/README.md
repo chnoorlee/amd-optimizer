@@ -89,6 +89,24 @@ python -S -m tools.kvcache.turn_report "$D/native.json" "$D/compact.json" --requ
 
 预期前两条退出 0，表示记录相互吻合。最后一条退出 1，表示复用三个位置未通过严格检查。去掉 `--require-exact` 可以正常导出包含失败记录的报告。
 
+<details>
+<summary>如何核对公开计时文件与服务器原件的差别</summary>
+
+在服务器上先用原始参考核验全部记录，再用公开参考重新核验。两次的统计结果相同。下表列出 [paired.jsonl](evidence/timing-cpu/paired.jsonl) 首行两个字段及完整文件的 SHA-256 对照。
+
+| 项目 | 版本 | SHA-256 |
+|---|---|---|
+| `native_sha256` | 原始 | `7b847c56b6db7c965598302cd70cffff4b224e46aeb7b9d23fb41f929b528dd3` |
+| `native_sha256` | 公开 | `d229bf331cdd5b77b9696fb6beaa50fd02be6cf1e35b4143adce8427ce739c00` |
+| `aligned_sha256` | 原始 | `500dd38dd83ef742120bfe20f6a2295f0eed4af69c989f875d91d19a4e2bdad5` |
+| `aligned_sha256` | 公开 | `ee29a116a11064f99d7132c0d160029624e6b57e8852d79b7419e9f4032f0083` |
+| `paired.jsonl` | 原始 | `a2f03b57c2309b5915ed94782c19e9c5106d520867f09d6ec219a8f5b0ed0932` |
+| `paired.jsonl` | 公开 | `3a5ab9c17caecead3ed4df5f1b97a4577fb7748246b9261a10476d825bd91f9e` |
+
+在公开文件的副本里，将首行的两个公开值逐个替换为原始值，保留其余字节和换行，即可复算原始文件摘要。去掉首行和紧随其后的换行符，剩余 28 行逐字节一致，SHA-256 均为 `0d13567d2c99076660654b806641def450e565cc49533b931c531f82babcef76`。
+
+</details>
+
 ## 重新运行单线程 CPU 对照
 
 记录环境为 Linux、Python 3.12.3、PyTorch 2.8.0+cpu、Transformers 5.27.1、NumPy 2.6.0、safetensors 0.8.0 和 tokenizers 0.23.3。准备好离线 Qwen2.5-7B-Instruct 的四片原始权重、索引、配置和分词文件。将 `QWEN7` 设为其目录。[运行器](turn_bench.py)校验模型和分词文件，禁止远程代码。不同执行环境的 BF16 结果可能不同。
