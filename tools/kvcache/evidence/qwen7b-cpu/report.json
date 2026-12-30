@@ -1,0 +1,682 @@
+{
+  "scope": "system_only",
+  "meta": {
+    "model": "Qwen2.5-7B-Instruct",
+    "weights": "3d90d023dec1656fac2fdf95d57a3511086f1c164dcde441e4720f63092672d2",
+    "config_sha256": "9a3f59b9adea9843584ccae0748538d5f571b5368487c2a98a1232576d34e320",
+    "template": "raw-ids:e360e6f6266884e6667874f3a7d158ca20c4639e2e1dc80427e1edc2c69a38c7",
+    "tokenizer_files": {
+      "generation_config.json": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "device": "cpu",
+    "hardware": "CPU (model withheld)",
+    "python": "3.12.3",
+    "torch": "2.8.0+cpu",
+    "transformers": "5.27.1",
+    "threads": 1,
+    "layers": 28,
+    "heads": 4,
+    "head_dim": 128,
+    "max_length": 32768,
+    "vocab": 152064,
+    "seed": [
+      105538,
+      59975,
+      100132
+    ],
+    "extra": [
+      37945,
+      100640,
+      1773
+    ],
+    "eos": [
+      151645,
+      151643
+    ],
+    "prior_hashes": [
+      "004c54bb15cdede5d5f9763a5dc67b51ece07c9769058853ea03e2d4362fbf2e",
+      "bd99fde717aae67af6b1f95e3f21c47900f9b9e795fb14b669d0a5d3d2873988",
+      "67c2b0af89b3534c0c4f592f77e880492e45f1bff88df44c43e088b71e7f6a46",
+      "1d27c76b591de04047be376e5383dca185603f41b622fcfc2cb76882e834a948",
+      "c9062766705d29bbd46aa56c08743561aeca81ba52e3429144d9630ef959d570",
+      "7db0b043d0c7f6df650424887c6125feb13359e90cd1f4be1d23d40a859892a5",
+      "1c47e07f30001d808ffc2ed3e85702120a982a7327ce0f46b361fd834b403219",
+      "5a85416fddbc79ba33dde6913ed8a820c119ae7f0d20eb16fb085e028d234587",
+      "d8e2e359e7b2e5d8ce65af755c062ac52b0a8238af5fbfa892823b0158ed9444",
+      "bf7c95e83e6b49b149991601ab585538f0e9317409edfb4948323b8bb69b8f07",
+      "35717eeb56914b9b1e5dc436ca1df2796e37cebcea4d76cb33728473e9da679d",
+      "1a52f10bb3388469def7b1df2054e10a44458ea474ee1685ecb8629cd84a4276",
+      "8b0dda5cc5f93bf80fc71412dda3884edc2b4ae104cf08b311872df06b38f6ad",
+      "c599173aa43167e02f7d3f3cbb86edc0c477dbc1f2013c7397d39b27db8b87fa",
+      "3c5e611bb92466b819daf75ae71a9aca053db24e54ccbdfd3a63ddecec9287b4",
+      "4062456c9193fd535c544fa8a97753f79901ee1ac1e0952e5b41cf067949da3e",
+      "a53a8d9a6c702c0ec203bbefd0661d24fe49a40811fc4c5a1e286cdbb2bc910a",
+      "53351cf06fe26f57268205cd8a2781989da97cd2339f13c1a6dc79a5f68f87aa",
+      "7fbcc62fe9f156c9f18bfc816e743c4d241b1e4576ad10ee6ce93f8ca168521e",
+      "65e09a8d432c74744e937a0d204568cfc87801df98346ae04481cfc235e84924",
+      "67a7d70ad0fae62e3a20980f4fa36b6eba193938c028373bc7cfe05ddccf1255",
+      "7e20ee7f80770cf4d9fd0bbd5600b73b9708d906f4b9dd66ed9176c517eaeb12",
+      "81c4c2139c9d79dc958574128d5336674cf0a81de6f4b8cfc720cfbf50d54461",
+      "67e31398ce04c85eee9ea8c29814ca984ea734fcdef3c060a3eae20072fe9553",
+      "e29c31bd131c6bed74560c18f1a05c4c0fbecf33370ef79b3f5ab61eeaf979c6",
+      "c0fcb4ec32624054d72e15d2f2389625eeb5a4737f59144e52c573302d28f321",
+      "7c015315bc36cb76975ce20c5e9678e69a22f1b21e9f17b0815d6eeb9d1d1c02",
+      "4093d271a503bd0ee1961f65db9ec0f12d8f9d8a5804d0a439ff3b4e713a18b7",
+      "ef9fa453b11ef70726e099234fd73be0cf82e0ee798a8bec23b1f57c9e29efd2",
+      "6b96779ab67d454b5a963024bd5f6fbd83709a386e6b945f45e79506a2b23f89",
+      "ae6974f2ef7228c0d792bd5bb916ce3c44c4042ecf88f98006d036874e150a6a",
+      "780593859f4258a833f9883f894ece1c657d7f25b5ee4aeb613cd937f368f1e1",
+      "85363d11790d94ec5a378222dade7dfb74a6105c0086f1a3a3de534d24cf6627",
+      "00b059f860258af5c2d76f487fc24d18aede4aed571cc12679e30216cbd293ee",
+      "2398272de41789624942df0e3ba45ed2f621aac88b5577d37b3d85bd032fd6ec",
+      "06f74b1843cd0b712304bf56950a1277053ee9e98a3169332a7caec4d8b0fb6c",
+      "128b4ea1b3236cdc51aee1d45bcf0e19f514382d1603bab9b8a2a1a6192d27db",
+      "0cf79bcaace39a6679ae837fec06c216b4f1c8c4e4a2deb07f5988dda2e84843",
+      "1f0c496ee8aa6b733a2e32f5a977b8ff47903fca6b165234882d49b78995cb86",
+      "87415b742e20b8f94f65943a785412c7f157572c8ffae7d7c081e2a091773c93",
+      "1f10cd3301afc13f1a793550c0cfc1baef5430c6410c6448aa43bdff4c1bac2f",
+      "e57dfb7a174ac27d73d5611b544e224dbc25ff75631bb815fe603321f3773f02",
+      "e97128a5b899fe872c32303b6ae3ccff8853c89d021c84472347afd6f0b74147",
+      "9a74668f711d26518f1c5dc90852d3b63a4e2df0793f25cb183af8f3b3f7b5b2",
+      "f24278097479f74b232112b0aa4e51732c184143106175b994199e1a2d46b7a2",
+      "f5023b09a376bbfc8de0fcc7b15bdbdd7a430fb8a3de822e0d2855ca74139985",
+      "b8300192ad72b7266d7d21ad1e41fa2636f30d4277eab7e5fcb559e8c2b263b5",
+      "45a7749a4cdcb346824450df50423a99952e1ae438372c892d6108666bc05a02",
+      "b26ab01be5feca901a318468d98caa4f5ea003e8dff5af91cea346ab8808f9ff",
+      "c9f2cd10870e2bea039ad11fe987dd988e620958317b7958ddc3e8d007749742",
+      "5b3aef8d94c3bebd6d7fb8da0c1ee29c0e1746c0af152aa591c7114f13fac1a8",
+      "4450bc56735ca9d28a3d88dfda0797b46dc4b7fe5c4124fd86bcf9ec7a90fc6b",
+      "d8e397336497df7624b0155a994a647002fee9a52b1ab8ce874b53d35209efe1",
+      "990fd5f0f72b0bf272ea705bb69a9061f6fd379371c58cb18e6fa102fdc47b59",
+      "6f95fcc0135ce870ea6e9eee7b848e5e8a3ca8f00be50d2440b240825d0a4784",
+      "92b0009680f179e24a04069f56d0e4cd66a0285684bd34f1ad4800c246d68176",
+      "7a70e3b335ec2162b4f10615952a74c61bec50c53dd596257249c6f65ad4aa8e"
+    ],
+    "prior_id": 68990,
+    "protocol": "tail-v1",
+    "hits_only": true,
+    "limit": 2,
+    "attention": "sdpa",
+    "dtype": "bfloat16",
+    "graph": false
+  },
+  "repeats": 2,
+  "totals": {
+    "native": {
+      "strict": 0,
+      "total": 4,
+      "hit_pairs": 4,
+      "strict_hit_pairs": 0
+    },
+    "compact": {
+      "strict": 0,
+      "total": 4,
+      "hit_pairs": 4,
+      "strict_hit_pairs": 0
+    }
+  },
+  "cases": {
+    "single": {
+      "prefix": [
+        105538,
+        59975,
+        100132
+      ],
+      "prompt": [
+        105538,
+        59975,
+        100132,
+        68990
+      ],
+      "hit": 3,
+      "limit": 2,
+      "native": {
+        "strict": 0,
+        "total": 2,
+        "strict_rate": 0.0,
+        "matched": {
+          "ids": 0,
+          "text": 0,
+          "logits": 0,
+          "kv": 0
+        },
+        "status": "rejected",
+        "first": {
+          "ids": {
+            "trial": 0,
+            "index": 1
+          },
+          "text": {
+            "trial": 0,
+            "index": 1
+          },
+          "logits": {
+            "trial": 0,
+            "index": 0
+          },
+          "kv": {
+            "trial": 0,
+            "index": 0,
+            "layer": 1,
+            "tensor": "K"
+          }
+        },
+        "observed": {
+          "full": {
+            "ttft_ms": 4711.0551335,
+            "wall_ms": 7461.9056675,
+            "peak_bytes": null,
+            "retained_bytes": 286720.0
+          },
+          "reuse": {
+            "ttft_ms": 2400.71763,
+            "wall_ms": 4177.189819,
+            "peak_bytes": null,
+            "retained_bytes": 286720.0
+          },
+          "reuse_minus_full": {
+            "ttft_ms": -2310.3375035,
+            "wall_ms": -3284.7158485,
+            "peak_bytes": null,
+            "retained_bytes": 0.0
+          }
+        },
+        "pairs": [
+          {
+            "trial": 0,
+            "order": [
+              "full",
+              "reuse"
+            ],
+            "selected": "full",
+            "strict": false,
+            "differences": {
+              "ids": {
+                "index": 1
+              },
+              "text": {
+                "index": 1
+              },
+              "logits": {
+                "index": 0
+              },
+              "kv": {
+                "index": 0,
+                "layer": 1,
+                "tensor": "K"
+              }
+            },
+            "full": {
+              "ttft_ms": 4992.98717,
+              "wall_ms": 7881.506801,
+              "peak_bytes": null,
+              "retained_bytes": 286720
+            },
+            "reuse": {
+              "ttft_ms": 2147.077347,
+              "wall_ms": 3946.853759,
+              "peak_bytes": null,
+              "retained_bytes": 286720
+            },
+            "reuse_minus_full": {
+              "ttft_ms": -2845.9098230000004,
+              "wall_ms": -3934.6530420000004,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          },
+          {
+            "trial": 1,
+            "order": [
+              "reuse",
+              "full"
+            ],
+            "selected": "full",
+            "strict": false,
+            "differences": {
+              "ids": {
+                "index": 1
+              },
+              "text": {
+                "index": 1
+              },
+              "logits": {
+                "index": 0
+              },
+              "kv": {
+                "index": 0,
+                "layer": 1,
+                "tensor": "K"
+              }
+            },
+            "full": {
+              "ttft_ms": 4429.123097,
+              "wall_ms": 7042.304534,
+              "peak_bytes": null,
+              "retained_bytes": 286720
+            },
+            "reuse": {
+              "ttft_ms": 2654.357913,
+              "wall_ms": 4407.525879,
+              "peak_bytes": null,
+              "retained_bytes": 286720
+            },
+            "reuse_minus_full": {
+              "ttft_ms": -1774.7651839999999,
+              "wall_ms": -2634.778655,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          }
+        ]
+      },
+      "compact": {
+        "strict": 0,
+        "total": 2,
+        "strict_rate": 0.0,
+        "matched": {
+          "ids": 0,
+          "text": 0,
+          "logits": 0,
+          "kv": 0
+        },
+        "status": "rejected",
+        "first": {
+          "ids": {
+            "trial": 0,
+            "index": 1
+          },
+          "text": {
+            "trial": 0,
+            "index": 1
+          },
+          "logits": {
+            "trial": 0,
+            "index": 0
+          },
+          "kv": {
+            "trial": 0,
+            "index": 0,
+            "layer": 1,
+            "tensor": "K"
+          }
+        },
+        "observed": {
+          "full": {
+            "ttft_ms": 4915.3326935000005,
+            "wall_ms": 7264.3512315,
+            "peak_bytes": null,
+            "retained_bytes": 286720.0
+          },
+          "reuse": {
+            "ttft_ms": 2461.6959960000004,
+            "wall_ms": 4726.9405745,
+            "peak_bytes": null,
+            "retained_bytes": 286720.0
+          },
+          "reuse_minus_full": {
+            "ttft_ms": -2453.6366975,
+            "wall_ms": -2537.410657,
+            "peak_bytes": null,
+            "retained_bytes": 0.0
+          }
+        },
+        "pairs": [
+          {
+            "trial": 0,
+            "order": [
+              "full",
+              "reuse"
+            ],
+            "selected": "full",
+            "strict": false,
+            "differences": {
+              "ids": {
+                "index": 1
+              },
+              "text": {
+                "index": 1
+              },
+              "logits": {
+                "index": 0
+              },
+              "kv": {
+                "index": 0,
+                "layer": 1,
+                "tensor": "K"
+              }
+            },
+            "full": {
+              "ttft_ms": 4853.587501,
+              "wall_ms": 7306.717659,
+              "peak_bytes": null,
+              "retained_bytes": 286720
+            },
+            "reuse": {
+              "ttft_ms": 2390.165589,
+              "wall_ms": 4652.53917,
+              "peak_bytes": null,
+              "retained_bytes": 286720
+            },
+            "reuse_minus_full": {
+              "ttft_ms": -2463.421912,
+              "wall_ms": -2654.178489,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          },
+          {
+            "trial": 1,
+            "order": [
+              "reuse",
+              "full"
+            ],
+            "selected": "full",
+            "strict": false,
+            "differences": {
+              "ids": {
+                "index": 1
+              },
+              "text": {
+                "index": 1
+              },
+              "logits": {
+                "index": 0
+              },
+              "kv": {
+                "index": 0,
+                "layer": 1,
+                "tensor": "K"
+              }
+            },
+            "full": {
+              "ttft_ms": 4977.077886,
+              "wall_ms": 7221.984804,
+              "peak_bytes": null,
+              "retained_bytes": 286720
+            },
+            "reuse": {
+              "ttft_ms": 2533.226403,
+              "wall_ms": 4801.341979,
+              "peak_bytes": null,
+              "retained_bytes": 286720
+            },
+            "reuse_minus_full": {
+              "ttft_ms": -2443.851483,
+              "wall_ms": -2420.642825,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          }
+        ]
+      }
+    },
+    "multi": {
+      "prefix": [
+        105538,
+        59975,
+        100132
+      ],
+      "prompt": [
+        105538,
+        59975,
+        100132,
+        68990,
+        37945,
+        100640,
+        1773
+      ],
+      "hit": 3,
+      "limit": 2,
+      "native": {
+        "strict": 0,
+        "total": 2,
+        "strict_rate": 0.0,
+        "matched": {
+          "ids": 2,
+          "text": 2,
+          "logits": 0,
+          "kv": 0
+        },
+        "status": "rejected",
+        "first": {
+          "ids": null,
+          "text": null,
+          "logits": {
+            "trial": 0,
+            "index": 0
+          },
+          "kv": {
+            "trial": 0,
+            "index": 0,
+            "layer": 1,
+            "tensor": "K"
+          }
+        },
+        "observed": {
+          "full": {
+            "ttft_ms": 7567.7042375,
+            "wall_ms": 10739.72672,
+            "peak_bytes": null,
+            "retained_bytes": 458752.0
+          },
+          "reuse": {
+            "ttft_ms": 5504.90002,
+            "wall_ms": 7724.785584,
+            "peak_bytes": null,
+            "retained_bytes": 458752.0
+          },
+          "reuse_minus_full": {
+            "ttft_ms": -2062.8042175,
+            "wall_ms": -3014.9411360000004,
+            "peak_bytes": null,
+            "retained_bytes": 0.0
+          }
+        },
+        "pairs": [
+          {
+            "trial": 0,
+            "order": [
+              "full",
+              "reuse"
+            ],
+            "selected": "full",
+            "strict": false,
+            "differences": {
+              "logits": {
+                "index": 0
+              },
+              "kv": {
+                "index": 0,
+                "layer": 1,
+                "tensor": "K"
+              }
+            },
+            "full": {
+              "ttft_ms": 7999.552471,
+              "wall_ms": 12076.687422,
+              "peak_bytes": null,
+              "retained_bytes": 458752
+            },
+            "reuse": {
+              "ttft_ms": 5921.309082,
+              "wall_ms": 7930.264283,
+              "peak_bytes": null,
+              "retained_bytes": 458752
+            },
+            "reuse_minus_full": {
+              "ttft_ms": -2078.243389,
+              "wall_ms": -4146.423139,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          },
+          {
+            "trial": 1,
+            "order": [
+              "reuse",
+              "full"
+            ],
+            "selected": "full",
+            "strict": false,
+            "differences": {
+              "logits": {
+                "index": 0
+              },
+              "kv": {
+                "index": 0,
+                "layer": 1,
+                "tensor": "K"
+              }
+            },
+            "full": {
+              "ttft_ms": 7135.856004,
+              "wall_ms": 9402.766018,
+              "peak_bytes": null,
+              "retained_bytes": 458752
+            },
+            "reuse": {
+              "ttft_ms": 5088.490958,
+              "wall_ms": 7519.306885,
+              "peak_bytes": null,
+              "retained_bytes": 458752
+            },
+            "reuse_minus_full": {
+              "ttft_ms": -2047.365046,
+              "wall_ms": -1883.4591330000003,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          }
+        ]
+      },
+      "compact": {
+        "strict": 0,
+        "total": 2,
+        "strict_rate": 0.0,
+        "matched": {
+          "ids": 2,
+          "text": 2,
+          "logits": 0,
+          "kv": 0
+        },
+        "status": "rejected",
+        "first": {
+          "ids": null,
+          "text": null,
+          "logits": {
+            "trial": 0,
+            "index": 0
+          },
+          "kv": {
+            "trial": 0,
+            "index": 0,
+            "layer": 1,
+            "tensor": "K"
+          }
+        },
+        "observed": {
+          "full": {
+            "ttft_ms": 7890.1129120000005,
+            "wall_ms": 11470.601654999999,
+            "peak_bytes": null,
+            "retained_bytes": 458752.0
+          },
+          "reuse": {
+            "ttft_ms": 6104.2285955,
+            "wall_ms": 8824.0171735,
+            "peak_bytes": null,
+            "retained_bytes": 458752.0
+          },
+          "reuse_minus_full": {
+            "ttft_ms": -1785.8843165000003,
+            "wall_ms": -2646.584481499999,
+            "peak_bytes": null,
+            "retained_bytes": 0.0
+          }
+        },
+        "pairs": [
+          {
+            "trial": 0,
+            "order": [
+              "full",
+              "reuse"
+            ],
+            "selected": "full",
+            "strict": false,
+            "differences": {
+              "logits": {
+                "index": 0
+              },
+              "kv": {
+                "index": 0,
+                "layer": 1,
+                "tensor": "K"
+              }
+            },
+            "full": {
+              "ttft_ms": 7676.147666,
+              "wall_ms": 10950.061801,
+              "peak_bytes": null,
+              "retained_bytes": 458752
+            },
+            "reuse": {
+              "ttft_ms": 6221.839754,
+              "wall_ms": 9537.5748,
+              "peak_bytes": null,
+              "retained_bytes": 458752
+            },
+            "reuse_minus_full": {
+              "ttft_ms": -1454.3079120000002,
+              "wall_ms": -1412.4870009999995,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          },
+          {
+            "trial": 1,
+            "order": [
+              "reuse",
+              "full"
+            ],
+            "selected": "full",
+            "strict": false,
+            "differences": {
+              "logits": {
+                "index": 0
+              },
+              "kv": {
+                "index": 0,
+                "layer": 1,
+                "tensor": "K"
+              }
+            },
+            "full": {
+              "ttft_ms": 8104.078158,
+              "wall_ms": 11991.141509,
+              "peak_bytes": null,
+              "retained_bytes": 458752
+            },
+            "reuse": {
+              "ttft_ms": 5986.617437,
+              "wall_ms": 8110.459547,
+              "peak_bytes": null,
+              "retained_bytes": 458752
+            },
+            "reuse_minus_full": {
+              "ttft_ms": -2117.4607210000004,
+              "wall_ms": -3880.6819619999987,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "all_exact": false
+}

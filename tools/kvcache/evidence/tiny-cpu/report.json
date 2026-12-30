@@ -1,0 +1,1130 @@
+{
+  "scope": "system_only",
+  "meta": {
+    "model": "tiny-qwen2-seed13",
+    "weights": "7e28f9f5b7a361cfdc1479a7783c71982d78e5f2d37a1dd19296659017e80652",
+    "config_sha256": "0c8d91ad59bc9f31dc058a4a011111846c2919f65335d13c55162afc80262bb9",
+    "template": "raw-ids:one-codepoint-per-id-U+4E00",
+    "device": "cpu",
+    "hardware": "CPU (model withheld)",
+    "python": "3.12.3",
+    "torch": "2.8.0+cpu",
+    "transformers": "5.27.1",
+    "threads": 1,
+    "layers": 2,
+    "heads": 2,
+    "head_dim": 8,
+    "max_length": 128,
+    "vocab": 128,
+    "seed": [
+      3,
+      4,
+      5,
+      7
+    ],
+    "extra": [
+      9
+    ],
+    "eos": [],
+    "prior_hashes": [
+      "b3c02da88deb08878901a4178941f25bd5f853e21037b5a147f5d7616e975267",
+      "0202255234b1fc788e81731d8192c35c718f9eab6460894bcfb2b0b8915c830f",
+      "d87e1a5633af1a7ef5e894b1e4eaa79931c1f3ded130c553452ce5557b169452",
+      "f5c2530e93df741c2404d78e955b3c3326ab7c7807d5cb822b8b2959e5e52fd1",
+      "1671453ece007d6f0ec8253eb676d9e5db3e5dfeeb198f53dc6dcbe72d877dcc"
+    ],
+    "prior_id": 5,
+    "protocol": "tail-v1",
+    "hits_only": false,
+    "limit": 2,
+    "attention": "sdpa",
+    "dtype": "bfloat16",
+    "graph": false
+  },
+  "repeats": 2,
+  "totals": {
+    "native": {
+      "strict": 8,
+      "total": 10,
+      "hit_pairs": 4,
+      "strict_hit_pairs": 2
+    },
+    "compact": {
+      "strict": 10,
+      "total": 10,
+      "hit_pairs": 4,
+      "strict_hit_pairs": 4
+    }
+  },
+  "cases": {
+    "single": {
+      "prefix": [
+        3,
+        4,
+        5,
+        7
+      ],
+      "prompt": [
+        3,
+        4,
+        5,
+        7,
+        5
+      ],
+      "hit": 4,
+      "limit": 2,
+      "native": {
+        "strict": 2,
+        "total": 2,
+        "strict_rate": 1.0,
+        "matched": {
+          "ids": 2,
+          "text": 2,
+          "logits": 2,
+          "kv": 2
+        },
+        "status": "exact_hit",
+        "first": {
+          "ids": null,
+          "text": null,
+          "logits": null,
+          "kv": null
+        },
+        "observed": {
+          "full": {
+            "ttft_ms": 1.942135,
+            "wall_ms": 3.5633895,
+            "peak_bytes": null,
+            "retained_bytes": 768.0
+          },
+          "reuse": {
+            "ttft_ms": 1.7679365,
+            "wall_ms": 3.444623,
+            "peak_bytes": null,
+            "retained_bytes": 768.0
+          },
+          "reuse_minus_full": {
+            "ttft_ms": -0.17419849999999992,
+            "wall_ms": -0.1187665,
+            "peak_bytes": null,
+            "retained_bytes": 0.0
+          }
+        },
+        "pairs": [
+          {
+            "trial": 0,
+            "order": [
+              "full",
+              "reuse"
+            ],
+            "selected": "reuse",
+            "strict": true,
+            "differences": {},
+            "full": {
+              "ttft_ms": 2.011211,
+              "wall_ms": 3.655062,
+              "peak_bytes": null,
+              "retained_bytes": 768
+            },
+            "reuse": {
+              "ttft_ms": 1.865993,
+              "wall_ms": 3.564199,
+              "peak_bytes": null,
+              "retained_bytes": 768
+            },
+            "reuse_minus_full": {
+              "ttft_ms": -0.14521799999999985,
+              "wall_ms": -0.09086300000000014,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          },
+          {
+            "trial": 1,
+            "order": [
+              "reuse",
+              "full"
+            ],
+            "selected": "reuse",
+            "strict": true,
+            "differences": {},
+            "full": {
+              "ttft_ms": 1.873059,
+              "wall_ms": 3.471717,
+              "peak_bytes": null,
+              "retained_bytes": 768
+            },
+            "reuse": {
+              "ttft_ms": 1.66988,
+              "wall_ms": 3.325047,
+              "peak_bytes": null,
+              "retained_bytes": 768
+            },
+            "reuse_minus_full": {
+              "ttft_ms": -0.203179,
+              "wall_ms": -0.14666999999999986,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          }
+        ]
+      },
+      "compact": {
+        "strict": 2,
+        "total": 2,
+        "strict_rate": 1.0,
+        "matched": {
+          "ids": 2,
+          "text": 2,
+          "logits": 2,
+          "kv": 2
+        },
+        "status": "exact_hit",
+        "first": {
+          "ids": null,
+          "text": null,
+          "logits": null,
+          "kv": null
+        },
+        "observed": {
+          "full": {
+            "ttft_ms": 1.953114,
+            "wall_ms": 3.6126430000000003,
+            "peak_bytes": null,
+            "retained_bytes": 768.0
+          },
+          "reuse": {
+            "ttft_ms": 1.80395,
+            "wall_ms": 3.546201,
+            "peak_bytes": null,
+            "retained_bytes": 768.0
+          },
+          "reuse_minus_full": {
+            "ttft_ms": -0.14916400000000007,
+            "wall_ms": -0.06644199999999989,
+            "peak_bytes": null,
+            "retained_bytes": 0.0
+          }
+        },
+        "pairs": [
+          {
+            "trial": 0,
+            "order": [
+              "full",
+              "reuse"
+            ],
+            "selected": "reuse",
+            "strict": true,
+            "differences": {},
+            "full": {
+              "ttft_ms": 1.999992,
+              "wall_ms": 3.664997,
+              "peak_bytes": null,
+              "retained_bytes": 768
+            },
+            "reuse": {
+              "ttft_ms": 1.826193,
+              "wall_ms": 3.592074,
+              "peak_bytes": null,
+              "retained_bytes": 768
+            },
+            "reuse_minus_full": {
+              "ttft_ms": -0.17379900000000004,
+              "wall_ms": -0.07292299999999985,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          },
+          {
+            "trial": 1,
+            "order": [
+              "reuse",
+              "full"
+            ],
+            "selected": "reuse",
+            "strict": true,
+            "differences": {},
+            "full": {
+              "ttft_ms": 1.906236,
+              "wall_ms": 3.560289,
+              "peak_bytes": null,
+              "retained_bytes": 768
+            },
+            "reuse": {
+              "ttft_ms": 1.781707,
+              "wall_ms": 3.500328,
+              "peak_bytes": null,
+              "retained_bytes": 768
+            },
+            "reuse_minus_full": {
+              "ttft_ms": -0.12452900000000011,
+              "wall_ms": -0.05996099999999993,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          }
+        ]
+      }
+    },
+    "multi": {
+      "prefix": [
+        3,
+        4,
+        5,
+        7
+      ],
+      "prompt": [
+        3,
+        4,
+        5,
+        7,
+        5,
+        9
+      ],
+      "hit": 4,
+      "limit": 2,
+      "native": {
+        "strict": 0,
+        "total": 2,
+        "strict_rate": 0.0,
+        "matched": {
+          "ids": 2,
+          "text": 2,
+          "logits": 0,
+          "kv": 0
+        },
+        "status": "rejected",
+        "first": {
+          "ids": null,
+          "text": null,
+          "logits": {
+            "trial": 0,
+            "index": 0
+          },
+          "kv": {
+            "trial": 0,
+            "index": 0,
+            "layer": 1,
+            "tensor": "K"
+          }
+        },
+        "observed": {
+          "full": {
+            "ttft_ms": 1.90033,
+            "wall_ms": 3.5715375,
+            "peak_bytes": null,
+            "retained_bytes": 896.0
+          },
+          "reuse": {
+            "ttft_ms": 2.0436069999999997,
+            "wall_ms": 3.7604984999999997,
+            "peak_bytes": null,
+            "retained_bytes": 896.0
+          },
+          "reuse_minus_full": {
+            "ttft_ms": 0.14327699999999988,
+            "wall_ms": 0.18896099999999993,
+            "peak_bytes": null,
+            "retained_bytes": 0.0
+          }
+        },
+        "pairs": [
+          {
+            "trial": 0,
+            "order": [
+              "full",
+              "reuse"
+            ],
+            "selected": "full",
+            "strict": false,
+            "differences": {
+              "logits": {
+                "index": 0
+              },
+              "kv": {
+                "index": 0,
+                "layer": 1,
+                "tensor": "K"
+              }
+            },
+            "full": {
+              "ttft_ms": 1.907909,
+              "wall_ms": 3.569737,
+              "peak_bytes": null,
+              "retained_bytes": 896
+            },
+            "reuse": {
+              "ttft_ms": 2.121091,
+              "wall_ms": 3.843479,
+              "peak_bytes": null,
+              "retained_bytes": 896
+            },
+            "reuse_minus_full": {
+              "ttft_ms": 0.21318199999999976,
+              "wall_ms": 0.27374199999999993,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          },
+          {
+            "trial": 1,
+            "order": [
+              "reuse",
+              "full"
+            ],
+            "selected": "full",
+            "strict": false,
+            "differences": {
+              "logits": {
+                "index": 0
+              },
+              "kv": {
+                "index": 0,
+                "layer": 1,
+                "tensor": "K"
+              }
+            },
+            "full": {
+              "ttft_ms": 1.892751,
+              "wall_ms": 3.573338,
+              "peak_bytes": null,
+              "retained_bytes": 896
+            },
+            "reuse": {
+              "ttft_ms": 1.966123,
+              "wall_ms": 3.677518,
+              "peak_bytes": null,
+              "retained_bytes": 896
+            },
+            "reuse_minus_full": {
+              "ttft_ms": 0.07337199999999999,
+              "wall_ms": 0.10417999999999994,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          }
+        ]
+      },
+      "compact": {
+        "strict": 2,
+        "total": 2,
+        "strict_rate": 1.0,
+        "matched": {
+          "ids": 2,
+          "text": 2,
+          "logits": 2,
+          "kv": 2
+        },
+        "status": "exact_hit",
+        "first": {
+          "ids": null,
+          "text": null,
+          "logits": null,
+          "kv": null
+        },
+        "observed": {
+          "full": {
+            "ttft_ms": 1.9088005,
+            "wall_ms": 3.5375255,
+            "peak_bytes": null,
+            "retained_bytes": 896.0
+          },
+          "reuse": {
+            "ttft_ms": 1.923644,
+            "wall_ms": 3.661083,
+            "peak_bytes": null,
+            "retained_bytes": 896.0
+          },
+          "reuse_minus_full": {
+            "ttft_ms": 0.014843499999999898,
+            "wall_ms": 0.12355749999999999,
+            "peak_bytes": null,
+            "retained_bytes": 0.0
+          }
+        },
+        "pairs": [
+          {
+            "trial": 0,
+            "order": [
+              "full",
+              "reuse"
+            ],
+            "selected": "reuse",
+            "strict": true,
+            "differences": {},
+            "full": {
+              "ttft_ms": 1.945613,
+              "wall_ms": 3.603431,
+              "peak_bytes": null,
+              "retained_bytes": 896
+            },
+            "reuse": {
+              "ttft_ms": 2.020291,
+              "wall_ms": 3.714089,
+              "peak_bytes": null,
+              "retained_bytes": 896
+            },
+            "reuse_minus_full": {
+              "ttft_ms": 0.0746779999999998,
+              "wall_ms": 0.11065799999999992,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          },
+          {
+            "trial": 1,
+            "order": [
+              "reuse",
+              "full"
+            ],
+            "selected": "reuse",
+            "strict": true,
+            "differences": {},
+            "full": {
+              "ttft_ms": 1.871988,
+              "wall_ms": 3.47162,
+              "peak_bytes": null,
+              "retained_bytes": 896
+            },
+            "reuse": {
+              "ttft_ms": 1.826997,
+              "wall_ms": 3.608077,
+              "peak_bytes": null,
+              "retained_bytes": 896
+            },
+            "reuse_minus_full": {
+              "ttft_ms": -0.044991,
+              "wall_ms": 0.13645700000000005,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          }
+        ]
+      }
+    },
+    "cold": {
+      "prefix": [],
+      "prompt": [
+        3,
+        4,
+        5,
+        7
+      ],
+      "hit": 0,
+      "limit": 2,
+      "native": {
+        "strict": 2,
+        "total": 2,
+        "strict_rate": 1.0,
+        "matched": {
+          "ids": 2,
+          "text": 2,
+          "logits": 2,
+          "kv": 2
+        },
+        "status": "no_hit",
+        "first": {
+          "ids": null,
+          "text": null,
+          "logits": null,
+          "kv": null
+        },
+        "observed": {
+          "full": {
+            "ttft_ms": 1.9258175,
+            "wall_ms": 3.6420645,
+            "peak_bytes": null,
+            "retained_bytes": 640.0
+          },
+          "reuse": {
+            "ttft_ms": 2.0025565,
+            "wall_ms": 3.8146839999999997,
+            "peak_bytes": null,
+            "retained_bytes": 640.0
+          },
+          "reuse_minus_full": {
+            "ttft_ms": 0.07673900000000011,
+            "wall_ms": 0.17261949999999993,
+            "peak_bytes": null,
+            "retained_bytes": 0.0
+          }
+        },
+        "pairs": [
+          {
+            "trial": 0,
+            "order": [
+              "full",
+              "reuse"
+            ],
+            "selected": "full",
+            "strict": true,
+            "differences": {},
+            "full": {
+              "ttft_ms": 1.891618,
+              "wall_ms": 3.574944,
+              "peak_bytes": null,
+              "retained_bytes": 640
+            },
+            "reuse": {
+              "ttft_ms": 1.952646,
+              "wall_ms": 3.757506,
+              "peak_bytes": null,
+              "retained_bytes": 640
+            },
+            "reuse_minus_full": {
+              "ttft_ms": 0.06102800000000008,
+              "wall_ms": 0.1825619999999999,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          },
+          {
+            "trial": 1,
+            "order": [
+              "reuse",
+              "full"
+            ],
+            "selected": "full",
+            "strict": true,
+            "differences": {},
+            "full": {
+              "ttft_ms": 1.960017,
+              "wall_ms": 3.709185,
+              "peak_bytes": null,
+              "retained_bytes": 640
+            },
+            "reuse": {
+              "ttft_ms": 2.052467,
+              "wall_ms": 3.871862,
+              "peak_bytes": null,
+              "retained_bytes": 640
+            },
+            "reuse_minus_full": {
+              "ttft_ms": 0.09245000000000014,
+              "wall_ms": 0.16267699999999996,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          }
+        ]
+      },
+      "compact": {
+        "strict": 2,
+        "total": 2,
+        "strict_rate": 1.0,
+        "matched": {
+          "ids": 2,
+          "text": 2,
+          "logits": 2,
+          "kv": 2
+        },
+        "status": "no_hit",
+        "first": {
+          "ids": null,
+          "text": null,
+          "logits": null,
+          "kv": null
+        },
+        "observed": {
+          "full": {
+            "ttft_ms": 2.0757114999999997,
+            "wall_ms": 3.8830595,
+            "peak_bytes": null,
+            "retained_bytes": 640.0
+          },
+          "reuse": {
+            "ttft_ms": 2.1599845,
+            "wall_ms": 4.0752939999999995,
+            "peak_bytes": null,
+            "retained_bytes": 640.0
+          },
+          "reuse_minus_full": {
+            "ttft_ms": 0.08427300000000004,
+            "wall_ms": 0.19223449999999986,
+            "peak_bytes": null,
+            "retained_bytes": 0.0
+          }
+        },
+        "pairs": [
+          {
+            "trial": 0,
+            "order": [
+              "full",
+              "reuse"
+            ],
+            "selected": "full",
+            "strict": true,
+            "differences": {},
+            "full": {
+              "ttft_ms": 2.098039,
+              "wall_ms": 3.971417,
+              "peak_bytes": null,
+              "retained_bytes": 640
+            },
+            "reuse": {
+              "ttft_ms": 2.18057,
+              "wall_ms": 4.119321,
+              "peak_bytes": null,
+              "retained_bytes": 640
+            },
+            "reuse_minus_full": {
+              "ttft_ms": 0.08253099999999991,
+              "wall_ms": 0.14790400000000004,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          },
+          {
+            "trial": 1,
+            "order": [
+              "reuse",
+              "full"
+            ],
+            "selected": "full",
+            "strict": true,
+            "differences": {},
+            "full": {
+              "ttft_ms": 2.053384,
+              "wall_ms": 3.794702,
+              "peak_bytes": null,
+              "retained_bytes": 640
+            },
+            "reuse": {
+              "ttft_ms": 2.139399,
+              "wall_ms": 4.031267,
+              "peak_bytes": null,
+              "retained_bytes": 640
+            },
+            "reuse_minus_full": {
+              "ttft_ms": 0.08601500000000017,
+              "wall_ms": 0.2365649999999997,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          }
+        ]
+      }
+    },
+    "partial": {
+      "prefix": [
+        3,
+        4,
+        5,
+        7
+      ],
+      "prompt": [
+        3,
+        4,
+        5,
+        8,
+        5,
+        9
+      ],
+      "hit": 0,
+      "limit": 2,
+      "native": {
+        "strict": 2,
+        "total": 2,
+        "strict_rate": 1.0,
+        "matched": {
+          "ids": 2,
+          "text": 2,
+          "logits": 2,
+          "kv": 2
+        },
+        "status": "no_hit",
+        "first": {
+          "ids": null,
+          "text": null,
+          "logits": null,
+          "kv": null
+        },
+        "observed": {
+          "full": {
+            "ttft_ms": 1.950379,
+            "wall_ms": 3.626414,
+            "peak_bytes": null,
+            "retained_bytes": 896.0
+          },
+          "reuse": {
+            "ttft_ms": 1.96903,
+            "wall_ms": 3.6277025,
+            "peak_bytes": null,
+            "retained_bytes": 896.0
+          },
+          "reuse_minus_full": {
+            "ttft_ms": 0.018650999999999973,
+            "wall_ms": 0.0012885000000000257,
+            "peak_bytes": null,
+            "retained_bytes": 0.0
+          }
+        },
+        "pairs": [
+          {
+            "trial": 0,
+            "order": [
+              "full",
+              "reuse"
+            ],
+            "selected": "full",
+            "strict": true,
+            "differences": {},
+            "full": {
+              "ttft_ms": 2.025993,
+              "wall_ms": 3.79267,
+              "peak_bytes": null,
+              "retained_bytes": 896
+            },
+            "reuse": {
+              "ttft_ms": 2.02896,
+              "wall_ms": 3.706087,
+              "peak_bytes": null,
+              "retained_bytes": 896
+            },
+            "reuse_minus_full": {
+              "ttft_ms": 0.002966999999999942,
+              "wall_ms": -0.08658300000000008,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          },
+          {
+            "trial": 1,
+            "order": [
+              "reuse",
+              "full"
+            ],
+            "selected": "full",
+            "strict": true,
+            "differences": {},
+            "full": {
+              "ttft_ms": 1.874765,
+              "wall_ms": 3.460158,
+              "peak_bytes": null,
+              "retained_bytes": 896
+            },
+            "reuse": {
+              "ttft_ms": 1.9091,
+              "wall_ms": 3.549318,
+              "peak_bytes": null,
+              "retained_bytes": 896
+            },
+            "reuse_minus_full": {
+              "ttft_ms": 0.034335000000000004,
+              "wall_ms": 0.08916000000000013,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          }
+        ]
+      },
+      "compact": {
+        "strict": 2,
+        "total": 2,
+        "strict_rate": 1.0,
+        "matched": {
+          "ids": 2,
+          "text": 2,
+          "logits": 2,
+          "kv": 2
+        },
+        "status": "no_hit",
+        "first": {
+          "ids": null,
+          "text": null,
+          "logits": null,
+          "kv": null
+        },
+        "observed": {
+          "full": {
+            "ttft_ms": 2.0980865,
+            "wall_ms": 3.8580965000000003,
+            "peak_bytes": null,
+            "retained_bytes": 896.0
+          },
+          "reuse": {
+            "ttft_ms": 2.0862815,
+            "wall_ms": 3.8588755,
+            "peak_bytes": null,
+            "retained_bytes": 896.0
+          },
+          "reuse_minus_full": {
+            "ttft_ms": -0.011805000000000065,
+            "wall_ms": 0.0007790000000000852,
+            "peak_bytes": null,
+            "retained_bytes": 0.0
+          }
+        },
+        "pairs": [
+          {
+            "trial": 0,
+            "order": [
+              "full",
+              "reuse"
+            ],
+            "selected": "full",
+            "strict": true,
+            "differences": {},
+            "full": {
+              "ttft_ms": 2.062953,
+              "wall_ms": 3.788117,
+              "peak_bytes": null,
+              "retained_bytes": 896
+            },
+            "reuse": {
+              "ttft_ms": 2.068396,
+              "wall_ms": 3.840364,
+              "peak_bytes": null,
+              "retained_bytes": 896
+            },
+            "reuse_minus_full": {
+              "ttft_ms": 0.005443000000000087,
+              "wall_ms": 0.05224699999999993,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          },
+          {
+            "trial": 1,
+            "order": [
+              "reuse",
+              "full"
+            ],
+            "selected": "full",
+            "strict": true,
+            "differences": {},
+            "full": {
+              "ttft_ms": 2.13322,
+              "wall_ms": 3.928076,
+              "peak_bytes": null,
+              "retained_bytes": 896
+            },
+            "reuse": {
+              "ttft_ms": 2.104167,
+              "wall_ms": 3.877387,
+              "peak_bytes": null,
+              "retained_bytes": 896
+            },
+            "reuse_minus_full": {
+              "ttft_ms": -0.029053000000000218,
+              "wall_ms": -0.05068899999999976,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          }
+        ]
+      }
+    },
+    "miss": {
+      "prefix": [
+        3,
+        4,
+        5,
+        7
+      ],
+      "prompt": [
+        4,
+        4,
+        5,
+        7,
+        5,
+        9
+      ],
+      "hit": 0,
+      "limit": 2,
+      "native": {
+        "strict": 2,
+        "total": 2,
+        "strict_rate": 1.0,
+        "matched": {
+          "ids": 2,
+          "text": 2,
+          "logits": 2,
+          "kv": 2
+        },
+        "status": "no_hit",
+        "first": {
+          "ids": null,
+          "text": null,
+          "logits": null,
+          "kv": null
+        },
+        "observed": {
+          "full": {
+            "ttft_ms": 1.923813,
+            "wall_ms": 3.507446,
+            "peak_bytes": null,
+            "retained_bytes": 896.0
+          },
+          "reuse": {
+            "ttft_ms": 1.888642,
+            "wall_ms": 3.555249,
+            "peak_bytes": null,
+            "retained_bytes": 896.0
+          },
+          "reuse_minus_full": {
+            "ttft_ms": -0.03517099999999995,
+            "wall_ms": 0.04780299999999982,
+            "peak_bytes": null,
+            "retained_bytes": 0.0
+          }
+        },
+        "pairs": [
+          {
+            "trial": 0,
+            "order": [
+              "full",
+              "reuse"
+            ],
+            "selected": "full",
+            "strict": true,
+            "differences": {},
+            "full": {
+              "ttft_ms": 1.933652,
+              "wall_ms": 3.522608,
+              "peak_bytes": null,
+              "retained_bytes": 896
+            },
+            "reuse": {
+              "ttft_ms": 1.890978,
+              "wall_ms": 3.584627,
+              "peak_bytes": null,
+              "retained_bytes": 896
+            },
+            "reuse_minus_full": {
+              "ttft_ms": -0.04267399999999988,
+              "wall_ms": 0.062018999999999824,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          },
+          {
+            "trial": 1,
+            "order": [
+              "reuse",
+              "full"
+            ],
+            "selected": "full",
+            "strict": true,
+            "differences": {},
+            "full": {
+              "ttft_ms": 1.913974,
+              "wall_ms": 3.492284,
+              "peak_bytes": null,
+              "retained_bytes": 896
+            },
+            "reuse": {
+              "ttft_ms": 1.886306,
+              "wall_ms": 3.525871,
+              "peak_bytes": null,
+              "retained_bytes": 896
+            },
+            "reuse_minus_full": {
+              "ttft_ms": -0.027668000000000026,
+              "wall_ms": 0.03358699999999981,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          }
+        ]
+      },
+      "compact": {
+        "strict": 2,
+        "total": 2,
+        "strict_rate": 1.0,
+        "matched": {
+          "ids": 2,
+          "text": 2,
+          "logits": 2,
+          "kv": 2
+        },
+        "status": "no_hit",
+        "first": {
+          "ids": null,
+          "text": null,
+          "logits": null,
+          "kv": null
+        },
+        "observed": {
+          "full": {
+            "ttft_ms": 2.0605025,
+            "wall_ms": 3.7984665,
+            "peak_bytes": null,
+            "retained_bytes": 896.0
+          },
+          "reuse": {
+            "ttft_ms": 2.1942345000000003,
+            "wall_ms": 4.0317665,
+            "peak_bytes": null,
+            "retained_bytes": 896.0
+          },
+          "reuse_minus_full": {
+            "ttft_ms": 0.13373199999999996,
+            "wall_ms": 0.23329999999999984,
+            "peak_bytes": null,
+            "retained_bytes": 0.0
+          }
+        },
+        "pairs": [
+          {
+            "trial": 0,
+            "order": [
+              "full",
+              "reuse"
+            ],
+            "selected": "full",
+            "strict": true,
+            "differences": {},
+            "full": {
+              "ttft_ms": 2.086485,
+              "wall_ms": 3.849127,
+              "peak_bytes": null,
+              "retained_bytes": 896
+            },
+            "reuse": {
+              "ttft_ms": 2.197305,
+              "wall_ms": 4.078595,
+              "peak_bytes": null,
+              "retained_bytes": 896
+            },
+            "reuse_minus_full": {
+              "ttft_ms": 0.11081999999999992,
+              "wall_ms": 0.22946799999999978,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          },
+          {
+            "trial": 1,
+            "order": [
+              "reuse",
+              "full"
+            ],
+            "selected": "full",
+            "strict": true,
+            "differences": {},
+            "full": {
+              "ttft_ms": 2.03452,
+              "wall_ms": 3.747806,
+              "peak_bytes": null,
+              "retained_bytes": 896
+            },
+            "reuse": {
+              "ttft_ms": 2.191164,
+              "wall_ms": 3.984938,
+              "peak_bytes": null,
+              "retained_bytes": 896
+            },
+            "reuse_minus_full": {
+              "ttft_ms": 0.156644,
+              "wall_ms": 0.2371319999999999,
+              "peak_bytes": null,
+              "retained_bytes": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "all_exact": false
+}

@@ -1,0 +1,930 @@
+{
+  "raw_sha256": "d229bf331cdd5b77b9696fb6beaa50fd02be6cf1e35b4143adce8427ce739c00",
+  "mode": "native",
+  "changed_elements_by_token": {
+    "single": {
+      "full_tail": {
+        "input_layernorm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.q_proj": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.k_proj": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.v_proj": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.o_proj.input": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.o_proj": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "post_attention_layernorm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mlp.gate_proj": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mlp.up_proj": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mlp.down_proj.input": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mlp.down_proj": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "block.output": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "dynamic": {
+        "input_layernorm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.q_proj": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.k_proj": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.v_proj": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.o_proj.input": [
+          0,
+          5,
+          10,
+          8
+        ],
+        "self_attn.o_proj": [
+          0,
+          184,
+          133,
+          26
+        ],
+        "post_attention_layernorm": [
+          0,
+          108,
+          67,
+          7
+        ],
+        "mlp.gate_proj": [
+          0,
+          2282,
+          2370,
+          508
+        ],
+        "mlp.up_proj": [
+          0,
+          3721,
+          3474,
+          835
+        ],
+        "mlp.down_proj.input": [
+          0,
+          4898,
+          4746,
+          1158
+        ],
+        "mlp.down_proj": [
+          0,
+          969,
+          1113,
+          593
+        ],
+        "block.output": [
+          0,
+          642,
+          734,
+          321
+        ]
+      },
+      "tail_vs_dynamic": {
+        "input_layernorm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.q_proj": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.k_proj": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.v_proj": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.o_proj.input": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.o_proj": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "post_attention_layernorm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mlp.gate_proj": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mlp.up_proj": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mlp.down_proj.input": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mlp.down_proj": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "block.output": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "tail": {
+        "input_layernorm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.q_proj": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.k_proj": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.v_proj": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.o_proj.input": [
+          0,
+          5,
+          10,
+          8
+        ],
+        "self_attn.o_proj": [
+          0,
+          184,
+          133,
+          26
+        ],
+        "post_attention_layernorm": [
+          0,
+          108,
+          67,
+          7
+        ],
+        "mlp.gate_proj": [
+          0,
+          2282,
+          2370,
+          508
+        ],
+        "mlp.up_proj": [
+          0,
+          3721,
+          3474,
+          835
+        ],
+        "mlp.down_proj.input": [
+          0,
+          4898,
+          4746,
+          1158
+        ],
+        "mlp.down_proj": [
+          0,
+          969,
+          1113,
+          593
+        ],
+        "block.output": [
+          0,
+          642,
+          734,
+          321
+        ]
+      },
+      "one_less": {
+        "input_layernorm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.q_proj": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.k_proj": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.v_proj": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.o_proj.input": [
+          0,
+          5,
+          582,
+          588
+        ],
+        "self_attn.o_proj": [
+          0,
+          184,
+          1428,
+          1451
+        ],
+        "post_attention_layernorm": [
+          0,
+          108,
+          1137,
+          1198
+        ],
+        "mlp.gate_proj": [
+          0,
+          2282,
+          6546,
+          6465
+        ],
+        "mlp.up_proj": [
+          0,
+          3721,
+          9195,
+          9481
+        ],
+        "mlp.down_proj.input": [
+          0,
+          4898,
+          11111,
+          11226
+        ],
+        "mlp.down_proj": [
+          0,
+          969,
+          1643,
+          1689
+        ],
+        "block.output": [
+          0,
+          642,
+          1465,
+          1473
+        ]
+      }
+    },
+    "multi": {
+      "full_tail": {
+        "input_layernorm": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.q_proj": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.k_proj": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.v_proj": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.o_proj.input": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.o_proj": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "post_attention_layernorm": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mlp.gate_proj": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mlp.up_proj": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mlp.down_proj.input": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mlp.down_proj": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "block.output": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "dynamic": {
+        "input_layernorm": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.q_proj": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.k_proj": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.v_proj": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.o_proj.input": [
+          0,
+          5,
+          10,
+          588,
+          888,
+          705,
+          1076
+        ],
+        "self_attn.o_proj": [
+          0,
+          184,
+          133,
+          1451,
+          1585,
+          1334,
+          1634
+        ],
+        "post_attention_layernorm": [
+          0,
+          108,
+          67,
+          1198,
+          1254,
+          1074,
+          1462
+        ],
+        "mlp.gate_proj": [
+          0,
+          2282,
+          2370,
+          6465,
+          6916,
+          6522,
+          7594
+        ],
+        "mlp.up_proj": [
+          0,
+          3721,
+          3474,
+          9481,
+          10310,
+          9840,
+          10498
+        ],
+        "mlp.down_proj.input": [
+          0,
+          4898,
+          4746,
+          11226,
+          12038,
+          11691,
+          12605
+        ],
+        "mlp.down_proj": [
+          0,
+          969,
+          1113,
+          1689,
+          2677,
+          1526,
+          2105
+        ],
+        "block.output": [
+          0,
+          642,
+          734,
+          1473,
+          2352,
+          1356,
+          1757
+        ]
+      },
+      "tail_vs_dynamic": {
+        "input_layernorm": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.q_proj": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.k_proj": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.v_proj": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.o_proj.input": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.o_proj": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "post_attention_layernorm": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mlp.gate_proj": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mlp.up_proj": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mlp.down_proj.input": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mlp.down_proj": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "block.output": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "tail": {
+        "input_layernorm": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.q_proj": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.k_proj": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.v_proj": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.o_proj.input": [
+          0,
+          5,
+          10,
+          588,
+          888,
+          705,
+          1076
+        ],
+        "self_attn.o_proj": [
+          0,
+          184,
+          133,
+          1451,
+          1585,
+          1334,
+          1634
+        ],
+        "post_attention_layernorm": [
+          0,
+          108,
+          67,
+          1198,
+          1254,
+          1074,
+          1462
+        ],
+        "mlp.gate_proj": [
+          0,
+          2282,
+          2370,
+          6465,
+          6916,
+          6522,
+          7594
+        ],
+        "mlp.up_proj": [
+          0,
+          3721,
+          3474,
+          9481,
+          10310,
+          9840,
+          10498
+        ],
+        "mlp.down_proj.input": [
+          0,
+          4898,
+          4746,
+          11226,
+          12038,
+          11691,
+          12605
+        ],
+        "mlp.down_proj": [
+          0,
+          969,
+          1113,
+          1689,
+          2677,
+          1526,
+          2105
+        ],
+        "block.output": [
+          0,
+          642,
+          734,
+          1473,
+          2352,
+          1356,
+          1757
+        ]
+      },
+      "one_less": {
+        "input_layernorm": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.q_proj": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.k_proj": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.v_proj": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_attn.o_proj.input": [
+          0,
+          5,
+          582,
+          588,
+          888,
+          705,
+          1076
+        ],
+        "self_attn.o_proj": [
+          0,
+          184,
+          1428,
+          1451,
+          1585,
+          1334,
+          1634
+        ],
+        "post_attention_layernorm": [
+          0,
+          108,
+          1137,
+          1198,
+          1254,
+          1074,
+          1462
+        ],
+        "mlp.gate_proj": [
+          0,
+          2282,
+          6546,
+          6465,
+          6916,
+          6522,
+          7594
+        ],
+        "mlp.up_proj": [
+          0,
+          3721,
+          9195,
+          9481,
+          10310,
+          9840,
+          10498
+        ],
+        "mlp.down_proj.input": [
+          0,
+          4898,
+          11111,
+          11226,
+          12038,
+          11691,
+          12605
+        ],
+        "mlp.down_proj": [
+          0,
+          969,
+          1643,
+          1689,
+          2677,
+          1526,
+          2105
+        ],
+        "block.output": [
+          0,
+          642,
+          1465,
+          1473,
+          2352,
+          1356,
+          1757
+        ]
+      }
+    }
+  }
+}
